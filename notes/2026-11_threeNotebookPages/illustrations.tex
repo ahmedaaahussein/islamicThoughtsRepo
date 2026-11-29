@@ -634,25 +634,25 @@
 \centering
 \begin{LTR}
 \begin{tikzpicture}[
-  stepbox/.style={rounded corners=4pt,draw=##1,fill=##1!12,line width=0.9pt,text width=3.45cm,minimum height=1.5cm,align=center,inner sep=4pt},
-  rise/.style={-{Latex[length=3mm]},line width=1.6pt,ink!55}]
+  stepbox/.style={rounded corners=4pt,draw=##1,fill=##1!12,line width=0.9pt,text width=2.9cm,minimum height=1.5cm,align=center,inner sep=4pt,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  rise/.style={-{Latex[length=2.6mm]},line width=1.5pt,ink!55,shorten <=1pt,shorten >=1pt}]
   \ifEN\def\sx{1}\else\def\sx{-1}\fi
   % four rising steps (left-to-right in English, right-to-left in Arabic)
   \fill[ink!8] ({\sx*0},0) -- ({\sx*0},0.6) -- ({\sx*4.1},0.6) -- ({\sx*4.1},1.5) -- ({\sx*8.2},1.5) -- ({\sx*8.2},2.4) -- ({\sx*12.3},2.4) -- ({\sx*12.3},3.3) -- ({\sx*16.4},3.3) -- ({\sx*16.4},0) -- cycle;
   \node[stepbox=slate]     (s1) at ({\sx*2.05},1.45)  {\textbf{\lbl{1. دعوة وترغيب}{1. Invitation}}\\[1pt]\footnotesize\lbl{«مَن ذا الذي يُقرض الله»}{“Who will lend Allah…?”}\\\scriptsize\lbl{[البقرة: 245]، [الحديد: 11]}{[2:245], [57:11]}};
   \node[stepbox=gold]      (s2) at ({\sx*6.15},2.35)  {\textbf{\lbl{2. ثناء ووعد}{2. Praise and promise}}\\[1pt]\footnotesize\lbl{«إنّ المصّدّقين… وأقرضوا»}{“Those who give… and lend”}\\\scriptsize\lbl{[الحديد: 18]}{[57:18]}};
   \node[stepbox=deepgreen] (s3) at ({\sx*10.25},3.25) {\textbf{\lbl{3. أمر وإلزام}{3. Command and obligation}}\\[1pt]\footnotesize\lbl{«وأقيموا الصلاة وآتوا الزكاة وأقرضوا»}{prayer, zakat… “and lend”}\\\scriptsize\lbl{[المزمل: 20]، ويشهد له [المائدة: 12]}{[73:20], supported by [5:12]}};
-  \node[stepbox=rose]      (s4) at ({\sx*14.35},4.15) {\textbf{\lbl{4. تقصيرٌ يستحق المؤاخذة}{4. Falling short deserves account}}\\[1pt]\footnotesize\lbl{«ويغفر لكم ۚ والله شكور حليم»}{“…and forgive you. Allah is Appreciative, Forbearing”}\\\scriptsize\lbl{[التغابن: 17]}{[64:17]}};
+  \node[stepbox=rose]      (s4) at ({\sx*14.35},4.15) {\textbf{\lbl{4. تقصيرٌ يستحق المؤاخذة}{4. Falling short deserves account}}\\[1pt]\footnotesize\lbl{«ويغفر لكم ۚ والله شكور حليم»}{“Allah is Appreciative, Forbearing”}\\\scriptsize\lbl{[التغابن: 17]}{[64:17]}};
   \ifEN
-  \draw[rise] (s1.north) to[bend left=25] (s2.west);
-  \draw[rise] (s2.north) to[bend left=25] (s3.west);
-  \draw[rise] (s3.north) to[bend left=25] (s4.west);
+  \draw[rise] ([yshift=3mm]s1.east) -- ([yshift=-3mm]s2.west);
+  \draw[rise] ([yshift=3mm]s2.east) -- ([yshift=-3mm]s3.west);
+  \draw[rise] ([yshift=3mm]s3.east) -- ([yshift=-3mm]s4.west);
   \else
-  \draw[rise] (s1.north) to[bend right=25] (s2.east);
-  \draw[rise] (s2.north) to[bend right=25] (s3.east);
-  \draw[rise] (s3.north) to[bend right=25] (s4.east);
+  \draw[rise] ([yshift=3mm]s1.west) -- ([yshift=-3mm]s2.east);
+  \draw[rise] ([yshift=3mm]s2.west) -- ([yshift=-3mm]s3.east);
+  \draw[rise] ([yshift=3mm]s3.west) -- ([yshift=-3mm]s4.east);
   \fi
-  \node[font=\small\bfseries,rose!80!black,align=center,text width=5.2cm] at ({\sx*13.6},6.15) {\lbl{… ولكنّ الله حليم: لا يعجل بالعقوبة}{… but Allah is al-Ḥalīm: He does not hasten to punish}};
+  \node[font=\small\bfseries,rose!80!black,align=center,text width=5.6cm] at ({\sx*13.4},6.75) {\lbl{… ولكنّ الله حليم: لا يعجل بالعقوبة}{… but Allah is al-Ḥalīm: He does not hasten to punish}};
   \node[font=\scriptsize,ink!60,align=center] at ({\sx*8.2},-0.35) {\lbl{القرض الحسن غير الزكاة (العطف يقتضي المغايرة)، لكنه يقترب في القرآن من وزن الفرائض}{The goodly loan is not zakat (they are joined by “and”), yet in the Qur'an it comes close to the weight of the obligations}};
 \end{tikzpicture}
 \end{LTR}
