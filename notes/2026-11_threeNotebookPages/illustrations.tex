@@ -608,10 +608,10 @@
   title={\lbl{الفكرة باختصار}{The idea in brief}}}
 \newcommand{\briefitems}[1]{\begin{briefbox}\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=0pt]#1\end{itemize}\end{briefbox}}
 \newcommand{\BriefOne}{\briefitems{
-  \item \lbl{المال الذي آتاك الله يُقسم ثلاثة أنصبة: نصيب للآخرة، ونصيب لك ولأهلك، ونصيب يُعاد إلى مصدر الرزق لينمو.}{The wealth Allah gives you has three shares: one for the Hereafter, one for you and your family, and one put back into its source so it keeps growing.}
-  \item \lbl{القرآن يأمر [القصص: 77]، والسنة تُري التطبيق العملي [مسلم: 2984]: تكامل لا تكرار.}{The Qur'an gives the command [Al-Qasas 28:77]; the Sunnah shows it in practice [Muslim 2984]. They complete each other.}
-  \item \lbl{والمنهج كله بين حدّين: لا فرح بطر، ولا إفساد في الأرض.}{All of it sits between two limits: no arrogant exultation, and no corruption in the land.}
-  \item \lbl{من أحسن في رزقه سخّر الله له الأسباب، كما سُخّر السحاب باسم صاحب الحديقة.}{Whoever handles his provision well, Allah makes the means serve him, as the cloud was sent by name to the garden owner.}}}
+  \item \lbl{أعطى القرآنُ قارونَ ثلاثة أوامر عامّة في ماله [القصص: 77]، وأعطت السنةُ مثالها المحدّد: ثلثٌ صدقة، وثلثٌ للأهل، وثلثٌ يُردّ في الأصل [مسلم: 2984].}{The Qur'an gave Qarun three general commands about his wealth [Al-Qasas 28:77]; the Sunnah gave their concrete example: a third in charity, a third for the family, a third back into the asset [Muslim 2984].}
+  \item \lbl{قارون في غاية الغنى، أما صاحب الحديقة فمتوسّط الحال: ثمر حديقته اليوم نحو 45 ألف دولار في السنة (بين نحو 10 آلاف و156 ألفاً).}{Qarun was immensely rich; the garden owner was of ordinary means: his harvest would be worth about \$45,000 a year today (roughly \$10,000 to \$156,000).}
+  \item \lbl{والثلث الثالث يُبقي مصدر الدخل حيّاً؛ فالمثال اليوم صاحبُ أصلٍ منتج يرعاه: مزرعة أو تجارة أو عقار.}{The last third keeps the source of income alive, so today's equivalent is someone who owns and looks after a productive asset: a farm, a business or a property.}
+  \item \lbl{معيارٌ مقترح: يصبح الثلث واجباً حين يكفي ثلثُ الدخل حاجةَ الأسرة، أي حين يبلغ الدخل نحو ثلاثة أضعافها؛ وما دون ذلك تطوّعٌ مأجور.}{A proposed measure: the third becomes a duty once one third of income covers the household's needs, i.e. income of about three times those needs; below that it is a rewarded voluntary act.}}}
 \newcommand{\BriefTwo}{\briefitems{
   \item \lbl{اعمل الخير ولو بقيت لحظة واحدة؛ فالمطلوب العمل، لا رؤية ثمرته.}{Do good even if only one moment remains: what is asked is the deed, not seeing its fruit.}
   \item \lbl{لكل إنسان قيامته الصغرى: موته، ووقته مجهول وقد يأتي بغتة [لقمان: 34].}{Every person has a minor Qiyamah, their death, and its time is unknown and may come suddenly [Luqman 31:34].}
@@ -657,4 +657,46 @@
 \end{tikzpicture}
 \end{LTR}
 \caption{\lbl{مواضع «القرض» في القرآن سُلّماً من أربع درجات: من الدعوة، إلى الثناء، إلى الأمر المقرون بالصلاة والزكاة، إلى ما يستحق المؤاخذة لولا حلم الله.}{The places where the “loan to Allah” appears, as a four-step ladder: from invitation, to praise, to a command joined to prayer and zakat, to something that would deserve to be held to account, were it not for Allah's forbearance.}}
+\end{figure}}
+
+
+% =====================================================================
+%  PAPER 1 — where the garden owner stands: a dollar scale (log axis)
+%  x = 15 * (log10(value) - 3) / 4   ->  $1k at 0, $10M at 15
+% =====================================================================
+\newcommand{\DiagIncomeScale}{%
+\begin{figure}[htbp]
+\centering
+\begin{LTR}
+\begin{tikzpicture}[
+  lab/.style={font=\scriptsize\bfseries,inner sep=1pt},
+  mid/.style={circle,fill=white,draw=##1,line width=1.2pt,minimum size=0.28cm,inner sep=0}]
+  % axis and grid ($1k at x=0, $10M at x=15, log scale)
+  \draw[ink!45,line width=0.8pt] (0,0) -- (15.4,0);
+  \foreach \xx/\t in {0/{\$1k},3.75/{\$10k},7.5/{\$100k},11.25/{\$1M},15/{\$10M}} {
+    \draw[ink!45] (\xx,0) -- ++(0,-0.12) node[below,font=\scriptsize,ink!70] {\t};
+    \draw[ink!10,line width=0.4pt] (\xx,0.1) -- (\xx,6.3);}
+  \node[font=\scriptsize,ink!60,anchor=north] at (7.5,-0.55) {\lbl{بالدولار في السنة (مقياس لوغاريتمي: كل خط عشرة أضعاف ما قبله)}{US dollars per year (log scale: each line is ten times the one before)}};
+  % row 1: crop zakat threshold
+  \fill[slate!70,rounded corners=2pt] (0.660,5.3) rectangle (1.492,5.75);
+  \node[lab,slate!80!black,anchor=south west] at (0.0,5.8) {\lbl{نصاب زكاة الزروع: نحو 1,500–2,500}{crop zakat threshold: about 1,500--2,500}};
+  % row 2: the garden owner's yearly income
+  \shade[left color=deepgreen!25,right color=deepgreen!25,middle color=deepgreen!70,rounded corners=3pt] (3.750,3.9) rectangle (8.224,4.4);
+  \node[mid=deepgreen] at (6.200,4.15) {};
+  \node[lab,deepgreen!70!black,anchor=south] at (5.99,4.45) {\lbl{دخل صاحب الحديقة: نحو 45 ألفاً (10–156 ألفاً)}{the garden owner's income: about 45k (10k--156k)}};
+  % row 3: proposed threshold
+  \fill[gold!65,rounded corners=2pt] (7.328,2.55) rectangle (8.160,3.0);
+  \node[lab,gold!50!black,anchor=south] at (7.74,3.05) {\lbl{الحدّ المقترح: 3 أضعاف حاجة الأسرة (مثال: 90–150 ألفاً)}{proposed threshold: 3 × household needs (example: 90k--150k)}};
+  % row 4: value of the garden as an asset
+  \shade[left color=earth!25,right color=earth!25,middle color=earth!70,rounded corners=3pt] (6.919,1.1) rectangle (12.114,1.6);
+  \node[mid=earth] at (9.653,1.35) {};
+  \node[lab,earth!60!black,anchor=south] at (9.52,1.65) {\lbl{قيمة الحديقة نفسها (الأصل): نحو 375 ألفاً (70 ألفاً – \textenglish{1.7} مليون)}{value of the garden itself (the asset): about 375k (70k--1.7M)}};
+  % Qarun: off the scale
+  \draw[-{Latex[length=3mm]},rose,line width=1.6pt] (12.9,5.5) -- (15.9,5.5);
+  \node[rose,font=\small\bfseries,anchor=south] at (14.4,5.6) {\lbl{قارون}{Qarun}};
+  \node[rose,font=\scriptsize,anchor=north] at (14.4,5.4) {\lbl{خارج المقياس}{off the scale}};
+\end{tikzpicture}
+\end{LTR}
+\caption{\lbl{أين يقف صاحب الحديقة؟ نطاقات تقريبية بدولارات اليوم، تتّسع لعدم اليقين في الافتراضات. الدائرة: القيمة الوسطى.}{Where does the garden owner stand? Rough ranges in today's dollars, widened for the uncertainty in the assumptions. The circle marks the central value.}}
+\label{fig:incomescale}
 \end{figure}}
