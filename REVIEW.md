@@ -23,8 +23,8 @@ The reviewer checks only what the change touches. Each item says who checks it: 
 | B4 | No faces on people in drawings; prophets and Maryam are never drawn, only named in circles. | reviewer |
 | B5 | Personal reflections are marked as reflections, not rulings ("not a fatwa"); an argument with a known objection states it. | reviewer |
 | B6 | Numbers come with their assumptions and a range, and say they differ by country and currency. | reviewer |
-| B7 | Each one-pager is exactly one page; both books build. | auto |
-| B8 | The author's name appears only as the small line at the end of each book and the landing-page footer, and that line is not alone on a page. | auto |
+| B7 | Each one-pager is exactly one page; both books open with all their pages. | auto |
+| B8 | The author's name appears only as the small line at the end of each book and the landing-page footer; that line shares the last page with the feedback box and does not run into the page number. | auto |
 | B9 | No attribution requirement anywhere: no "credit", "name the author/source" or the Arabic equivalents. | auto |
 | B10 | No photos of the original notebook pages, and no other images, in the repo. | auto |
 | B11 | Every PDF and image link on the landing pages and in README.md points to a file that exists. | auto |
