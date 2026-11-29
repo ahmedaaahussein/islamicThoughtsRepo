@@ -10,9 +10,9 @@ Three short reflections on the Qur'an and Sunnah. Each has a one-page summary, a
 
 | | الخاطرة · Reflection | صفحة واحدة · One page | الكتاب الكامل · Full book |
 |---|---|---|---|
-| 1 | **ثلاثية الكسب** · The Threefold Use of Wealth<br><sub>Al-Qasas 28:77 and the hadith of the garden owner (Muslim 2984)</sub> | [عربي](pdf/onePagers/1_threefoldWealth_ar.pdf) · [English](pdf/onePagers/1_threefoldWealth_en.pdf) | Chapter 1 |
-| 2 | **غرس الفسيلة والقيامة الصغرى** · Planting the Seedling<br><sub>The seedling hadith, and death as each person's "minor Qiyamah"</sub> | [عربي](pdf/onePagers/2_plantingTheSeedling_ar.pdf) · [English](pdf/onePagers/2_plantingTheSeedling_en.pdf) | Chapter 2 |
-| 3 | **لماذا خلق الله عيسى ابن مريم؟** · Why Was ʿĪsā Created Without a Father?<br><sub>The four modes of creation, with a short mathematical view</sub> | [عربي](pdf/onePagers/3_creationOfIsa_ar.pdf) · [English](pdf/onePagers/3_creationOfIsa_en.pdf) | Chapter 3 |
+| 1 | **ثلاثية الكسب** · The Threefold Use of Wealth<br><sub>From the general commands to Qarun (Al-Qasas 28:77) to the garden owner's example (Muslim 2984), with his income in today's dollars</sub> | [عربي](pdf/onePagers/1_threefoldWealth_ar.pdf) · [English](pdf/onePagers/1_threefoldWealth_en.pdf) | Chapter 1 |
+| 2 | **غرس الفسيلة** · Planting the Seedling<br><sub>ماذا لو لم تقم الساعة في حياتي؟ · What if the Hour doesn't come in my lifetime? Death as each person's "minor Qiyamah"</sub> | [عربي](pdf/onePagers/2_plantingTheSeedling_ar.pdf) · [English](pdf/onePagers/2_plantingTheSeedling_en.pdf) | Chapter 2 |
+| 3 | **ماذا لو لم يُخلق عيسى؟** · What If ʿĪsā Had Not Been Created?<br><sub>لماذا خلقه الله من غير أب · Why Allah created him without a father: the four modes of creation, with a short mathematical view</sub> | [عربي](pdf/onePagers/3_creationOfIsa_ar.pdf) · [English](pdf/onePagers/3_creationOfIsa_en.pdf) | Chapter 3 |
 
 **Full books:** [الكتاب كاملاً بالعربية](pdf/islamicThoughts_ar.pdf) · [Full book in English](pdf/islamicThoughts_en.pdf)
 
@@ -30,6 +30,8 @@ Three short reflections on the Qur'an and Sunnah. Each has a one-page summary, a
 | `notes/2026-11_threeNotebookPages/threeNotebookPages_en.tex` | English full book |
 | `notes/2026-11_threeNotebookPages/onePager.tex` | One-page summaries (one source, built per topic and language) |
 | `notes/2026-11_threeNotebookPages/illustrations.tex` | Shared TikZ drawings and "idea in brief" boxes, bilingual |
+| `REVIEW.md`, `check.py` | The review each PR gets: a checklist, and the automatic checks (`python check.py` after building) |
+| `CLAUDE.md` | How a change lands: branch, build, check, PR, one reviewer, merge |
 
 ### Building
 
