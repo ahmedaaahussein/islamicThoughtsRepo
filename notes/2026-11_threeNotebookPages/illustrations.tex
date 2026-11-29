@@ -1,0 +1,660 @@
+% =====================================================================
+%  illustrations.tex — drawing helpers and illustrated story figures
+%  Shared by the Arabic (threeNotebookPages.tex) and English
+%  (threeNotebookPages_en.tex) versions. The English file sets
+%  \newif\ifEN \ENtrue before \input{illustrations}; labels then switch to
+%  English and story scenes are mirrored to read left-to-right.
+%  People in the stories are drawn without faces. Prophets and Maryam
+%  (peace be upon them) are never drawn: they appear only as named medallions.
+% =====================================================================
+\usetikzlibrary{arrows.meta,calc,shapes.symbols,shapes.callouts,decorations.markings,decorations.pathmorphing,shadows}
+
+\expandafter\ifx\csname ifEN\endcsname\relax \expandafter\newif\csname ifEN\endcsname \fi
+% NB: the English branch is deliberately NOT grouped (a \\ inside braces breaks
+% align=center nodes), so use \textbf{...} rather than \bfseries inside labels
+\newcommand{\lbl}[2]{\ifEN #2\else\RL{#1}\fi}
+
+\definecolor{sand}{HTML}{F2E6C4}
+\definecolor{sanddark}{HTML}{E4D2A6}
+\definecolor{earth}{HTML}{B8977A}
+\definecolor{skytop}{HTML}{DCEBF6}
+\definecolor{skybot}{HTML}{FBF8F1}
+\definecolor{leaf}{HTML}{4E8A4B}
+\definecolor{grass}{HTML}{D6E8C7}
+\definecolor{sun}{HTML}{F2C14E}
+\definecolor{skin}{HTML}{C8996B}
+\definecolor{water}{HTML}{A9CCE6}
+
+% ---------- cloud: [outline style]{x}{y}{scale}{fill} ----------
+\newcommand{\cloudat}[5][slate]{\begin{scope}[shift={(#2,#3)},scale=#4]
+  \foreach \cx/\cy/\r in {-0.75/0/0.32,-0.35/0.22/0.42,0.15/0.3/0.48,0.62/0.12/0.38,0.95/-0.05/0.27}
+     \draw[#1,line width=0.9pt] (\cx,\cy) circle (\r);
+  \draw[#1,line width=0.9pt] (-0.75,-0.32) -- (0.95,-0.32);
+  \foreach \cx/\cy/\r in {-0.75/0/0.32,-0.35/0.22/0.42,0.15/0.3/0.48,0.62/0.12/0.38,0.95/-0.05/0.27}
+     \fill[#5] (\cx,\cy) circle (\r);
+  \fill[#5] (-0.75,-0.31) rectangle (0.95,0.1);
+  \fill[black,opacity=0.10] (-0.95,-0.31) rectangle (1.12,-0.14);
+  \fill[white,opacity=0.45] (0.05,0.48) circle (0.2) (-0.42,0.35) circle (0.14);
+\end{scope}}
+
+% ---------- panel frame: {width}{height}{number}{caption} ----------
+% English: the scene is mirrored (people and paths flip, text does not).
+\def\panelstrip{1.1}
+\newenvironment{storypanel}[4]{%
+  \def\pw{#1}\def\ph{#2}\def\pnum{#3}\def\pcap{#4}%
+  \ifEN\def\badgex{0.45}\else\edef\badgex{\pw-0.45}\fi
+  \begin{tikzpicture}[line join=round,baseline=0pt]
+  \begin{scope}
+  \clip[rounded corners=6pt] (0,0) rectangle (\pw,\ph);
+  \shade[top color=skytop,bottom color=skybot] (0,\panelstrip) rectangle (\pw,\ph);
+  \ifEN\begin{scope}[xscale=-1,xshift=-\pw cm]\else\begin{scope}\fi
+}{%
+  \end{scope}
+  \end{scope}
+  \begin{scope}
+  \clip[rounded corners=6pt] (0,0) rectangle (\pw,\ph);
+  \fill[softgold] (0,0) rectangle (\pw,\panelstrip);
+  \end{scope}
+  \node[text width={\dimexpr\pw cm-0.4cm\relax},align=center,font=\footnotesize] at ({\pw/2},{\panelstrip/2}) {\pcap};
+  \draw[gold,line width=0.9pt,rounded corners=6pt] (0,0) rectangle (\pw,\ph);
+  \draw[gold,line width=0.6pt] (0,\panelstrip) -- (\pw,\panelstrip);
+  \ifx\pnum\empty\else
+  \node[circle,fill=deepgreen,text=white,font=\small\bfseries,minimum size=0.62cm,inner sep=0,drop shadow={opacity=0.25}]
+     at ({\badgex},{\ph-0.45}) {\pnum};
+  \fi
+  \end{tikzpicture}%
+}
+
+% ---------- people (faceless): {x}{y}{scale}{direction 1|-1}{robe colour} ----------
+\newcommand{\shadowat}[1]{\fill[black,opacity=0.13] (0,0) ellipse ({0.34} and {0.06});}
+\newcommand{\legs}[3]{\draw[ink!85,line width={1.15pt*#3},line cap=round] #1 #2;}
+\newcommand{\arm}[3]{% {from}{to}{robe colour}; uses \fsc for the line width
+  \draw[#3!82!black,line width={3.4pt*\fsc},line cap=round] #1 -- #2;
+  \fill[skin] #2 circle (0.05);}
+\newcommand{\headrobe}[1]{%
+  \fill[#1] (-0.12,1.27) -- (0.12,1.27) .. controls (0.16,0.8) .. (0.25,0.12) -- (-0.25,0.12) .. controls (-0.16,0.8) .. (-0.12,1.27) -- cycle;
+  \draw[#1!55!black,line width={0.45pt*\fsc}] (-0.12,1.27) .. controls (-0.16,0.8) .. (-0.25,0.12) -- (0.25,0.12) .. controls (0.16,0.8) .. (0.12,1.27);
+  \draw[#1!72!black,line width={0.4pt*\fsc}] (0.03,1.1) -- (0.06,0.18) (-0.07,0.95) -- (-0.12,0.2);
+  \fill[#1!55!black] (-0.155,0.79) -- (0.155,0.79) -- (0.165,0.72) -- (-0.165,0.72) -- cycle;
+  \fill[skin] (0,1.45) circle (0.15);
+  \fill[white!93!#1] (-0.185,1.47) arc (180:0:0.185) -- (0.21,1.27) -- (0.13,1.24) -- (0.11,1.42) -- (-0.11,1.42) -- (-0.13,1.24) -- (-0.21,1.27) -- cycle;
+  \draw[ink,line width={0.9pt*\fsc}] (-0.16,1.54) -- (0.16,1.54);
+}
+\newcommand{\walker}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.21,0.0) -- (-0.29,0.0)}{(0.07,0.14) -- (0.26,0.03) -- (0.34,0.04)}{#3}
+  \arm{(-0.08,1.17)}{(-0.27,0.86)}{#5}
+  \headrobe{#5}
+  \arm{(0.08,1.17)}{(0.31,0.82)}{#5}
+\end{scope}}
+\newcommand{\stander}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.09,0.0) -- (-0.17,0.0)}{(0.07,0.14) -- (0.09,0.0) -- (0.17,0.0)}{#3}
+  \headrobe{#5}
+  \arm{(0.1,1.17)}{(0.21,0.74)}{#5}
+  \arm{(-0.1,1.17)}{(-0.21,0.74)}{#5}
+\end{scope}}
+\newcommand{\talker}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.09,0.0) -- (-0.17,0.0)}{(0.07,0.14) -- (0.09,0.0) -- (0.17,0.0)}{#3}
+  \arm{(-0.1,1.17)}{(-0.21,0.74)}{#5}
+  \headrobe{#5}
+  \draw[#5!82!black,line width={3.4pt*#3},line cap=round] (0.1,1.17) -- (0.32,0.95) -- (0.44,1.1);
+  \fill[skin] (0.44,1.1) circle (0.05);
+\end{scope}}
+\newcommand{\worker}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.15,0.0) -- (-0.23,0.0)}{(0.07,0.14) -- (0.17,0.0) -- (0.25,0.0)}{#3}
+  \headrobe{#5}
+  \draw[brown!55!black,line width={1.6pt*#3},line cap=round] (0.34,1.1) -- (0.74,0.1);
+  \fill[gray!60] (0.62,0.15) -- (0.9,0.05) -- (0.84,-0.09) -- (0.57,0.0) -- cycle;
+  \draw[gray!35!black,line width=0.4pt] (0.62,0.15) -- (0.9,0.05) -- (0.84,-0.09) -- (0.57,0.0) -- cycle;
+  \arm{(0.09,1.17)}{(0.44,0.95)}{#5}
+  \arm{(0.04,1.0)}{(0.55,0.66)}{#5}
+\end{scope}}
+\newcommand{\elder}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4,rotate=-6]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.12,0.0) -- (-0.2,0.0)}{(0.07,0.14) -- (0.15,0.02) -- (0.23,0.02)}{#3}
+  \arm{(-0.09,1.17)}{(-0.2,0.76)}{#5}
+  \headrobe{#5}
+  \fill[white!80!gray] (-0.07,1.32) -- (0.07,1.32) -- (0.04,1.2) -- (-0.04,1.2) -- cycle; % white beard
+  \draw[brown!50!black,line width={1.4pt*#3},line cap=round] (0.36,0.84) -- (0.47,0.0) (0.36,0.84) arc (0:150:0.07);
+  \arm{(0.08,1.17)}{(0.34,0.84)}{#5}
+\end{scope}}
+% kneeling planter: the hand ends at local (0.62,0.3)
+\newcommand{\kneeler}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]\def\fsc{#3}
+  \fill[black,opacity=0.13] (-0.05,0) ellipse (0.42 and 0.06);
+  \fill[#5] (-0.34,0) -- (0.22,0) -- (0.16,0.42) -- (-0.24,0.46) -- cycle;
+  \draw[#5!55!black,line width={0.45pt*#3}] (-0.34,0) -- (0.22,0) -- (0.16,0.42) -- (-0.24,0.46) -- cycle;
+  \fill[#5] (-0.2,0.42) -- (0.1,0.4) -- (0.33,0.97) -- (0.08,1.04) -- cycle;
+  \draw[#5!55!black,line width={0.45pt*#3}] (-0.2,0.42) -- (0.1,0.4) -- (0.33,0.97) -- (0.08,1.04) -- cycle;
+  \fill[#5!55!black] (-0.17,0.5) -- (0.13,0.48) -- (0.15,0.55) -- (-0.15,0.57) -- cycle;
+  \fill[skin] (0.3,1.2) circle (0.15);
+  \fill[white!93!#5] (0.115,1.22) arc (180:0:0.185) -- (0.5,1.03) -- (0.42,1.0) -- (0.41,1.17) -- (0.19,1.17) -- (0.17,1.0) -- (0.09,1.03) -- cycle;
+  \draw[ink,line width={0.9pt*#3}] (0.14,1.29) -- (0.46,1.29);
+  \arm{(0.25,0.92)}{(0.5,0.55)}{#5}
+  \arm{(0.5,0.55)}{(0.62,0.3)}{#5}
+\end{scope}}
+
+% ---------- scenery ----------
+\tikzset{
+  frond/.style={leaf!80!black,line width={1.1pt*#1},line cap=round,
+    postaction={decorate,decoration={markings,
+      mark=between positions 0.12 and 0.98 step 0.085 with {
+        \draw[leaf,line width={0.9pt*#1},line cap=round] (0,0) -- (-0.09,0.13) (0,0) -- (-0.09,-0.13);}}}},
+  frond/.default=1}
+\newcommand{\palm}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[brown!55!black] (-0.08,0) .. controls (0.06,0.7) and (-0.08,1.2) .. (0.01,1.8) -- (0.11,1.8) .. controls (0.03,1.2) and (0.17,0.7) .. (0.08,0) -- cycle;
+  \foreach \h in {0.15,0.32,...,1.7} \draw[brown!25!black,line width={0.5pt*#3}] (-0.05,\h) -- (0.03,\h+0.05) -- (0.1,\h);
+  \foreach \a in {6,34,62,88,116,146,174}
+    \draw[frond=#3] (0.06,1.8) .. controls ($(0.06,1.8)+(\a:0.6)$) .. ($(0.06,1.8)+(\a:0.98)+(0,-0.44)$);
+  \foreach \x/\y in {-0.04/1.68,0.1/1.66,0.03/1.6,-0.08/1.58,0.15/1.57,0.04/1.52} \fill[orange!70!brown] (\x,\y) circle (0.045);
+  \fill[black,opacity=0.10] (0.03,0) ellipse (0.45 and 0.07);
+\end{scope}}
+\newcommand{\sapling}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[earth!80!black] (0.02,0) ellipse (0.16 and 0.04);
+  \draw[brown!55!black,line width={1.7pt*#3}] (0,0) -- (0.02,0.36);
+  \foreach \a in {25,65,95,120,155}
+    \draw[leaf,line width={1.4pt*#3},line cap=round] (0.02,0.36) .. controls ($(0.02,0.36)+(\a:0.25)$) .. ($(0.02,0.36)+(\a:0.42)+(0,-0.15)$);
+\end{scope}}
+\newcommand{\bush}[3]{\fill[leaf!75] (#1,#2) ellipse ({0.28*#3} and {0.16*#3});
+  \fill[leaf!55] ({#1-0.1*#3},{#2+0.05*#3}) ellipse ({0.14*#3} and {0.08*#3});
+  \fill[leaf!90!black] ({#1+0.12*#3},{#2-0.03*#3}) ellipse ({0.1*#3} and {0.06*#3});}
+\newcommand{\tuft}[2]{\draw[leaf!80!black,line width=0.6pt] (#1,#2) -- ++(-0.05,0.13) (#1,#2) -- ++(0,0.16) (#1,#2) -- ++(0.06,0.12);}
+\newcommand{\ripples}[4]{\foreach \i in {0,...,#3} \draw[white,opacity=0.5,line width=0.6pt] ($(#1,#2)+(\i*#4,0.02*\i)$) .. controls ++(0.25,0.06) .. ++(0.5,0);}
+\newcommand{\rock}[3]{\fill[ink!82] (#1,#2) -- ++(0.12*#3,0.2*#3) -- ++(0.22*#3,0.06*#3) -- ++(0.14*#3,-0.18*#3) -- ++(-0.06*#3,-0.08*#3) -- cycle;
+  \draw[ink!45,line width=0.5pt] (#1,#2) ++(0.12*#3,0.2*#3) -- ++(0.22*#3,0.06*#3);}
+\newcommand{\house}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[black,opacity=0.12] (0.55,0) ellipse (0.75 and 0.07);
+  \fill[sanddark!80!brown] (0,0) rectangle (1.1,0.8);
+  \foreach \y in {0.16,0.32,0.48,0.64} \draw[sanddark!55!brown,line width=0.4pt] (0,\y) -- (1.1,\y);
+  \fill[sanddark!60!brown] (-0.06,0.8) rectangle (1.16,0.9);
+  \foreach \x in {0.05,0.3,0.55,0.8,1.0} \fill[sanddark!60!brown] (\x,0.9) rectangle ++(0.1,0.08);
+  \foreach \x in {0.15,0.45,0.75,1.0} \fill[brown!45!black] (\x,0.84) rectangle ++(0.05,0.02);
+  \fill[brown!60!black] (0.45,0) -- (0.45,0.38) arc (180:0:0.115) -- (0.68,0) -- cycle;
+  \fill[slate!45] (0.12,0.45) rectangle (0.32,0.63);
+  \draw[brown!40!black,line width=0.5pt] (0.22,0.45) -- (0.22,0.63) (0.12,0.54) -- (0.32,0.54);
+\end{scope}}
+\newcommand{\bird}[2]{\draw[ink,line width=0.8pt] (#1,#2) .. controls ++(0.08,0.08) .. ++(0.16,0) .. controls ++(0.08,0.08) .. ++(0.16,0);}
+\newcommand{\gravemound}[2]{%
+  \fill[black,opacity=0.12] (#1,#2) ellipse (0.9 and 0.07);
+  \fill[earth] ({#1-0.75},#2) arc (180:0:0.75 and 0.32);
+  \foreach \x/\y in {-0.4/0.1,-0.1/0.2,0.25/0.15,0.45/0.06} \fill[earth!60!black] ({#1+\x},{#2+\y}) circle (0.03);
+  \fill[gray!55] ({#1-0.68},#2) rectangle ++(0.09,0.36) ({#1+0.6},#2) rectangle ++(0.09,0.36);}
+\newcommand{\sparkle}[3]{\fill[#3] (#1,#2) -- ++(0.05,0.13) -- ++(0.13,0.05) -- ++(-0.13,0.05) -- ++(-0.05,0.13) -- ++(-0.05,-0.13) -- ++(-0.13,-0.05) -- ++(0.13,-0.05) -- cycle;}
+\newcommand{\sunat}[3]{%
+  \shade[inner color=sun!55,outer color=skytop!0,opacity=0.8] (#1,#2) circle ({0.95*#3});
+  \fill[sun] (#1,#2) circle ({0.36*#3});
+  \foreach \a in {0,30,...,330} \draw[sun,line width=1pt] ($(#1,#2)+(\a:{0.47*#3})$) -- ($(#1,#2)+(\a:{0.65*#3})$);}
+\tikzset{
+  bubble/.style={rectangle callout,draw=ink!55,fill=white,rounded corners=3pt,font=\footnotesize,inner sep=3pt,align=center,drop shadow={opacity=0.15,shadow xshift=0.4mm,shadow yshift=-0.4mm}},
+  tag/.style={font=\scriptsize,ink!80,align=center},
+  medal/.style={circle,draw=#1,line width=1.1pt,fill=#1!15,minimum size=1.2cm,font={\ifEN\scriptsize\else\small\fi\bfseries},inner sep=0,text=#1!70!black,drop shadow={opacity=0.18}},
+  medalarrow/.style={-{Latex[length=2.5mm]},line width=1.1pt,ink!60}}
+
+% =====================================================================
+%  PAPER 1 — the hadith of the cloud as a six-panel story
+% =====================================================================
+\newcommand{\PanelCloudA}{%
+\begin{storypanel}{8}{5.8}{1}{\lbl{«بَيْنَا رَجُلٌ بِفَلَاةٍ مِنَ الْأَرْضِ، فَسَمِعَ صَوْتًا فِي سَحَابَةٍ: اسْقِ حَدِيقَةَ فُلَانٍ»}{“While a man was in a desert, he heard a voice in a cloud: ‘Water the garden of so-and-so.’”}}
+  \sunat{1.0}{4.9}{1}
+  \fill[sanddark] (0,1.1) -- (0,2.3) .. controls (1.5,2.8) and (2.8,2.0) .. (4.2,2.5) .. controls (5.5,2.9) and (6.8,2.2) .. (8,2.6) -- (8,1.1) -- cycle;
+  \fill[sand] (0,1.1) -- (0,1.8) .. controls (2,2.1) and (4,1.5) .. (8,1.9) -- (8,1.1) -- cycle;
+  \ripples{0.4}{1.4}{3}{0.9} \ripples{4.6}{1.35}{4}{0.7}
+  \rock{3.3}{1.5}{0.6} \rock{7.0}{1.4}{0.5}
+  \cloudat{3.2}{4.5}{1.0}{white!75!softslate}
+  \node[bubble,callout absolute pointer={(4.35,4.75)}] at (5.75,5.1) {\lbl{اسْقِ حديقةَ فلان}{Water the garden\\of so-and-so!}};
+  \foreach \i in {0,1,2} \draw[slate,line width=0.8pt] ($(4.35,4.1)+(\i*0.22,-\i*0.22)$) -- ++(0.3,-0.3);
+  \foreach \x/\y in {6.05/1.82,6.5/1.85,6.95/1.87,7.4/1.89} \fill[sanddark!80!brown] (\x,\y) ellipse (0.07 and 0.03);
+  \walker{5.45}{1.74}{1.15}{-1}{rose!60!white}
+  \node[tag] at (1.55,1.68) {\lbl{فلاة: صحراء واسعة}{desert: open land}\\\lbl{لا ماء فيها}{without water}};
+\end{storypanel}}
+
+\newcommand{\PanelCloudB}{%
+\begin{storypanel}{8}{5.8}{2}{\lbl{«فَتَنَحَّى ذَلِكَ السَّحَابُ، فَأَفْرَغَ مَاءَهُ فِي حَرَّةٍ»}{“That cloud moved aside and emptied its water onto a field of black stones.”}}
+  \fill[sand] (0,1.1) -- (0,2.0) .. controls (3,2.2) and (5,1.8) .. (8,2.05) -- (8,1.1) -- cycle;
+  \ripples{5.0}{1.4}{3}{0.7}
+  \fill[ink!80] (0.4,1.1) -- (0.4,1.8) -- (0.9,2.05) -- (1.5,1.85) -- (2.1,2.15) -- (2.8,1.9) -- (3.4,2.1) -- (4.1,1.85) -- (4.4,1.1) -- cycle;
+  \draw[ink!45,line width=0.6pt] (0.4,1.8) -- (0.9,2.05) -- (1.5,1.85) -- (2.1,2.15) -- (2.8,1.9) -- (3.4,2.1) -- (4.1,1.85);
+  \foreach \x/\y in {0.9/1.5,1.7/1.3,2.4/1.7,3.2/1.4,3.8/1.6,1.2/1.75} \fill[ink!55] (\x,\y) circle (0.06);
+  \fill[water] (1.5,1.48) ellipse (0.38 and 0.07) (2.95,1.38) ellipse (0.42 and 0.07);
+  \fill[white,opacity=0.6] (1.4,1.5) ellipse (0.12 and 0.02) (2.85,1.4) ellipse (0.14 and 0.02);
+  \cloudat[slate!45,dashed]{6.2}{4.85}{0.9}{skytop!80!white}
+  \draw[-{Latex[length=2.5mm]},slate,dashed,line width=0.9pt] (5.05,4.8) -- (3.75,4.6) node[midway,above,tag]{\lbl{تنحّى}{moved}};
+  \cloudat{2.4}{4.45}{1.0}{slate!35}
+  \foreach \x in {1.45,1.8,...,3.6} {\draw[water!80!slate,line width=0.8pt] (\x,4.05) -- ++(-0.2,-1.95);
+     \fill[water!80!slate] ($(\x,4.05)+(-0.1,-1.0)$) circle (0.035);}
+  \stander{6.3}{1.98}{1.1}{-1}{rose!60!white}
+  \node[font=\bfseries\Large,rose] at (6.3,3.95) {!};
+  \node[tag] (hl) at (4.75,3.05) {\lbl{حَرّة:}{ḥarrah:}\\\lbl{أرض ذات}{ground of}\\\lbl{حجارة سود}{black stones}};
+  \draw[ink!50] (hl.south) -- (4.0,2.0);
+\end{storypanel}}
+
+\def\chpath{(7.4,2.25) .. controls (6.4,1.55) and (5.4,2.35) .. (4.3,1.9) .. controls (3.2,1.5) and (2.2,2.1) .. (0.9,1.75)}
+\newcommand{\PanelCloudC}{%
+\begin{storypanel}{8}{5.8}{3}{\lbl{«فَإِذَا شَرْجَةٌ مِنْ تِلْكَ الشِّرَاجِ قَدِ اسْتَوْعَبَتْ ذَلِكَ الْمَاءَ كُلَّهُ، فَتَتَبَّعَ الْمَاءَ»}{“One of those channels had taken up all of that water, so he followed the water.”}}
+  \fill[sanddark!70!sand] (0,2.4) .. controls (2,2.95) and (5,2.6) .. (8,3.0) -- (8,2.4) -- cycle;
+  \fill[sand] (0,1.1) -- (0,2.7) .. controls (3,2.9) and (5,2.5) .. (8,2.8) -- (8,1.1) -- cycle;
+  \ripples{2.6}{1.3}{3}{0.8}
+  \fill[ink!80] (6.6,2.45) -- (7.0,2.7) -- (7.5,2.55) -- (8,2.75) -- (8,1.9) -- (6.9,2.05) -- cycle;
+  \draw[slate!75,line width=7pt,line cap=round] \chpath;
+  \draw[water,line width=4.6pt,line cap=round] \chpath;
+  \draw[white,opacity=0.7,line width=0.7pt,dash pattern=on 4pt off 7pt] \chpath;
+  \foreach \a/\b in {6.25/1.72,3.6/1.67,2.2/1.92} \draw[-{Latex[length=1.4mm]},slate,line width=0.6pt] (\a,\b) -- ++(-0.35,0.02);
+  \palm{0.45}{1.95}{1.05}
+  \bush{1.3}{2.0}{1.2}
+  \draw[dotted,ink!45,line width=1.1pt] (4.75,2.35) .. controls (5.6,2.6) .. (6.55,2.3);
+  \walker{4.3}{2.2}{1.0}{-1}{rose!60!white}
+  \node[tag] (cl) at (6.6,3.4) {\lbl{شَرْجة: مَسِيل ماء}{sharjah:\\a water channel}};
+  \draw[ink!50] (cl.south) -- (5.9,2.0);
+  \node[tag] at (2.0,4.9) {\lbl{الماء يقوده إلى صاحبه}{the water leads him\\to its owner}};
+\end{storypanel}}
+
+\newcommand{\PanelCloudD}{%
+\begin{storypanel}{8}{5.8}{4}{\lbl{«فَإِذَا رَجُلٌ قَائِمٌ فِي حَدِيقَتِهِ يُحَوِّلُ الْمَاءَ بِمِسْحَاتِهِ»}{“There was a man standing in his garden, turning the water with his spade.”}}
+  \fill[grass] (0,1.1) rectangle (4.85,2.65);
+  \fill[sand] (4.85,1.1) rectangle (8,2.65);
+  \ripples{5.4}{1.3}{2}{0.8}
+  \draw[slate!75,line width=6pt] (8,1.75) -- (4.6,1.72);
+  \draw[water,line width=3.8pt] (8,1.75) -- (4.6,1.72);
+  \foreach \y in {1.45,1.95,2.35} {\draw[slate!55,line width=2pt] (4.6,1.72) .. controls (3.8,\y) .. (0.2,\y);
+     \draw[water,line width=1pt] (4.6,1.72) .. controls (3.8,\y) .. (0.2,\y);}
+  \foreach \x in {0.4,1.0,...,4.0} {\tuft{\x}{1.62} \tuft{\x+0.3}{2.1}}
+  \fill[brown!45] (4.78,1.1) rectangle (4.95,1.5) (4.78,1.98) rectangle (4.95,2.65);
+  \draw[brown!30!black,line width=0.4pt] (4.78,1.3) -- (4.95,1.3) (4.78,2.2) -- (4.95,2.2) (4.78,2.42) -- (4.95,2.42);
+  \palm{0.8}{2.15}{1.25} \palm{2.05}{2.3}{1.05} \palm{3.3}{2.2}{1.15}
+  \bush{1.4}{1.6}{1.0} \bush{2.7}{1.55}{1.0}
+  \worker{3.95}{1.45}{1.12}{1}{deepgreen!45!white}
+  \walker{6.95}{1.6}{1.12}{-1}{rose!60!white}
+  \node[tag] (sp) at (6.1,4.3) {\lbl{مِسحاة: مجرفة}{misḥāh: a spade}\\\lbl{يحوِّل بها الماء}{for turning the water}};
+  \draw[ink!50] (sp.south) -- (4.85,1.6);
+  \node[tag,deepgreen] at (4.9,5.3) {\lbl{حديقة: بستان نخل وزرع}{garden: date palms and crops}};
+\end{storypanel}}
+
+\newcommand{\PanelCloudE}{%
+\begin{storypanel}{8}{5.8}{5}{\lbl{«يَا عَبْدَ اللهِ، مَا اسْمُكَ؟ … لِمَ تَسْأَلُنِي عَنِ اسْمِي؟»}{“O servant of Allah, what is your name?” … “Why do you ask me my name?”}}
+  \fill[grass] (0,1.1) rectangle (4.0,2.3);
+  \fill[sand] (4.0,1.1) rectangle (8,2.3);
+  \foreach \x in {0.3,0.9,...,3.6} {\tuft{\x}{1.6}}
+  \bush{0.55}{1.55}{1.3} \bush{1.2}{1.35}{0.9}
+  \worker{2.45}{1.25}{0.95}{1}{deepgreen!45!white}
+  \talker{5.75}{1.25}{0.95}{-1}{rose!60!white}
+  % two linked balloons per speaker: the upper one (said first) joins the lower one,
+  % whose tail points at the speaker; borders are tinted by speaker
+  \node[bubble,draw=deepgreen!70,callout absolute pointer={(2.5,2.8)}] (b3) at (1.9,3.6) {\lbl{(3) لِمَ تسألني}{(3) Why do you}\\\lbl{عن اسمي؟}{ask my name?}};
+  \node[bubble,draw=rose!70,text width=4.4cm,callout absolute pointer={(5.75,2.8)}] (b4) at (5.6,3.85) {\lbl{(4) سمعتُ صوتاً في السحاب يقول: «اسقِ حديقةَ فلانٍ» لاسمِك، فما تصنع فيها؟}{(4) I heard a voice in the cloud say, ‘Water the garden of so-and-so’ — your name. What do you do with it?}};
+  \node[bubble,draw=deepgreen!70,shape=rectangle] (b2) at (1.15,5.3) {\lbl{(2) فلان}{(2) So-and-so.}};
+  \node[bubble,draw=rose!70,shape=rectangle] (b1) at (4.8,5.3) {\lbl{(1) يا عبدَ الله، ما اسمُك؟}{(1) Your name, servant of Allah?}};
+  \draw[deepgreen!70,line width=0.8pt] (b2.south) -- (b2.south |- b3.north);
+  \draw[rose!70,line width=0.8pt] (b1.south) -- (b1.south |- b4.north);
+\end{storypanel}}
+
+\newcommand{\PanelCloudF}{%
+\begin{storypanel}{8}{5.8}{6}{\lbl{«فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ»}{“I give a third in charity, my family and I eat a third, and I put a third back into it.”}}
+  \fill[grass] (0,1.1) rectangle (8,2.15);
+  \foreach \x in {0.3,1.1,...,7.5} {\tuft{\x}{1.45}}
+  % harvest basket in the middle
+  \fill[black,opacity=0.12] (4.0,1.3) ellipse (0.6 and 0.06);
+  \fill[brown!55] (3.55,1.3) -- (4.45,1.3) -- (4.62,1.85) -- (3.38,1.85) -- cycle;
+  \foreach \y in {1.45,1.6,1.75} \draw[brown!35!black,line width=0.4pt] (3.45,\y) -- (4.55,\y);
+  \foreach \x in {3.6,3.8,...,4.4} \draw[brown!35!black,line width=0.3pt] (\x,1.3) -- (\x+0.05,1.85);
+  \foreach \x/\y in {3.55/1.95,3.75/2.0,3.95/2.05,4.15/2.0,4.35/1.95,3.85/2.17,4.05/2.2,3.65/2.12,4.25/2.13}
+     {\fill[brown!75!red] (\x,\y) circle (0.085); \fill[white,opacity=0.4] (\x-0.03,\y+0.03) circle (0.025);}
+  % share 1: charity (right)
+  \stander{6.25}{2.0}{0.72}{-1}{slate!40!white}
+  \stander{6.8}{2.0}{0.72}{-1}{gold!45!white}
+  \elder{7.35}{2.0}{0.72}{-1}{rose!35!white}
+  \node[tag,gold!60!black,text width=2.5cm] at (6.65,4.2) {\lbl{\textbf{ثلث: صدقة}}{\textbf{one third: charity}}\\\lbl{للمساكين والسائلين}{for the poor, those who ask,}\\\lbl{وابن السبيل}{and travellers}};
+  \draw[-{Latex[length=2.5mm]},gold!80!black,line width=1.3pt] (4.65,2.05) to[bend left=20] (5.9,2.55);
+  % share 2: family (left)
+  \house{0.3}{2.0}{1.05}
+  \stander{1.8}{2.0}{0.8}{1}{deepgreen!45!white}
+  \stander{2.15}{2.0}{0.5}{1}{gold!50!white}
+  \stander{2.4}{2.0}{0.45}{1}{rose!45!white}
+  \node[tag,deepgreen,text width=2.3cm] at (1.3,3.75) {\lbl{\textbf{ثلث: نفقة}}{\textbf{one third: family}}\\\lbl{آكل أنا وعيالي}{I and my family eat}};
+  \draw[-{Latex[length=2.5mm]},deepgreen,line width=1.3pt] (3.35,2.05) to[bend right=20] (2.7,2.55);
+  % share 3: back into the garden (top)
+  \fill[earth!80] (3.0,3.68) rectangle (5.0,3.8);
+  \foreach \x in {3.3,3.75,4.2,4.65} {\sapling{\x}{3.8}{0.8}}
+  \draw[-{Latex[length=2.5mm]},slate,line width=1.3pt] (4.0,2.35) -- (4.0,3.6);
+  \node[tag,slate,text width=3.0cm] at (4.0,4.9) {\lbl{\textbf{ثلث: أردّ فيها}}{\textbf{one third: back into it}}\\\lbl{بذر وسقي وعمارة}{seed, water and upkeep}};
+  % thirds pie
+  \fill[gold!75] (0.6,5.1) -- ++(90:0.34) arc (90:210:0.34) -- cycle;
+  \fill[deepgreen!75] (0.6,5.1) -- ++(210:0.34) arc (210:330:0.34) -- cycle;
+  \fill[slate!75] (0.6,5.1) -- ++(330:0.34) arc (330:450:0.34) -- cycle;
+  \draw[white,line width=0.8pt] (0.6,5.1) -- ++(90:0.34) (0.6,5.1) -- ++(210:0.34) (0.6,5.1) -- ++(330:0.34);
+  \node[tag] at (0.92,4.57) {\lbl{ثلاثة أثلاث}{three thirds}};
+\end{storypanel}}
+
+\newcommand{\PanelsCloudStory}{%
+\begin{LTR}
+\ifEN
+\PanelCloudA\hspace{4mm}\PanelCloudB\\[4mm]
+\PanelCloudC\hspace{4mm}\PanelCloudD\\[4mm]
+\PanelCloudE\hspace{4mm}\PanelCloudF
+\else
+\PanelCloudB\hspace{4mm}\PanelCloudA\\[4mm]
+\PanelCloudD\hspace{4mm}\PanelCloudC\\[4mm]
+\PanelCloudF\hspace{4mm}\PanelCloudE
+\fi
+\end{LTR}}
+\newcommand{\FigCloudStory}{%
+\begin{figure}[p]
+\centering
+\PanelsCloudStory
+\caption{\lbl{حديث صاحب الحديقة في ست لوحات (تُقرأ من اليمين إلى اليسار، ومن الأعلى إلى الأسفل). الأشخاص مرسومون بلا ملامح. [مسلم: 2984]}{The hadith of the garden owner in six panels (read left to right, top to bottom). People are drawn without faces. [Sahih Muslim 2984]}}
+\label{fig:cloudstory}
+\end{figure}}
+
+% =====================================================================
+%  PAPER 2 — planting at the Hour, and the planter's journey
+% =====================================================================
+\newcommand{\PanelSeedlingHour}{%
+\begin{LTR}
+\begin{storypanel}{16.4}{5.6}{}{\lbl{«إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ»}{“If the Hour comes while one of you holds a palm seedling, then if he is able to plant it before it comes, let him do so.”}}
+  % axis shadings are not flipped by the mirroring scope, so swap the colours by hand
+  \ifEN\shade[left color=rose!18,right color=slate!80] (0,1.1) rectangle (16.4,5.6);
+  \else\shade[left color=slate!80,right color=rose!18] (0,1.1) rectangle (16.4,5.6);\fi
+  \foreach \x/\y in {1.6/5.0,3.2/4.4,4.8/5.25,6.4/4.7,2.4/3.6,0.8/4.2} {
+     \draw[gold!80,line width=0.8pt] (\x,\y) -- ++(-0.6,-0.4); \fill[gold] (\x,\y) circle (0.05);}
+  \foreach \x/\y in {0.5/5.3,2.0/4.9,4.0/3.9,5.6/4.3,7.2/5.3,1.2/3.3} \fill[white,opacity=0.7] (\x,\y) circle (0.02);
+  \foreach \x/\y in {11.2/4.95,13.6/4.6,15.3/5.05} {\cloudat[slate!60]{\x}{\y}{0.7}{slate!40}}
+  \fill[earth] (0,1.1) -- (0,2.05) .. controls (5,2.2) and (11,1.9) .. (16.4,2.1) -- (16.4,1.1) -- cycle;
+  \fill[earth!80!black,opacity=0.5] (0,1.1) rectangle (16.4,1.35);
+  \draw[ink!70,line width=0.7pt] (2.0,1.95) -- (2.4,1.6) -- (2.3,1.35) (3.6,1.98) -- (3.9,1.7) -- (4.3,1.6) (13.4,2.0) -- (13.0,1.65) (6.0,2.0) -- (6.3,1.7);
+  \rock{1.0}{1.6}{0.6} \rock{15.6}{1.5}{0.7}
+  % the planter
+  \fill[earth!60!black] (9.12,1.99) ellipse (0.32 and 0.07);
+  \fill[earth!80!black] (9.75,1.99) arc (180:0:0.25 and 0.14);
+  \draw[brown!55!black,line width=1.3pt] (10.4,2.0) -- (10.85,2.55);
+  \fill[gray!60] (10.32,1.92) -- (10.5,2.1) -- (10.55,1.96) -- cycle;
+  \kneeler{8.15}{1.98}{1.45}{1}{deepgreen!45!white}
+  \sapling{9.08}{2.0}{1.35}
+  \palm{14.3}{2.05}{0.9}
+  \node[font=\small,white,align=center] at (3.9,2.9) {\lbl{السماء تتغيّر… والساعة تقوم}{the sky is changing… the Hour has come}};
+  \node[bubble,callout absolute pointer={(8.55,3.85)}] at (5.8,4.65) {\lbl{العمل نفسه هو المطلوب، لا انتظار ثمرته}{the deed itself is what matters,\\not waiting for its fruit}};
+  \node[tag,white,fill=ink!70,fill opacity=0.55,text opacity=1,rounded corners=2pt,inner sep=2.5pt] (fs) at (11.25,3.4) {\lbl{الفسيلة: نخلة صغيرة}{fasīlah: a young palm offshoot,}\\\lbl{تُقطع من أمّها فتُغرس}{cut from its mother and planted}};
+  \draw[white!70] (fs.south) -- (9.4,2.55);
+\end{storypanel}
+\end{LTR}}
+\newcommand{\FigSeedlingHour}{%
+\begin{figure}[htbp]
+\centering
+\PanelSeedlingHour
+\caption{\lbl{حديث الفسيلة: رجل يغرس نخلة صغيرة والساعة تقوم من حوله. لن يرى ثمرها، ومع ذلك يُتمّ غرسها.}{The seedling hadith: a man plants a young palm while the Hour begins around him. He will never see its fruit, yet he finishes planting it.}}
+\label{fig:seedling}
+\end{figure}}
+
+\newcommand{\PanelLifeJourney}{%
+\begin{LTR}
+\begin{storypanel}{16.4}{6.4}{}{\lbl{رحلة الغارس: الموت قيامته الصغرى، وأجر غرسه يجري بعده، ثم يُبعث فكأنه لبث «يوماً أو بعض يوم»}{The planter's journey: death is his minor Qiyamah, the reward of his planting keeps flowing after it, then he is raised as if he stayed “a day or part of a day”.}}
+  \fill[grass] (4.1,1.1) rectangle (16.4,1.95);
+  \fill[earth!70] (4.1,1.1) rectangle (8.2,1.95);
+  \fill[gold!20] (0,1.1) rectangle (4.1,1.95);
+  \fill[white,opacity=0.35] (0,1.95) rectangle (4.1,6.4);
+  \foreach \x in {8.6,9.4,...,16.2} {\tuft{\x}{1.5}}
+  % scene 1: youth
+  \kneeler{13.6}{1.95}{1.15}{1}{deepgreen!45!white}
+  \sapling{14.33}{1.95}{1.1}
+  \bush{15.6}{2.05}{1.2}
+  \node[tag,text width=3.7cm] at (14.3,5.6) {\lbl{\textbf{1. في شبابه}}{\textbf{1. In his youth}}\\\lbl{يغرس وهو قادر}{he plants while he is able}};
+  % scene 2: old age / final illness
+  \palm{11.35}{1.95}{0.85}
+  \elder{10.55}{1.95}{1.15}{-1}{deepgreen!45!white}
+  \sapling{9.7}{1.95}{0.95}
+  \node[tag,text width=3.7cm] at (10.25,5.6) {\lbl{\textbf{2. في كِبَره أو مرضه}}{\textbf{2. In old age or final illness}}\\\lbl{يغرس وإن كان سيموت غداً}{he plants even if he dies tomorrow}};
+  % death line
+  \draw[rose,line width=1.3pt,dashed] (8.2,1.95) -- (8.2,5.0);
+  \node[font=\scriptsize\bfseries,rose,fill=white,rounded corners=2pt,inner sep=2pt,align=center] at (8.2,4.55) {\lbl{الموت}{death =}\\\lbl{القيامة الصغرى}{the minor Qiyamah}};
+  % scene 3: grave, tree keeps giving
+  \gravemound{6.95}{1.95}
+  \palm{5.45}{1.95}{1.05}
+  \bird{5.75}{4.75} \bird{6.3}{4.55} \bird{6.75}{4.8}
+  \stander{4.75}{1.95}{0.9}{1}{slate!40!white}
+  \foreach \x/\y in {6.35/3.3,6.65/3.0,6.9/2.65,7.05/2.3} \node[gold!80!black,font=\bfseries] at (\x,\y) {+};
+  \node[tag,text width=3.7cm] at (6.15,5.6) {\lbl{\textbf{3. في قبره}}{\textbf{3. In his grave}}\\\lbl{يأكل من نخله طير وإنسان: صدقة جارية}{birds and people eat from his palm: ongoing charity}};
+  % resurrection line
+  \draw[slate,line width=1.3pt,dashed] (4.1,1.95) -- (4.1,5.0);
+  \node[font=\scriptsize\bfseries,slate,fill=white,rounded corners=2pt,inner sep=2pt,align=center] at (4.1,4.55) {\lbl{القيامة}{the major}\\\lbl{الكبرى}{Qiyamah}};
+  % scene 4: resurrection
+  \foreach \a in {15,35,...,165} \draw[gold!70,line width=1pt] ($(2.05,1.95)+(\a:0.62)$) -- ($(2.05,1.95)+(\a:1.7)$);
+  \fill[sun] (2.6,1.95) arc (0:180:0.55) -- cycle;
+  \foreach \x in {0.55,0.95,3.15,3.55} {\stander{\x}{1.95}{0.62}{1}{white!70!slate}}
+  \node[tag,text width=3.7cm] at (2.05,5.6) {\lbl{\textbf{4. البعث}}{\textbf{4. Resurrection}}\\\lbl{«لبثنا يوماً أو بعض يوم»}{“we stayed a day or part of a day”}};
+\end{storypanel}
+\end{LTR}}
+\newcommand{\FigLifeJourney}{%
+\begin{figure}[htbp]
+\centering
+\PanelLifeJourney
+\caption{\lbl{رحلة الغارس في أربع مراحل. [النجم: 39]، [المؤمنون: 112–113]، [البخاري: 2320؛ مسلم: 1553]، [مسلم: 1631].}{The planter's journey in four stages. [An-Najm 53:39], [Al-Mu'minun 23:112–113], [Bukhari 2320; Muslim 1553], [Muslim 1631].}}
+\label{fig:lifejourney}
+\end{figure}}
+
+% =====================================================================
+%  PAPER 3 — the four modes of creation (symbols only, no figures)
+% =====================================================================
+\newcommand{\PanelAdam}{%
+\begin{storypanel}{3.95}{6.25}{1}{\lbl{\Q{خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ}\\\mbox{[آل عمران: 59]}}{“He created him from dust, then said to him ‘Be’, and he was.” [Al ʿImran 3:59]}}
+  \begin{scope}[yshift=0.8cm]
+  \fill[earth!60] (0,1.1) rectangle (3.95,1.6);
+  \fill[earth] (0.65,1.6) .. controls (1.2,2.75) and (2.75,2.75) .. (3.3,1.6) -- cycle;
+  \fill[white,opacity=0.15] (1.1,1.9) .. controls (1.5,2.45) and (2.2,2.45) .. (2.5,2.2) .. controls (2.0,2.3) and (1.5,2.2) .. (1.1,1.9);
+  \foreach \x/\y in {1.3/1.9,1.8/2.2,2.3/1.95,2.6/1.75,1.6/1.7,2.05/2.4} \fill[earth!60!black] (\x,\y) circle (0.04);
+  \node[tag] at (1.98,\ifEN 1.35\else 1.32\fi) {\lbl{تراب وطين}{dust and clay}};
+  \draw[medalarrow] (1.98,2.6) -- (1.98,3.75);
+  \node[font=\Large\bfseries,gold!85!black] at (3.0,3.15) {\lbl{كُن}{“Be”}};
+  \sparkle{2.5}{3.65}{gold} \sparkle{3.5}{2.45}{gold}
+  \node[medal=rose] at (1.98,4.45) {\lbl{آدم}{Adam}};
+  \end{scope}
+\end{storypanel}}
+
+\newcommand{\PanelHawwa}{%
+\begin{storypanel}{3.95}{6.25}{2}{\lbl{\Q{وَخَلَقَ مِنْهَا زَوْجَهَا}\\\mbox{[النساء: 1]}}{“…and created from it its mate.” [An-Nisa' 4:1]}}
+  \begin{scope}[yshift=0.8cm]
+  \node[medal=rose] (a) at (1.98,4.45) {\lbl{آدم}{Adam}};
+  \draw[ink!45,line width=4.5pt,line cap=round] (1.4,3.15) arc (160:20:0.62 and 0.3);
+  \draw[white,line width=2.4pt,line cap=round] (1.4,3.15) arc (160:20:0.62 and 0.3);
+  \node[tag] at (3.25,3.25) {\lbl{ضِلَع}{rib}};
+  \draw[medalarrow] (a.south) -- (1.98,3.45);
+  \draw[medalarrow] (1.98,3.05) -- (1.98,2.55);
+  \node[medal=gold] at (1.98,1.95) {\lbl{حواء}{Hawwa}};
+  \end{scope}
+\end{storypanel}}
+
+\newcommand{\PanelBani}{%
+\begin{storypanel}{3.95}{6.25}{3}{\lbl{\Q{وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً}\\\mbox{[النساء: 1]}}{“…and spread from them many men and women.” [An-Nisa' 4:1]}}
+  \begin{scope}[yshift=0.8cm]
+  \node[medal=deepgreen,minimum size=1.1cm] (m) at (2.6,4.3) {\lbl{ذكر}{male}};
+  \node[medal=gold,minimum size=1.1cm] (f) at (1.36,4.3) {\lbl{أنثى}{female}};
+  \draw[ink!50,line width=1pt] (m.south) |- (1.98,3.5) -| (f.south);
+  \coordinate (j) at (1.98,3.5);
+  \foreach \x [count=\i] in {0.55,1.25,1.98,2.7,3.4} {
+     \draw[ink!40] (j) -- (\x,2.85);
+     \pgfmathsetmacro{\c}{mod(\i,2)==0 ? "gold" : "deepgreen"}
+     \fill[\c!70] (\x,2.85) circle (0.17);}
+  \foreach \x [count=\i] in {0.35,0.75,1.15,1.55,1.95,2.35,2.75,3.15,3.55} {
+     \pgfmathsetmacro{\c}{mod(\i,2)==0 ? "deepgreen" : "gold"}
+     \fill[\c!55] (\x,1.85) circle (0.11);}
+  \foreach \x in {0.55,1.25,1.98,2.7,3.4} \draw[ink!25] (\x,2.68) -- (\x,2.0);
+  \node[tag] at (1.98,\ifEN 1.4\else 1.3\fi) {\lbl{… إلى يوم القيامة}{… until the Last Day}};
+  \end{scope}
+\end{storypanel}}
+
+\newcommand{\PanelIsa}{%
+\begin{storypanel}{3.95}{6.25}{4}{\lbl{\Q{إِذَا قَضَىٰ أَمْرًا فَإِنَّمَا يَقُولُ لَهُ كُن فَيَكُونُ}\\\mbox{[آل عمران: 47]}}{“When He decrees a matter, He only says to it ‘Be’, and it is.” [Al ʿImran 3:47]}}
+  \begin{scope}[yshift=0.8cm]
+  \node[medal=gold] (my) at (1.98,4.45) {\lbl{مريم}{Maryam}};
+  % light from the corner opposite the number badge
+  \foreach \a in {295,310,325,340} \draw[gold!70,line width=0.9pt,line cap=round] (0,5.45) -- ++(\a:1.2);
+  \draw[medalarrow] (my.south) -- (1.98,2.55);
+  \node[font=\Large\bfseries,gold!85!black] at (2.95,3.25) {\lbl{كُن}{“Be”}};
+  \sparkle{3.3}{3.85}{gold}
+  \node[tag,text width=1.5cm] at (0.85,3.25) {\lbl{فنفخنا فيه من روحنا}{“We breathed into it of Our spirit”}};
+  \node[medal=slate] at (1.98,1.95) {\lbl{عيسى}{ʿĪsā}};
+  \end{scope}
+\end{storypanel}}
+
+\newcommand{\PanelCreationModes}{%
+{\def\panelstrip{1.9}%
+\begin{LTR}
+\ifEN
+\PanelAdam\hspace{2mm}\PanelHawwa\hspace{2mm}\PanelBani\hspace{2mm}\PanelIsa
+\else
+\PanelIsa\hspace{2mm}\PanelBani\hspace{2mm}\PanelHawwa\hspace{2mm}\PanelAdam
+\fi
+\end{LTR}}}
+\newcommand{\FigCreationModes}{%
+\begin{figure}[htbp]
+\centering
+\PanelCreationModes
+\caption{\lbl{صور الخلق الأربع بالترتيب التاريخي (من اليمين). احتراماً للأنبياء ولمريم عليهم السلام لم تُرسم لهم صور، واكتُفي بأسمائهم داخل دوائر. وقصة عيسى: [مريم: 16–22]، [التحريم: 12].}{The four modes of creation in historical order (from the left). Out of respect, the prophets and Maryam (peace be upon them) are not drawn; only their names appear, in circles. The story of ʿĪsā: [Maryam 19:16–22], [At-Tahrim 66:12].}}
+\label{fig:modes}
+\end{figure}}
+
+% mini 2x2 grid: {x}{y}{Adam}{Hawwa}{Bani Adam}{Isa}  (colour or "white")
+% layout as in the big grid: right column = with a father, left = without; top row = with a mother.
+\newcommand{\minigrid}[6]{\begin{scope}[shift={(#1,#2)}]
+  \fill[#5] (0.02,0.02) rectangle (0.78,0.78);   % top-right: children of Adam
+  \fill[#4] (0.02,-0.02) rectangle (0.78,-0.78); % bottom-right: Hawwa
+  \fill[#6] (-0.02,0.02) rectangle (-0.78,0.78); % top-left: Isa
+  \fill[#3] (-0.02,-0.02) rectangle (-0.78,-0.78); % bottom-left: Adam
+  \draw[ink!50,line width=0.6pt] (-0.8,-0.8) rectangle (0.8,0.8) (-0.8,0) -- (0.8,0) (0,-0.8) -- (0,0.8);
+  \node[font=\tiny,ink!70] at (0.4,0.4) {\lbl{ذ+أ}{M+F}}; \node[font=\tiny,ink!70] at (0.4,-0.4) {\lbl{ذ}{M}};
+  \node[font=\tiny,ink!70] at (-0.4,0.4) {\lbl{أ}{F}};   \node[font=\tiny,ink!70] at (-0.4,-0.4) {—};
+\end{scope}}
+\newcommand{\FigCreationProgress}{%
+\begin{figure}[htbp]
+\centering
+\ifEN\def\gA{0}\def\gB{3.9}\def\gC{7.8}\def\gD{11.7}\def\gdir{1}\else\def\gA{11.7}\def\gB{7.8}\def\gC{3.9}\def\gD{0}\def\gdir{-1}\fi
+\begin{LTR}
+\begin{tikzpicture}[scale=1.1]
+  \minigrid{\gA}{0}{rose!45}{white}{white}{white}
+  \minigrid{\gB}{0}{rose!45}{gold!45}{white}{white}
+  \minigrid{\gC}{0}{rose!45}{gold!45}{deepgreen!35}{white}
+  \minigrid{\gD}{0}{rose!45}{gold!45}{deepgreen!35}{slate!45}
+  \draw[deepgreen,line width=1.4pt,rounded corners=1pt] ({\gD-0.84},-0.84) rectangle ({\gD+0.84},0.84);
+  \foreach \x in {\gA,\gB,\gC} \draw[medalarrow] ({\x+\gdir*1.05},0) -- ({\x+\gdir*2.85},0);
+  \node[tag,font=\small,anchor=north] at (\gA,-0.98) {\lbl{بعد آدم}{after Adam}\\\lbl{1 من 4}{1 of 4}};
+  \node[tag,font=\small,anchor=north] at (\gB,-0.98) {\lbl{بعد حواء}{after Hawwa}\\\lbl{2 من 4}{2 of 4}};
+  \node[tag,font=\small,anchor=north] at (\gC,-0.98) {\lbl{بعد بني آدم}{after the children of Adam}\\\lbl{3 من 4}{3 of 4}};
+  \node[tag,font=\small\bfseries,deepgreen,anchor=north] at (\gD,-0.98) {\lbl{بعد عيسى}{after ʿĪsā}\\\lbl{4 من 4 — اكتملت}{4 of 4: complete}};
+  \draw[deepgreen,line width=2pt,line cap=round] ({\gD+0.55},1.12) -- ({\gD+0.75},0.92) -- ({\gD+1.15},1.42);
+\end{tikzpicture}
+\end{LTR}
+\caption{\lbl{كيف امتلأت خانات القسمة الرباعية عبر التاريخ. (ذ = من ذكر، أ = من أنثى.) لولا خلق عيسى عليه السلام لبقيت خانة «من أنثى بلا ذكر» فارغة.}{How the four cells filled over history (M = from a male, F = from a female). Without the creation of ʿĪsā (peace be upon him), the cell “from a female without a male” would have stayed empty.}}
+\label{fig:progress}
+\end{figure}}
+
+% =====================================================================
+%  PAPER 3 — the four modes as the corners of a square (Gray-code path)
+% =====================================================================
+\newcommand{\DiagCreationCube}{%
+\begin{LTR}
+\begin{tikzpicture}[
+  corner/.style={medal=##1,minimum size=1.55cm,align=center},
+  bitlbl/.style={font=\small,text=ink!80},
+  gstep/.style={-{Latex[length=3mm]},line width=1.8pt},
+  % a bare colour on a node would also recolour the white fill, so colour only the text
+  steplbl/.style={font=\footnotesize,fill=white,draw=##1,draw opacity=0.35,text=##1,rounded corners=2pt,inner sep=2.5pt,align=center}]
+  % axes
+  \draw[-{Latex[length=2.5mm]},ink!45,line width=0.8pt] (-1.4,-1.6) -- (7.4,-1.6) node[right,font=\footnotesize,ink!70] {\lbl{$a$: أصل من ذكر}{$a$: origin from a male}};
+  \draw[-{Latex[length=2.5mm]},ink!45,line width=0.8pt] (-1.4,-1.6) -- (-1.4,5.6) node[above,font=\footnotesize,ink!70] {\lbl{$m$: أصل من أنثى}{$m$: origin from a female}};
+  \foreach \x/\v in {0/0,6/1} {\draw[ink!45,line width=0.8pt] (\x,-1.6) -- ++(0,-0.1); \node[font=\footnotesize,ink!60,below] at (\x,-1.7) {$a=\v$};}
+  \foreach \y/\v in {0/0,4.2/1} {\draw[ink!45,line width=0.8pt] (-1.4,\y) -- ++(-0.1,0); \node[font=\footnotesize,ink!60,rotate=90,above] at (-1.5,\y) {$m=\v$};}
+  % faint square
+  \draw[ink!12,line width=6pt,line join=round] (0,0) rectangle (6,4.2);
+  % historical Gray-code path
+  \draw[gstep,rose!80!black]  (0.85,0) -- (5.15,0);
+  \draw[gstep,gold!85!black] (6,0.85) -- (6,3.35);
+  \draw[gstep,slate]         (5.15,4.2) -- (0.85,4.2);
+  \draw[-{Latex[length=3mm]},line width=1.2pt,dash pattern=on 4pt off 3pt,ink!45] (0,3.35) -- (0,0.85);
+  \node[steplbl=rose!70!black]  at (3,0)   {\lbl{خطوة 1}{step 1:}\\\lbl{إضافة الذكر}{add a male origin}};
+  \node[steplbl=gold!60!black]  at (6,2.1) {\lbl{خطوة 2}{step 2:}\\\lbl{إضافة الأنثى}{add a female origin}};
+  \node[steplbl=slate!85!black] at (3,4.2) {\lbl{خطوة 3}{step 3:}\\\lbl{رفع الذكر}{remove the male origin}};
+  \node[steplbl=ink!60] at (0,2.1) {\lbl{خطوة واحدة}{one step}\\\lbl{تُغلق الدورة}{closes the cycle}};
+  % corners
+  \node[corner=rose]      (A) at (0,0)   {\lbl{آدم}{Adam}};
+  \node[corner=gold]      (H) at (6,0)   {\lbl{حواء}{Hawwa}};
+  \node[corner=deepgreen] (B) at (6,4.2) {\lbl{بنو آدم}{children\\of Adam}};
+  \node[corner=slate]     (I) at (0,4.2) {\lbl{عيسى}{ʿĪsā}};
+  \node[bitlbl,below=1mm] at (A.south) {$(0,0)$};
+  \node[bitlbl,below=1mm] at (H.south) {$(1,0)$};
+  \node[bitlbl,above=1mm] at (B.north) {$(1,1)$};
+  \node[bitlbl,above=1mm] at (I.north) {$(0,1)$};
+  \foreach \n/\c in {1/A,2/H,3/B,4/I} \node[circle,fill=ink,text=white,font=\scriptsize\bfseries,minimum size=0.45cm,inner sep=0] at ($(\c.north east)+(0.05,0.05)$) {\n};
+  % summary box
+  \node[draw=deepgreen,fill=softgreen,rounded corners=3pt,align=center,font=\small,inner sep=5pt] at (10.3,2.1)
+     {$S=\{0,1\}^2$\\[2pt] $|S|=2^2=4$\\[5pt]
+      \ifEN before ʿĪsā: $|R|=3$\\[3pt] after ʿĪsā: $R=S$%
+      \else \RL{قبل عيسى:}\\[1pt] $|R|=3$\\[4pt] \RL{بعد عيسى:}\\[1pt] $R=S$\fi
+      \\[5pt] \lbl{\textbf{اكتملت القسمة}}{\textbf{the division is complete}}};
+\end{tikzpicture}
+\end{LTR}}
+\newcommand{\FigCreationCube}[1][1]{% optional: scale factor for the diagram
+\begin{figure}[htbp]
+\centering
+\scalebox{#1}{\DiagCreationCube}
+\caption{\lbl{صور الخلق الأربع رؤوساً لمربّع: كل رأس زوج $(a,m)$. الترتيب التاريخي ($4\leftarrow 3\leftarrow 2\leftarrow 1$) يغيّر في كل خطوة أصلاً واحداً فقط، فهو «رمز غراي» ومسار هاميلتوني يمرّ على كل الرؤوس مرة واحدة، وبعيسى عليه السلام اكتمل المرور على المربّع.}{The four modes of creation as the corners of a square: each corner is a pair $(a,m)$. The historical order (1→2→3→4) changes exactly one origin at each step, so it is a Gray code and a Hamiltonian path that visits every corner once; with ʿĪsā (peace be upon him) the square is fully covered.}}
+\label{fig:cube}
+\end{figure}}
+
+
+% =====================================================================
+%  "The idea in brief" — shared by the full books and the one-pagers
+% =====================================================================
+\newtcolorbox{briefbox}{enhanced,colback=softgreen,colframe=deepgreen,boxrule=0pt,leftrule=3pt,rightrule=3pt,
+  arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,coltitle=deepgreen,colbacktitle=softgreen,
+  title={\lbl{الفكرة باختصار}{The idea in brief}}}
+\newcommand{\briefitems}[1]{\begin{briefbox}\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=0pt]#1\end{itemize}\end{briefbox}}
+\newcommand{\BriefOne}{\briefitems{
+  \item \lbl{المال الذي آتاك الله يُقسم ثلاثة أنصبة: نصيب للآخرة، ونصيب لك ولأهلك، ونصيب يُعاد إلى مصدر الرزق لينمو.}{The wealth Allah gives you has three shares: one for the Hereafter, one for you and your family, and one put back into its source so it keeps growing.}
+  \item \lbl{القرآن يأمر [القصص: 77]، والسنة تُري التطبيق العملي [مسلم: 2984]: تكامل لا تكرار.}{The Qur'an gives the command [Al-Qasas 28:77]; the Sunnah shows it in practice [Muslim 2984]. They complete each other.}
+  \item \lbl{والمنهج كله بين حدّين: لا فرح بطر، ولا إفساد في الأرض.}{All of it sits between two limits: no arrogant exultation, and no corruption in the land.}
+  \item \lbl{من أحسن في رزقه سخّر الله له الأسباب، كما سُخّر السحاب باسم صاحب الحديقة.}{Whoever handles his provision well, Allah makes the means serve him, as the cloud was sent by name to the garden owner.}}}
+\newcommand{\BriefTwo}{\briefitems{
+  \item \lbl{اعمل الخير ولو بقيت لحظة واحدة؛ فالمطلوب العمل، لا رؤية ثمرته.}{Do good even if only one moment remains: what is asked is the deed, not seeing its fruit.}
+  \item \lbl{لكل إنسان قيامته الصغرى: موته، ووقته مجهول وقد يأتي بغتة [لقمان: 34].}{Every person has a minor Qiyamah, their death, and its time is unknown and may come suddenly [Luqman 31:34].}
+  \item \lbl{والغرس صدقة جارية يجري أجرها بعد الموت [البخاري: 2320؛ مسلم: 1631].}{Planting is ongoing charity whose reward continues after death [Bukhari 2320; Muslim 1631].}
+  \item \lbl{فاغرس اليوم كأن الساعة تقوم غداً.}{So plant today as if the Hour were coming tomorrow.}}}
+\newcommand{\BriefThree}{\briefitems{
+  \item \lbl{صور الخلق الممكنة أربع لا غير: لا من ذكر ولا أنثى، من ذكر فقط، من ذكر وأنثى، من أنثى فقط.}{There are exactly four possible modes of creation: from neither male nor female, from a male only, from both, and from a female only.}
+  \item \lbl{وقعت الأربع كلها: آدم، ثم حواء، ثم بنو آدم، ثم عيسى — وبه اكتملت القسمة.}{All four happened: Adam, then Hawwa, then the children of Adam, then ʿĪsā, with whom the set was complete.}
+  \item \lbl{ولو لم يُخلق عيسى لبقيت صورة «من أنثى بلا ذكر» بلا شاهد، ولسهل على أحدٍ اليوم أن يقول: لعلها خارج القدرة. فجعله الله \mbox{«آيةً للناس»} [مريم: 21].}{Had ʿĪsā not been created, “from a female without a male” would have no witness, and someone today could easily say it is beyond God's power. So Allah made him “a sign for people” [Maryam 19:21].}
+  \item \lbl{خلقه من غير أب آية على القدرة لا على الألوهية؛ فآدم خُلق بلا أب ولا أم [آل عمران: 59].}{Being created without a father is a sign of Allah's power, not of divinity: Adam had neither father nor mother [Al ʿImran 3:59].}
+  \item \lbl{رياضياً: الترتيب التاريخي «رمز غراي» يمرّ على الاحتمالات الأربعة كلها، كل خطوة تغيّر أصلاً واحداً.}{Mathematically, the historical order is a Gray code that visits all four possibilities, changing one origin at each step.}}}
+
+
+% =====================================================================
+%  PAPER 1 — the six "qard" verses as a four-step ladder
+%  invitation -> praise -> obligation -> deserves account, but Allah is Haleem
+% =====================================================================
+\newcommand{\DiagQardLadder}{%
+\begin{figure}[htbp]
+\centering
+\begin{LTR}
+\begin{tikzpicture}[
+  stepbox/.style={rounded corners=4pt,draw=##1,fill=##1!12,line width=0.9pt,text width=3.45cm,minimum height=1.5cm,align=center,inner sep=4pt},
+  rise/.style={-{Latex[length=3mm]},line width=1.6pt,ink!55}]
+  \ifEN\def\sx{1}\else\def\sx{-1}\fi
+  % four rising steps (left-to-right in English, right-to-left in Arabic)
+  \fill[ink!8] ({\sx*0},0) -- ({\sx*0},0.6) -- ({\sx*4.1},0.6) -- ({\sx*4.1},1.5) -- ({\sx*8.2},1.5) -- ({\sx*8.2},2.4) -- ({\sx*12.3},2.4) -- ({\sx*12.3},3.3) -- ({\sx*16.4},3.3) -- ({\sx*16.4},0) -- cycle;
+  \node[stepbox=slate]     (s1) at ({\sx*2.05},1.45)  {\textbf{\lbl{1. دعوة وترغيب}{1. Invitation}}\\[1pt]\footnotesize\lbl{«مَن ذا الذي يُقرض الله»}{“Who will lend Allah…?”}\\\scriptsize\lbl{[البقرة: 245]، [الحديد: 11]}{[2:245], [57:11]}};
+  \node[stepbox=gold]      (s2) at ({\sx*6.15},2.35)  {\textbf{\lbl{2. ثناء ووعد}{2. Praise and promise}}\\[1pt]\footnotesize\lbl{«إنّ المصّدّقين… وأقرضوا»}{“Those who give… and lend”}\\\scriptsize\lbl{[الحديد: 18]}{[57:18]}};
+  \node[stepbox=deepgreen] (s3) at ({\sx*10.25},3.25) {\textbf{\lbl{3. أمر وإلزام}{3. Command and obligation}}\\[1pt]\footnotesize\lbl{«وأقيموا الصلاة وآتوا الزكاة وأقرضوا»}{prayer, zakat… “and lend”}\\\scriptsize\lbl{[المزمل: 20]، ويشهد له [المائدة: 12]}{[73:20], supported by [5:12]}};
+  \node[stepbox=rose]      (s4) at ({\sx*14.35},4.15) {\textbf{\lbl{4. تقصيرٌ يستحق المؤاخذة}{4. Falling short deserves account}}\\[1pt]\footnotesize\lbl{«ويغفر لكم ۚ والله شكور حليم»}{“…and forgive you. Allah is Appreciative, Forbearing”}\\\scriptsize\lbl{[التغابن: 17]}{[64:17]}};
+  \ifEN
+  \draw[rise] (s1.north) to[bend left=25] (s2.west);
+  \draw[rise] (s2.north) to[bend left=25] (s3.west);
+  \draw[rise] (s3.north) to[bend left=25] (s4.west);
+  \else
+  \draw[rise] (s1.north) to[bend right=25] (s2.east);
+  \draw[rise] (s2.north) to[bend right=25] (s3.east);
+  \draw[rise] (s3.north) to[bend right=25] (s4.east);
+  \fi
+  \node[font=\small\bfseries,rose!80!black,align=center,text width=5.2cm] at ({\sx*13.6},6.15) {\lbl{… ولكنّ الله حليم: لا يعجل بالعقوبة}{… but Allah is al-Ḥalīm: He does not hasten to punish}};
+  \node[font=\scriptsize,ink!60,align=center] at ({\sx*8.2},-0.35) {\lbl{القرض الحسن غير الزكاة (العطف يقتضي المغايرة)، لكنه يقترب في القرآن من وزن الفرائض}{The goodly loan is not zakat (they are joined by “and”), yet in the Qur'an it comes close to the weight of the obligations}};
+\end{tikzpicture}
+\end{LTR}
+\caption{\lbl{مواضع «القرض» في القرآن سُلّماً من أربع درجات: من الدعوة، إلى الثناء، إلى الأمر المقرون بالصلاة والزكاة، إلى ما يستحق المؤاخذة لولا حلم الله.}{The places where the “loan to Allah” appears, as a four-step ladder: from invitation, to praise, to a command joined to prayer and zakat, to something that would deserve to be held to account, were it not for Allah's forbearance.}}
+\end{figure}}

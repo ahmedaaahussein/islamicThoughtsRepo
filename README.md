@@ -1,0 +1,58 @@
+# خواطر إسلامية · Islamic Reflections
+
+<div dir="rtl">
+
+ثلاث خواطر قصيرة في القرآن والسنة، لكلٍّ منها صفحة واحدة مختصرة، وكتاب كامل فيه النصوص والشرح والرسوم والمصادر.
+
+</div>
+
+Three short reflections on the Qur'an and Sunnah. Each has a one-page summary, and there is a full book with the texts, explanation, illustrations and sources, in Arabic and English.
+
+| | الخاطرة · Reflection | صفحة واحدة · One page | الكتاب الكامل · Full book |
+|---|---|---|---|
+| 1 | **ثلاثية الكسب** · The Threefold Use of Wealth<br><sub>Al-Qasas 28:77 and the hadith of the garden owner (Muslim 2984)</sub> | [عربي](pdf/onePagers/1_threefoldWealth_ar.pdf) · [English](pdf/onePagers/1_threefoldWealth_en.pdf) | Chapter 1 |
+| 2 | **غرس الفسيلة والقيامة الصغرى** · Planting the Seedling<br><sub>The seedling hadith, and death as each person's "minor Qiyamah"</sub> | [عربي](pdf/onePagers/2_plantingTheSeedling_ar.pdf) · [English](pdf/onePagers/2_plantingTheSeedling_en.pdf) | Chapter 2 |
+| 3 | **لماذا خلق الله عيسى ابن مريم؟** · Why Was ʿĪsā Created Without a Father?<br><sub>The four modes of creation, with a short mathematical view</sub> | [عربي](pdf/onePagers/3_creationOfIsa_ar.pdf) · [English](pdf/onePagers/3_creationOfIsa_en.pdf) | Chapter 3 |
+
+**Full books:** [الكتاب كاملاً بالعربية](pdf/islamicThoughts_ar.pdf) · [Full book in English](pdf/islamicThoughts_en.pdf)
+
+---
+
+## For the maintainer
+
+### Layout
+
+| Path | What |
+|---|---|
+| `index.html`, `en/index.html`, `assets/site.css` | Landing pages (Arabic, English) for GitHub Pages; served from the repo root once Pages is turned on |
+| `pdf/` | The finished PDFs and share images (built by `build.ps1`) |
+| `notes/2026-11_threeNotebookPages/threeNotebookPages.tex` | Arabic full book |
+| `notes/2026-11_threeNotebookPages/threeNotebookPages_en.tex` | English full book |
+| `notes/2026-11_threeNotebookPages/onePager.tex` | One-page summaries (one source, built per topic and language) |
+| `notes/2026-11_threeNotebookPages/illustrations.tex` | Shared TikZ drawings and "idea in brief" boxes, bilingual |
+
+### Building
+
+Needs XeLaTeX (MiKTeX or TeX Live) with the Amiri, Amiri Quran and TeX Gyre Pagella fonts.
+
+```powershell
+.\build.ps1
+```
+
+Notes:
+- `polyglossia` (which loads `bidi`) must stay the **last** package in each preamble, or RTL text is pushed off the page.
+- English files set `\ENtrue` before `\input{illustrations}`: labels switch to English and story scenes are mirrored to read left to right.
+- People in the drawings are faceless; prophets and Maryam are never drawn, only named in circles.
+- English renderings of verses and hadiths are our own wording of the meaning, not a published translation.
+
+### Conventions
+
+- Qur'an: Hafs 'an 'Asim, Madinah Mushaf verse numbering.
+- Hadith numbers: Muhammad Fu'ad 'Abd al-Baqi numbering for Bukhari, Muslim and al-Adab al-Mufrad; al-Risalah edition for Musnad Ahmad.
+
+### Worth double-checking against printed editions
+
+- The seedling hadith as quoted is Musnad Ahmad 12981 (al-Risalah; 12902 is a shorter wording); checked online, worth confirming in print.
+- Al-Albani, al-Sahihah no. 9, and al-Nawawi's chapter heading for Muslim 2984: not opened online.
+- Views attributed to al-Tabari and al-Qurtubi on *qard hasan*, and the publication details in the references.
+- All Qur'an quotations were checked word for word against the Tanzil text.

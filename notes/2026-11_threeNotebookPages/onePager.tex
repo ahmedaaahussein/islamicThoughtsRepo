@@ -1,0 +1,202 @@
+% =====================================================================
+%  onePager.tex — one A4 page per topic, Arabic or English.
+%  Build one page with, e.g. (run twice: the header bar uses
+%  "remember picture", which needs a second pass):
+%    xelatex -jobname=onePager1_ar "\def\lang{ar}\def\topic{1}\input{onePager}"
+%  \lang = ar | en ;  \topic = 1 | 2 | 3
+%  Each build must give EXACTLY one A4 page.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.0cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\definecolor{deepgreen}{HTML}{1F5F4A}
+\definecolor{softgreen}{HTML}{F2F8F4}
+\definecolor{gold}{HTML}{B08A2E}
+\definecolor{softgold}{HTML}{FCF8EE}
+\definecolor{ink}{HTML}{2B2B2B}
+\definecolor{rose}{HTML}{9C3D3D}
+\definecolor{softrose}{HTML}{FBF2F2}
+\definecolor{slate}{HTML}{3D5A80}
+\definecolor{softslate}{HTML}{F2F5FA}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\def\ar{ar}
+\ifx\lang\ar
+  % ----- Arabic page (RTL) -----
+  \usepackage{polyglossia}% must stay the last package
+  \setmainlanguage[numerals=maghrib]{arabic}
+  \setotherlanguage{english}
+  \setmainfont{Amiri}[Script=Arabic,Scale=1.08]
+  \newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.08]
+  \newfontfamily\arabicfonttt{Amiri}[Script=Arabic]
+  \newfontfamily\englishfont{Amiri}[Script=Latin]
+  \newfontfamily\quranfont{Amiri Quran}[Script=Arabic,Scale=1.12]
+  \newcommand{\Q}[1]{{\quranfont ﴿#1﴾}}
+  \newcommand{\QB}[1]{\Q{#1}}
+  \newcommand{\AR}[1]{#1}
+  \newcommand{\EN}[1]{\textenglish{#1}}
+  \input{illustrations}
+\else
+  % ----- English page (LTR) -----
+  \usepackage{polyglossia}% must stay the last package
+  \setmainlanguage{english}
+  \setotherlanguage{arabic}
+  \setmainfont{TeX Gyre Pagella}
+  \newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.1]
+  \newfontfamily\quranfont{Amiri Quran}[Script=Arabic,Scale=1.12]
+  \newcommand{\Q}[1]{\textarabic{\quranfont ﴿#1﴾}}
+  \newcommand{\QB}[1]{\begin{Arabic}\quranfont ﴿#1﴾\end{Arabic}}
+  \newcommand{\AR}[1]{\textarabic{#1}}
+  \newcommand{\EN}[1]{#1}
+  \expandafter\newif\csname ifEN\endcsname \csname ENtrue\endcsname % (hidden from the outer \ifx)
+  \input{illustrations}
+  \let\origRL\RL
+  \renewcommand{\RL}[1]{\origRL{\arabicfont #1}}
+\fi
+\newcommand{\pbuh}{\AR{ﷺ}}
+
+% \fit[natural width]{target width}{content}: typeset the content in a
+% left-to-right minipage of its natural width, then scale it to the target.
+\newcommand{\fit}[3][16.6cm]{\resizebox{#2}{!}{\begin{minipage}{#1}\centering\begin{LTR}#3\end{LTR}\end{minipage}}}
+% \fith: the same, but scaled to a target height (for drawings narrower than the page)
+\newcommand{\fith}[3][16.6cm]{\resizebox*{!}{#2}{\begin{minipage}{#1}\centering\begin{LTR}#3\end{LTR}\end{minipage}}}
+% the six cloud panels as 3 columns x 2 rows (reading order follows the language)
+\newcommand{\CloudGrid}{%
+  \ifEN
+  \PanelCloudA\hspace{4mm}\PanelCloudB\hspace{4mm}\PanelCloudC\\[4mm]
+  \PanelCloudD\hspace{4mm}\PanelCloudE\hspace{4mm}\PanelCloudF
+  \else
+  \PanelCloudC\hspace{4mm}\PanelCloudB\hspace{4mm}\PanelCloudA\\[4mm]
+  \PanelCloudF\hspace{4mm}\PanelCloudE\hspace{4mm}\PanelCloudD
+  \fi}
+
+% ---------- source boxes (verse / hadith) ----------
+\tcbset{tbbase/.style={enhanced,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=7pt,bottom=5pt,
+  before skip=7pt,after skip=5pt,fonttitle=\small\bfseries,coltitle=white,fontupper=\srcsize}}
+% text sizes (a topic may enlarge them to fill its page)
+\newcommand{\srcsize}{\large}      % the verse / hadith in Arabic
+\newcommand{\meansize}{\normalsize}% its English rendering
+\newcommand{\briefsize}{\normalsize}% the "idea in brief" box
+\ifEN
+\newtcolorbox{textbox}[2]{tbbase,colback=#1!10!white,colframe=#1,
+  attach boxed title to top left={yshift=-2.2mm,xshift=4mm},boxed title style={colback=#1,arc=2pt,boxrule=0pt},title={#2}}
+\else
+\newtcolorbox{textbox}[2]{tbbase,colback=#1!10!white,colframe=#1,halign=center,
+  attach boxed title to top right={yshift=-2.2mm,xshift=-4mm},boxed title style={colback=#1,arc=2pt,boxrule=0pt},title={#2}}
+\fi
+% the English rendering under an Arabic text
+\newcommand{\Meaning}[1]{\par\vspace{2pt}{\meansize\color{ink!85}\textit{#1}\par}}
+
+\def\fullurlar{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/islamicThoughts_ar.pdf}
+\def\fullurlen{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/islamicThoughts_en.pdf}
+
+% print a URL macro as plain typewriter text (underscores are safe)
+\newcommand{\showurl}[1]{\texttt{\expandafter\detokenize\expandafter{#1}}}
+
+% ---------- header / footer ----------
+\newcommand{\topichead}[3]{% {number}{title}{subtitle}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[deepgreen] ([yshift=-0.80cm]current page.north west) rectangle ([yshift=-0.85cm]current page.north east);
+    \fill[gold] ([yshift=-0.85cm]current page.north west) rectangle ([yshift=-0.93cm]current page.north east);
+    \ifEN
+    \node[deepgreen,font=\small\bfseries,anchor=west] at ([xshift=1.5cm,yshift=-0.43cm]current page.north west) {Islamic Reflections};
+    \node[gold!90!black,font=\small\bfseries,anchor=east] at ([xshift=-1.5cm,yshift=-0.43cm]current page.north east) {Reflection #1 of 3};
+    \else
+    \node[deepgreen,font=\small\bfseries,anchor=east] at ([xshift=-1.5cm,yshift=-0.43cm]current page.north east) {\RL{خواطر إسلامية}};
+    \node[gold!90!black,font=\small\bfseries,anchor=west] at ([xshift=1.5cm,yshift=-0.43cm]current page.north west) {\RL{الخاطرة #1 من 3}};
+    \fi
+  \end{tikzpicture}\par\vspace{-0.6\baselineskip}%
+  {\fontsize{23}{28}\selectfont\bfseries\color{deepgreen}#2\par}
+  \vspace{1pt}
+  {\large\color{ink!70}#3\par}
+  \vspace{4pt}{\color{gold}\hrule height 1pt\relax}}
+\newcommand{\topicfoot}[1]{% {chapter number}
+  \vspace*{0pt plus 1fill}
+  {\color{gold}\hrule height 0.6pt\relax}\vspace{4pt}
+  {\centering\small
+  \lbl{للتفصيل والمصادر كاملةً: الفصل #1 من الكتاب الكامل}{For the full discussion and all sources: Chapter #1 of the full book}\par\vspace{1pt}
+  \ifEN
+  {\scriptsize\href{\fullurlen}{\showurl\fullurlen}}\par
+  {\footnotesize\href{\fullurlar}{Arabic edition}}\par
+  \else
+  {\scriptsize\EN{\href{\fullurlar}{\showurl\fullurlar}}}\par
+  {\footnotesize\href{\fullurlen}{النسخة الإنجليزية}}\par
+  \fi
+  \vspace{2pt}{\scriptsize\color{ink!65}\lbl{ملك عام \textenglish{(CC0)}: انسخه وانشره وترجمه بلا قيد · ملاحظاتك:}{Public domain (CC0): copy, share and translate freely · Feedback:}
+  \EN{\href{https://github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}{\texttt{github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}}}\par}}}
+\newcommand{\teaser}[1]{{\centering\small\color{deepgreen}\bfseries #1\par}\vspace{2pt}}
+% vertical breathing room between blocks (stretches to balance the page)
+\newcommand{\gap}[1]{\vspace{#1 plus 1fill}}
+
+\begin{document}
+\ifcase\topic\or
+% =====================================================================
+%  TOPIC 1 — the threefold use of wealth
+% =====================================================================
+\renewcommand{\srcsize}{\Large}\renewcommand{\briefsize}{\large}%
+\topichead{1}{\lbl{ثلاثية الكسب}{The Threefold Use of Wealth}}{\lbl{من آية القصص إلى حديث صاحب الحديقة}{from the verse of Al-Qasas to the hadith of the garden owner}}
+\gap{2pt}
+\begin{textbox}{deepgreen}{\lbl{القرآن: الأمر — [القصص: 77]}{The Qur'an: the command — Al-Qasas 28:77}}
+\ifEN\QB{وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَۖ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَاۖ وَأَحْسِن كَمَا أَحْسَنَ اللَّهُ إِلَيْكَ}
+\Meaning{“Seek the home of the Hereafter through what Allah has given you, do not forget your share of this world, and do good as Allah has done good to you.”}
+\else{\Q{وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَۖ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَاۖ وَأَحْسِن كَمَا أَحْسَنَ اللَّهُ إِلَيْكَ}\par}\fi
+\end{textbox}
+\begin{textbox}{gold}{\lbl{السنة: التطبيق — [صحيح مسلم: 2984]}{The Sunnah: the practice — Sahih Muslim 2984}}
+\ifEN\begin{Arabic}«فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ»\end{Arabic}
+\Meaning{“I give a third in charity, my family and I eat a third, and I put a third back into it.”}
+\else{«فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ»\par}\fi
+\end{textbox}
+\gap{4pt}
+{\centering\fit[25.2cm]{\linewidth}{\CloudGrid}\par}
+\gap{6pt}
+{\briefsize\BriefOne}
+\gap{4pt}
+\teaser{\lbl{وفي الكتاب الكامل: متى يصبح القرض الحسن فرضاً؟ سُلّمٌ من الدعوة إلى الإلزام في ست آيات}{In the full book: when does the “goodly loan” become obligatory? Six verses, from invitation to obligation}}
+\topicfoot{1}
+\or
+% =====================================================================
+%  TOPIC 2 — the seedling and the minor Qiyamah
+% =====================================================================
+\renewcommand{\srcsize}{\Large}\renewcommand{\briefsize}{\large}%
+\topichead{2}{\lbl{غرس الفسيلة والقيامة الصغرى}{Planting the Seedling}}{\lbl{اعمل ولو بقيت لحظة}{keep doing good, even if only a moment remains}}
+\gap{2pt}
+\begin{textbox}{gold}{\lbl{حديث أنس رضي الله عنه — [أحمد: 12981]، [الأدب المفرد: 479]، [الصحيحة: 9]}{Hadith of Anas — Ahmad 12981; al-Adab al-Mufrad 479; al-Sahihah 9}}
+\ifEN\begin{Arabic}«إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ»\end{Arabic}
+\Meaning{“If the Hour comes while one of you holds a palm seedling, then if he is able to plant it before it comes, let him do so.”}
+\else{«إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ»\par}\fi
+\end{textbox}
+\gap{4pt}
+{\centering\fit[16.6cm]{\linewidth}{\PanelSeedlingHour}\par}
+\gap{6pt}
+{\centering\fit[16.6cm]{\linewidth}{\PanelLifeJourney}\par}
+\gap{6pt}
+{\briefsize\BriefTwo}
+\topicfoot{2}
+\or
+% =====================================================================
+%  TOPIC 3 — why 'Isa was created without a father
+% =====================================================================
+\topichead{3}{\lbl{لماذا خلق الله عيسى ابن مريم؟}{Why Was ʿĪsā Created Without a Father?}}{\lbl{اكتمال قسمة الخلق}{completing the division of creation}}
+\gap{2pt}
+\begin{textbox}{deepgreen}{\lbl{[آل عمران: 59]}{Al ʿImran 3:59}}
+\ifEN\QB{إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَۖ خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ}
+\Meaning{“Indeed, the example of ʿĪsā with Allah is like that of Adam: He created him from dust, then said to him ‘Be’, and he was.”}
+\else{\Q{إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَۖ خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ}\par}\fi
+\end{textbox}
+\gap{4pt}
+{\centering\fit[16.6cm]{0.8\linewidth}{\PanelCreationModes}\par}
+\gap{4pt}
+{\centering\fith[16.6cm]{\ifEN 5.6cm\else 6.2cm\fi}{\DiagCreationCube}\par}
+\gap{6pt}
+{\briefsize\BriefThree}
+\topicfoot{3}
+\fi
+\end{document}

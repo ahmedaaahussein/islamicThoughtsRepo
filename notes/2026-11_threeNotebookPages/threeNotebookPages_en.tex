@@ -1,0 +1,692 @@
+% =====================================================================
+%  Islamic Reflections — Three Reflections (English edition)
+%  Build:  xelatex threeNotebookPages_en.tex  (twice)
+%  Fonts:  TeX Gyre Pagella, Amiri, Amiri Quran (shipped with MiKTeX / TeX Live)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{report}
+
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+
+\usepackage{xcolor}
+\definecolor{deepgreen}{HTML}{1F5F4A}
+\definecolor{softgreen}{HTML}{F2F8F4}
+\definecolor{gold}{HTML}{B08A2E}
+\definecolor{softgold}{HTML}{FCF8EE}
+\definecolor{ink}{HTML}{2B2B2B}
+\definecolor{rose}{HTML}{9C3D3D}
+\definecolor{softrose}{HTML}{FBF2F2}
+\definecolor{slate}{HTML}{3D5A80}
+\definecolor{softslate}{HTML}{F2F5FA}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.symbols,shapes.callouts,decorations.pathmorphing,shadows,fit,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font={small},labelfont={bf,color=deepgreen}}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=deepgreen,citecolor=gold,urlcolor=slate}
+
+% polyglossia loads bidi, which must come after every other package
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\setmainfont{TeX Gyre Pagella}
+\newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.1]
+\newfontfamily\quranfont{Amiri Quran}[Script=Arabic,Scale=1.12]
+
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\linespread{1.09}
+% keep floats from crowding the text, and let a page hold more than one figure
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\clubpenalty=10000 \widowpenalty=10000
+
+% ---------- headings (ragged right, never hyphenated) ----------
+\newcommand{\nohyph}{\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright}
+\newcommand{\chapsub}[1]{\\[2pt]{\Large #1}}  % subtitle line under a chapter title
+\titleformat{\chapter}[display]{\bfseries\color{deepgreen}\nohyph}{\large\color{gold}\chaptertitlename\ \thechapter}{6pt}{\huge}[{\color{gold}\titlerule[1pt]}]
+\titleformat{name=\chapter,numberless}[display]{\bfseries\color{deepgreen}\nohyph}{}{0pt}{\huge}[{\color{gold}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{16pt}
+\titleformat{\section}{\Large\bfseries\color{deepgreen}\nohyph}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepgreen}\nohyph}{}{0em}{}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{6pt plus 2pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{4pt plus 2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deepgreen} Islamic Reflections}
+\fancyhead[R]{\small\color{gold}\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- boxes ----------
+\newtcolorbox{ayahbox}[1]{enhanced,colback=softgreen,colframe=deepgreen,
+  boxrule=0.6pt,arc=3pt,before skip=9pt plus 3pt minus 3pt,after skip=9pt plus 3pt minus 3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={colback=deepgreen,arc=2pt,boxrule=0pt},
+  coltitle=white,fonttitle=\small\bfseries,title={#1}}
+\newtcolorbox{hadithbox}[1]{enhanced,colback=softgold,colframe=gold,
+  boxrule=0.6pt,arc=3pt,before skip=9pt plus 3pt minus 3pt,after skip=9pt plus 3pt minus 3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={colback=gold,arc=2pt,boxrule=0pt},
+  coltitle=white,fonttitle=\small\bfseries,title={#1}}
+\newtcolorbox{notebox}[1]{enhanced,colback=softslate,colframe=slate,
+  boxrule=0.6pt,arc=3pt,before skip=9pt plus 3pt minus 3pt,after skip=9pt plus 3pt minus 3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\small\bfseries,title={#1}}
+\newtcolorbox{correctionbox}{enhanced,colback=softrose,colframe=rose,
+  boxrule=0.6pt,arc=3pt,before skip=9pt plus 3pt minus 3pt,after skip=9pt plus 3pt minus 3pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
+  fonttitle=\small\bfseries,title={Correction to the source reference}}
+
+% Arabic helpers (also used inside illustrations.tex)
+\newcommand{\Q}[1]{\textarabic{\quranfont ﴿#1﴾}}          % Qur'anic text, inline
+\newcommand{\AR}[1]{\textarabic{#1}}                      % Arabic, inline
+\newcommand{\QB}[1]{\begin{Arabic}\quranfont ﴿#1﴾\end{Arabic}} % Qur'anic text, own paragraph
+\newcommand{\meaningtext}[1]{\par\smallskip\noindent\textit{\textbf{Meaning:} #1}}
+\newcommand{\sura}[2]{\mbox{[#1 #2]}}
+% source tag at the end of a box: flush right on the last line if it fits, else on its own line (never stretches the text)
+\newcommand{\versesrc}[2]{{\unskip\nobreak\hfil\penalty50\hskip1.5em\hbox{}\nobreak\hfill\sura{#1}{#2}%
+  \parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pbuh}{\textarabic{ﷺ}}
+\newcommand{\paperdate}[1]{\hfill{\small\color{gold}Written: #1}\par}
+
+\newif\ifEN \ENtrue
+\input{illustrations}
+% any Arabic label still passed through \RL in the illustrations gets the Arabic font
+\let\origRL\RL
+\renewcommand{\RL}[1]{\origRL{\arabicfont #1}}
+
+\begin{document}
+
+% =====================================================================
+%  TITLE PAGE
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+\begin{tikzpicture}
+  \foreach \r in {0,45,...,315}{
+    \draw[gold,line width=0.8pt,rotate=\r] (0,0) -- ++(0:1.1) arc(0:45:1.1) -- cycle;}
+  \node[star,star points=8,star point ratio=0.72,minimum size=2.9cm,draw=deepgreen,line width=1.2pt,fill=softgreen] {};
+  \node[circle,minimum size=1.1cm,fill=deepgreen] {};
+\end{tikzpicture}
+
+\vspace{1.2cm}
+{\fontsize{32}{40}\selectfont\bfseries\color{deepgreen} Islamic Reflections\par}
+\vspace{0.4cm}
+{\Large\color{gold} Three Reflections on the Qur'an and Sunnah\par}
+\vspace{0.9cm}
+{\color{gold}\rule{0.55\textwidth}{0.8pt}}\par
+\vspace{0.9cm}
+
+\begin{minipage}{0.86\textwidth}
+\centering\large
+\begin{tabular}{l@{\quad}l}
+\textbf{\color{deepgreen}Chapter 1:} & The Threefold Use of Wealth\\[-2pt]
+ & \small from the verse of Al-Qasas to the hadith of the garden owner\\[4pt]
+\textbf{\color{deepgreen}Chapter 2:} & Planting the Seedling and the Minor Resurrection\\[4pt]
+\textbf{\color{deepgreen}Chapter 3:} & Why Did Allah Create ʿĪsā ibn Maryam?\\[-2pt]
+ & \small completing the division of creation\\
+\end{tabular}
+\end{minipage}
+
+\vfill
+\vspace{0.2cm}
+{\small\color{ink!70} With source references, documentation and illustrations\par}
+{\small\color{ink!70} English edition — November 2026\par}
+{\small\color{ink!70} Dedicated to the public domain (CC0): copy, share and translate freely, no credit needed\par}
+\vspace{0.6cm}
+\begin{minipage}{0.85\textwidth}\footnotesize\color{ink!70}\centering
+The Qur'anic text follows the narration of Hafs from ʿAsim, with the verse numbering of the Madinah Mushaf.
+Hadith numbers follow Muhammad Fu'ad ʿAbd al-Baqi for the two Sahihs, and the al-Risalah edition for the Musnad of Imam Ahmad.
+The English renderings of the Qur'an and hadith convey the meaning; they are not the text itself.
+These pages are personal reflections, not a fatwa.
+\end{minipage}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+\markboth{Introduction}{}
+
+\begin{notebox}{About these reflections}
+These reflections began as three pages written by hand in a personal notebook, at different times. They are gathered here
+with their ideas unchanged. What has been added is:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt,topsep=3pt]
+  \item the full text of each verse and hadith, taken from its source;
+  \item the sources of the hadiths (\textit{takhrij}), with corrections where needed;
+  \item illustrations that redraw the original diagrams, and picture panels that tell the stories;
+  \item references for further reading.
+\end{enumerate}
+Each chapter opens with \emph{the idea in brief}, then gives the texts, then the explanation and figures, and ends with a section for further study.
+\par\smallskip{\small The people in the panels are drawn without faces. The prophets and Maryam (peace be upon them) are never drawn; they appear only as names and symbols.}
+\end{notebox}
+
+% =====================================================================
+%  CHAPTER 1
+% =====================================================================
+\chapter[The Threefold Use of Wealth: From the Verse of Al-Qasas to the Hadith of the Garden Owner]{The Threefold Use of Wealth\chapsub{From the Verse of Al-Qasas to the Hadith of the Garden Owner}}
+\markboth{Chapter 1 · The Threefold Use of Wealth}{}
+\paperdate{4 August 2025}
+\BriefOne
+
+\section{The Qur'anic text}
+In the story of Qarun, Allah the Exalted says:
+
+\begin{ayahbox}{Surat Al-Qasas 28:76–77}
+\QB{إِذْ قَالَ لَهُ قَوْمُهُ لَا تَفْرَحْۖ إِنَّ اللَّهَ لَا يُحِبُّ الْفَرِحِينَ ۝٧٦ وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَۖ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَاۖ وَأَحْسِن كَمَا أَحْسَنَ اللَّهُ إِلَيْكَۖ وَلَا تَبْغِ الْفَسَادَ فِي الْأَرْضِۖ إِنَّ اللَّهَ لَا يُحِبُّ الْمُفْسِدِينَ}
+\meaningtext{When his people said to him: “Do not exult; Allah does not love those who exult. Seek, through what Allah has given you,
+the home of the Hereafter, and do not forget your share of this world. Do good as Allah has done good to you, and do not seek
+corruption in the land; Allah does not love those who spread corruption.”}
+\versesrc{Al-Qasas}{28:76–77}
+\end{ayahbox}
+
+Verse 77 gives three positive commands about the wealth Allah has given a person:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \Q{وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَ} — “seek the home of the Hereafter through what Allah has given you”: make wealth a road to the Hereafter.
+  \item \Q{وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَا} — “do not forget your share of this world”: take your lawful portion of it for yourself and your family.
+  \item \Q{وَأَحْسِن كَمَا أَحْسَنَ اللَّهُ إِلَيْكَ} — “do good as Allah has done good to you”: use your wealth well and look after it well, as Allah was good to you in giving it.
+\end{enumerate}
+Two warnings frame these three commands. Before them comes \Q{إِنَّ اللَّهَ لَا يُحِبُّ الْفَرِحِينَ}
+(“Allah does not love those who exult”: arrogant delight in wealth); after them comes \Q{إِنَّ اللَّهَ لَا يُحِبُّ الْمُفْسِدِينَ}
+(“Allah does not love those who spread corruption”: using wealth to do harm). The right path runs between these two limits.
+
+\section{The Prophetic text: the hadith of the garden owner}
+\begin{hadithbox}{Sahih Muslim, Book of Asceticism and Softening of Hearts, no. 2984}
+\begin{Arabic}
+عن أبي هريرة رضي الله عنه عن النبي \pbuh{} قال:
+«بَيْنَا رَجُلٌ بِفَلَاةٍ مِنَ الْأَرْضِ، فَسَمِعَ صَوْتًا فِي سَحَابَةٍ: اسْقِ حَدِيقَةَ فُلَانٍ، فَتَنَحَّى ذَلِكَ السَّحَابُ،
+فَأَفْرَغَ مَاءَهُ فِي حَرَّةٍ، فَإِذَا شَرْجَةٌ مِنْ تِلْكَ الشِّرَاجِ قَدِ اسْتَوْعَبَتْ ذَلِكَ الْمَاءَ كُلَّهُ، فَتَتَبَّعَ الْمَاءَ،
+فَإِذَا رَجُلٌ قَائِمٌ فِي حَدِيقَتِهِ يُحَوِّلُ الْمَاءَ بِمِسْحَاتِهِ، فَقَالَ لَهُ: يَا عَبْدَ اللهِ، مَا اسْمُكَ؟ قَالَ: فُلَانٌ — لِلِاسْمِ الَّذِي سَمِعَ فِي السَّحَابَةِ —
+فَقَالَ لَهُ: يَا عَبْدَ اللهِ، لِمَ تَسْأَلُنِي عَنِ اسْمِي؟ فَقَالَ: إِنِّي سَمِعْتُ صَوْتًا فِي السَّحَابِ الَّذِي هَذَا مَاؤُهُ يَقُولُ: اسْقِ حَدِيقَةَ فُلَانٍ — لِاسْمِكَ —
+فَمَا تَصْنَعُ فِيهَا؟ قَالَ: أَمَّا إِذْ قُلْتَ هَذَا، فَإِنِّي أَنْظُرُ إِلَى مَا يَخْرُجُ مِنْهَا،
+فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ».
+\end{Arabic}
+\meaningtext{Abu Hurayrah (may Allah be pleased with him) reported that the Prophet \pbuh{} said:
+“While a man was in a waterless desert, he heard a voice in a cloud: ‘Water the garden of so-and-so.’ That cloud moved aside
+and emptied its water onto a stretch of black volcanic rock. One of the channels there gathered all of that water, and he followed the water.
+There he found a man standing in his garden, turning the water with his spade. He said to him: ‘Servant of Allah, what is your name?’
+He said: ‘So-and-so’ — the very name he had heard in the cloud. The man asked him: ‘Servant of Allah, why do you ask my name?’
+He said: ‘I heard a voice in the cloud whose water this is, saying: Water the garden of so-and-so — your name. So what do you do with it?’
+He said: ‘Since you have said this: I look at what it produces, and \textbf{I give a third of it in charity, I and my family eat a third, and I put a third back into it}.’”}
+\par\smallskip{\small In another narration in Muslim: «\AR{وَأَجْعَلُ ثُلُثَهُ فِي الْمَسَاكِينِ وَالسَّائِلِينَ وَابْنِ السَّبِيلِ}» — “and I give a third of it to the poor, to those who ask, and to the wayfarer.”}
+\end{hadithbox}
+
+Figure~\ref{fig:cloudstory} tells the whole story in six picture panels.
+
+\section{How the verse and the hadith correspond}
+Put the verse and the hadith side by side, and each command of the verse meets one of the garden owner's thirds.
+The third he gives in charity is the share of the Hereafter; the third he and his family eat is their share of this world;
+and the third he puts back into the garden is doing good to the very source of his provision.
+Figure~\ref{fig:correspond} draws this as two facing columns with three levels each.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[
+  qbox/.style={draw=deepgreen,fill=softgreen,rounded corners=3pt,minimum width=6.2cm,minimum height=1.15cm,align=center,line width=0.8pt,font=\small},
+  hbox/.style={draw=gold,fill=softgold,rounded corners=3pt,minimum width=6.2cm,minimum height=1.15cm,align=center,line width=0.8pt,font=\small},
+  num/.style={circle,fill=deepgreen,text=white,minimum size=0.75cm,font=\bfseries},
+  link/.style={{Latex[length=2.5mm]}-{Latex[length=2.5mm]},line width=1pt,color=ink!70}]
+  % rails
+  \fill[rose!12] (-8.15,-0.95) rectangle (-7.75,4.35);
+  \fill[rose!12] (7.75,-0.95) rectangle (8.15,4.35);
+  \draw[rose,line width=1.6pt] (-7.95,-0.95) -- (-7.95,4.35);
+  \draw[rose,line width=1.6pt] (7.95,-0.95) -- (7.95,4.35);
+  \node[rose,font=\small\bfseries,align=left,above right] at (-8.15,4.4) {Limit: “Allah does not love\\those who exult” [28:76]};
+  \node[rose,font=\small\bfseries,align=right,above left] at (8.15,4.4) {Limit: “Allah does not love\\the corrupters” [28:77]};
+  % headers
+  \node[font=\large\bfseries,deepgreen] at (-3.6,5.75) {Qur'an: the command};
+  \node[font=\large\bfseries,gold!80!black] at (3.6,5.75) {Sunnah: the practice};
+  % levels (1 at the bottom = the foundation, as in the original drawing)
+  \node[qbox] (q1) at (-4.15,0) {Seek the home of the Hereafter\\through what Allah has given you};
+  \node[qbox] (q2) at (-4.15,1.65) {Do not forget your share\\of this world};
+  \node[qbox] (q3) at (-4.15,3.3) {Do good as Allah\\has done good to you};
+  \node[hbox] (h1) at (4.15,0) {I give a third in charity\\[-1pt]\footnotesize(charity: the Hereafter's share)};
+  \node[hbox] (h2) at (4.15,1.65) {I and my family eat a third\\[-1pt]\footnotesize(spending: this world's share)};
+  \node[hbox] (h3) at (4.15,3.3) {I put a third back into it\\[-1pt]\footnotesize(doing good to the source of provision)};
+  \node[num] at (0,0) {1}; \node[num] at (0,1.65) {2}; \node[num] at (0,3.3) {3};
+  \draw[link] (q1.east) -- (-0.42,0);  \draw[link] (h1.west) -- (0.42,0);
+  \draw[link] (q2.east) -- (-0.42,1.65);\draw[link] (h2.west) -- (0.42,1.65);
+  \draw[link] (q3.east) -- (-0.42,3.3);\draw[link] (h3.west) -- (0.42,3.3);
+  \node[font=\footnotesize,ink!70] at (-4.15,-0.95) {[Al-Qasas 28:77]};
+  \node[font=\footnotesize,ink!70] at (4.15,-0.95) {[Muslim 2984]};
+\end{tikzpicture}
+\caption{The three Qur'anic commands of Al-Qasas (left) and how the garden owner lived them out (right). Two limits bound the whole path: no arrogant exulting, and no corruption.}
+\label{fig:correspond}
+\end{figure}
+
+\FigCloudStory
+
+\section{The conclusion}
+\begin{notebox}{Reflection}
+Here we see how the Qur'an and the Prophetic Sunnah complete each other: the hadith of the Messenger of Allah \pbuh{}
+gives a practical example of how to carry out the commands of the Noble Qur'an.
+\end{notebox}
+
+This is a settled principle: the Sunnah explains the Qur'an. Allah says:\par\nopagebreak
+\begin{ayahbox}{Surat An-Nahl 16:44}
+\QB{وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ لِتُبَيِّنَ لِلنَّاسِ مَا نُزِّلَ إِلَيْهِمْ وَلَعَلَّهُمْ يَتَفَكَّرُونَ}
+\meaningtext{And We sent down to you the Reminder so that you may make clear to people what was sent down to them, and so that they may reflect.}
+\versesrc{An-Nahl}{16:44}
+\end{ayahbox}
+The hadith does not quote the verse, but it shows a living example of a man who brought all three commands together in his wealth,
+and Allah honoured him by sending the cloud to his garden by name. In his commentary on Sahih Muslim, Imam al-Nawawi placed this hadith under
+the heading “Charity to the poor” (\AR{باب الصدقة في المساكين}). He drew from it the virtue of charity and of kindness to the poor and to travellers,
+and the virtue of eating from one's own earnings and spending on one's family \cite{nawawi}.
+
+\par\smallskip{\small This one-to-one matching of the verse's three commands with the hadith's three thirds is the author's own reflection; we have not found it set out this way elsewhere.}
+
+\section{Further study — an open question: when does “lending to Allah” become obligatory?}
+The word \emph{qarḍ} (“loan”), as a loan made to Allah, appears in six places in the Qur'an. Most of them invite and
+encourage; two of them go further and carry a sense of obligation.
+
+\begin{ayahbox}{The six places where “qarḍ” appears}
+\begin{enumerate}[leftmargin=1.6em,itemsep=5pt]
+  \item \mbox{}\par\QB{مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ أَضْعَافًا كَثِيرَةً}\par
+        \noindent\textit{“Who is it that will lend Allah a goodly loan, so that He multiplies it for him many times over?”} \sura{Al-Baqarah}{2:245}. An invitation.
+  \item \mbox{}\par\QB{مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ وَلَهُ أَجْرٌ كَرِيمٌ}\par
+        \noindent\textit{“Who is it that will lend Allah a goodly loan, so that He multiplies it for him, and he will have a generous reward?”} \sura{Al-Hadid}{57:11}. An invitation.
+  \item \mbox{}\par\QB{إِنَّ الْمُصَّدِّقِينَ وَالْمُصَّدِّقَاتِ وَأَقْرَضُوا اللَّهَ قَرْضًا حَسَنًا يُضَاعَفُ لَهُمْ وَلَهُمْ أَجْرٌ كَرِيمٌ}\par
+        \noindent\textit{“The men and women who give in charity and lend Allah a goodly loan: it will be multiplied for them, and they will have a generous reward.”} \sura{Al-Hadid}{57:18}. Praise and a promise.
+  \item \mbox{}\par\QB{لَئِنْ أَقَمْتُمُ الصَّلَاةَ وَآتَيْتُمُ الزَّكَاةَ وَآمَنتُم بِرُسُلِي وَعَزَّرْتُمُوهُمْ وَأَقْرَضْتُمُ اللَّهَ قَرْضًا حَسَنًا لَّأُكَفِّرَنَّ عَنكُمْ سَيِّئَاتِكُمْ}\par
+        \noindent\textit{“If you establish prayer, give zakat, believe in My messengers and support them, and lend Allah a goodly loan, I will surely remove your misdeeds from you.”} \sura{Al-Ma'idah}{5:12}. One of the terms of the covenant with the Children of Israel.
+  \item \mbox{}\par\QB{إِن تُقْرِضُوا اللَّهَ قَرْضًا حَسَنًا يُضَاعِفْهُ لَكُمْ وَيَغْفِرْ لَكُمْ ۚ وَاللَّهُ شَكُورٌ حَلِيمٌ}\par
+        \noindent\textit{“If you lend Allah a goodly loan, He will multiply it for you and forgive you. Allah is Most Appreciative, Forbearing.”} \sura{At-Taghabun}{64:17}
+  \item \mbox{}\par\QB{وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَأَقْرِضُوا اللَّهَ قَرْضًا حَسَنًا}\par
+        \noindent\textit{“Establish prayer, give zakat, and lend Allah a goodly loan.”} \sura{Al-Muzzammil}{73:20}
+\end{enumerate}
+\end{ayahbox}
+
+\subsection*{Al-Muzzammil: a command, joined to prayer and zakat}
+Here the loan comes as a command, \AR{وَأَقْرِضُوا} (“and lend”), not as an invitation, \AR{مَن ذَا الَّذِي} (“who is it that…”).
+And it is joined in one sentence to two pillars of Islam: establishing prayer and giving zakat. Being placed beside them gives it a weight close to theirs.
+At the same time, joining it to zakat with “and” shows that it is something other than zakat: zakat is a fixed, known due, while the goodly loan is giving beyond it.
+The verse of Al-Ma'idah supports this pairing: there too the loan stands among the terms of a covenant, next to prayer and zakat.
+
+\subsection*{At-Taghabun: the verse ends with “Most Appreciative, Forbearing”}
+The verse closes with \AR{وَاللَّهُ شَكُورٌ حَلِيمٌ}. \emph{Al-Shakūr} appreciates even a small deed and multiplies it.
+\emph{Al-Ḥalīm}, as al-Khaṭṭābī explains, is the One of forgiveness and patience, who does not hasten to punish \cite{khattabi}.
+Forbearance only makes sense about something that deserves to be held to account, had Allah willed. This is why the name appears in the Qur'an after a fault or a sin is mentioned, for example:
+\begin{itemize}[leftmargin=2em,itemsep=3pt]
+  \item \textit{“Allah does not hold you to account for thoughtless oaths, but He holds you to account for what your hearts have earned. Allah is Forgiving, Forbearing.”} \sura{Al-Baqarah}{2:225}
+  \item \textit{“Satan made them slip because of some of what they had earned, but Allah has pardoned them. Allah is Forgiving, Forbearing.”} \sura{Al 'Imran}{3:155}
+  \item \textit{“A kind word and forgiveness are better than charity followed by harm. Allah is Free of need, Forbearing.”} \sura{Al-Baqarah}{2:263}, in the very context of giving.
+\end{itemize}
+So ending the verse of the loan with \emph{al-Ḥalīm} suggests, and Allah knows best, that falling short in this loan is something that deserves to be held to account, and that Allah forbears with the one who falls short rather than punishing him at once.
+The same verse also says \AR{وَيَغْفِرْ لَكُمْ} (“and He will forgive you”). This does not fit something that is purely voluntary, with no consequence for leaving it.
+
+\DiagQardLadder
+
+\begin{notebox}{Reflection (not a fatwa)}
+The places where the loan to Allah appears begin with invitation and encouragement (Al-Baqarah, Al-Hadid), and in two places reach a sense of obligation:
+it is commanded alongside prayer and zakat (Al-Muzzammil, supported by Al-Ma'idah), and its verse ends with \emph{al-Ḥalīm}, a name that only fits what deserves to be held to account (At-Taghabun).
+So the goodly loan is not zakat, but in the Qur'an it carries a weight close to that of the obligations; and it becomes binding when the need for it becomes specific, such as a person in dire need with no one else to help, or a need of the Muslims that zakat does not cover.
+Most commentators hold that the goodly loan is voluntary charity \cite{tabari,qurtubi}; this reading is a personal reflection, to be put before scholars.
+\end{notebox}
+
+\chapter{Planting the Seedling and the Minor Resurrection}
+\markboth{Chapter 2 · The Seedling and the Minor Resurrection}{}
+\paperdate{17 July 2020}
+\BriefTwo
+
+\section{The hadith and its sources}
+\begin{hadithbox}{The hadith of Anas ibn Malik}
+\begin{Arabic}
+عن أنس بن مالك رضي الله عنه قال: قال رسول الله \pbuh:
+«إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ».
+\end{Arabic}
+\meaningtext{Anas ibn Malik (may Allah be pleased with him) reported that the Messenger of Allah \pbuh{} said:
+“If the Hour is established while one of you has a palm seedling in his hand, then if he is able to plant it before the Hour is established, let him do so.”}
+\par\smallskip
+{\small Narrated by Ahmad in the Musnad (no. 12981, whose wording this is; see also no. 12902, al-Risalah ed.) and by al-Bukhari in al-Adab al-Mufrad (no. 479);
+graded authentic (\textit{sahih}) by al-Albani in al-Silsilah al-Sahihah (no. 9) \cite{ahmad,adab,sahihah}.}
+\end{hadithbox}
+
+\begin{correctionbox}
+This hadith is not in Sahih Muslim, as is sometimes thought. It was narrated by Imam Ahmad
+and by al-Bukhari in al-Adab al-Mufrad, and graded authentic by al-Albani.
+\end{correctionbox}
+
+A \textit{fasilah} is a young palm shoot cut from its mother tree and planted. No one expects fruit from it soon, let alone when the Hour is already arriving.
+So the point is the work itself, not waiting for its fruit (Figure~\ref{fig:seedling}).
+
+\FigSeedlingHour
+
+\section{The first meaning}
+\begin{notebox}{Reflection}
+The Muslim keeps doing good even if only moments remain before the Resurrection, for “man has nothing except what he strives for.”
+\end{notebox}
+This refers to the verse:\par\nopagebreak
+\begin{ayahbox}{Surat An-Najm 53:39–40}
+\QB{وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ ۝٣٩ وَأَنَّ سَعْيَهُ سَوْفَ يُرَىٰ}
+\meaningtext{And that man has nothing except what he strives for, and that his striving will be seen.}
+\versesrc{An-Najm}{53:39–40}
+\end{ayahbox}
+The Muslim is commanded to strive; the result is in the hand of Allah. And the Prophet \pbuh{} confirmed the virtue of planting itself:\par\nopagebreak
+\begin{hadithbox}{Agreed upon: al-Bukhari 2320, Muslim 1553}
+\begin{Arabic}
+«مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا، أَوْ يَزْرَعُ زَرْعًا، فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ، إِلَّا كَانَ لَهُ بِهِ صَدَقَةٌ».
+\end{Arabic}
+\meaningtext{“No Muslim plants a tree or sows a crop, and then a bird, a person or an animal eats from it, except that it is counted for him as charity.”}
+\end{hadithbox}
+
+\section{The second meaning: every person has their own resurrection}
+\begin{notebox}{Reflection}
+Each person's resurrection begins at their death. However long someone stays in the grave, when the Resurrection comes they will say:
+“I remained a day or part of a day.” So if a Muslim falls fatally ill or grows old, he should still do his “planting”, even if he will die tomorrow.
+He should live with this in mind at all times, because he does not know when death will come to him, “perhaps suddenly.”
+So he should apply this hadith to his own minor resurrection, which is death.
+\end{notebox}
+
+Figure~\ref{fig:lifejourney}, “the planter's journey”, sums up this meaning: the Muslim plants in his youth, keeps planting in old age or illness,
+the reward of his planting flows on after his death, and when he is raised, all that passed seems “a day or part of a day”.
+
+\FigLifeJourney
+
+
+Calling death “the minor Qiyamah” is well known among scholars: Shaykh Ibn Baz stated that death is the minor Qiyamah and the major one is the Day of Resurrection \cite{binbaz},
+and Shaykh ʿUmar Sulayman al-Ashqar wrote a whole book titled \emph{al-Qiyamah al-Sughra} (“The Minor Qiyamah”) \cite{ashqar}.
+The saying “whoever dies, his Qiyamah has begun” is not authentic as a hadith of the Prophet \pbuh, so it is not cited here.
+What this reflection adds is the link between the seedling hadith and the minor Qiyamah.
+
+\section{Further study — witnesses from the Qur'an and the Sunnah}
+The Qur'an supports this meaning:\par\nopagebreak
+\begin{ayahbox}{How short the time in the grave will feel on the Day of Resurrection — Al-Mu'minun 23:112–113}
+\QB{قَالَ كَمْ لَبِثْتُمْ فِي الْأَرْضِ عَدَدَ سِنِينَ ۝١١٢ قَالُوا لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ فَاسْأَلِ الْعَادِّينَ}
+\meaningtext{He will say: “How many years did you remain on earth?” They will say: “We remained a day or part of a day; ask those who keep count.”}
+\versesrc{Al-Mu'minun}{23:112–113}
+\end{ayahbox}
+\begin{ayahbox}{No one knows the time or place of their death — Luqman 31:34}
+\QB{وَمَا تَدْرِي نَفْسٌ مَّاذَا تَكْسِبُ غَدًاۖ وَمَا تَدْرِي نَفْسٌ بِأَيِّ أَرْضٍ تَمُوتُ}
+\meaningtext{No soul knows what it will earn tomorrow, and no soul knows in which land it will die.}
+\versesrc{Luqman}{31:34}
+\end{ayahbox}
+\begin{ayahbox}{Hastening before death — Al-Munafiqun 63:10}
+\QB{وَأَنفِقُوا مِن مَّا رَزَقْنَاكُم مِّن قَبْلِ أَن يَأْتِيَ أَحَدَكُمُ الْمَوْتُ فَيَقُولَ رَبِّ لَوْلَا أَخَّرْتَنِي إِلَىٰ أَجَلٍ قَرِيبٍ فَأَصَّدَّقَ وَأَكُن مِّنَ الصَّالِحِينَ}
+\meaningtext{And spend from what We have provided you before death comes to one of you and he says: “My Lord, if only You would delay me for a short while, I would give in charity and be among the righteous.”}
+\versesrc{Al-Munafiqun}{63:10}
+\end{ayahbox}
+
+From the Sunnah: Ibn ʿUmar (may Allah be pleased with them both) narrated the hadith “Be in this world as though you were a stranger or a traveller”, and he himself used to say:\par\nopagebreak
+\begin{hadithbox}{al-Bukhari 6416}
+\begin{Arabic}
+«كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ». وكان ابن عمر يقول: «إِذَا أَمْسَيْتَ فَلَا تَنْتَظِرِ الصَّبَاحَ، وَإِذَا أَصْبَحْتَ فَلَا تَنْتَظِرِ الْمَسَاءَ، وَخُذْ مِنْ صِحَّتِكَ لِمَرَضِكَ، وَمِنْ حَيَاتِكَ لِمَوْتِكَ».
+\end{Arabic}
+\meaningtext{“Be in this world as though you were a stranger or a traveller.” And Ibn ʿUmar used to say: “When evening comes, do not wait for the morning; when morning comes, do not wait for the evening;
+take from your health for your sickness, and from your life for your death.”}
+\end{hadithbox}
+
+And the reward of planting can go on after death:\par\nopagebreak
+\begin{hadithbox}{Sahih Muslim 1631}
+\begin{Arabic}
+«إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ».
+\end{Arabic}
+\meaningtext{“When a person dies, his deeds come to an end except for three: ongoing charity, knowledge that benefits others, or a righteous child who prays for him.”}
+\end{hadithbox}
+
+% =====================================================================
+%  CHAPTER 3
+% =====================================================================
+\chapter[Why Did Allah Create ʿĪsā ibn Maryam? Completing the Division of Creation]{Why Did Allah Create ʿĪsā ibn Maryam?\chapsub{Completing the Division of Creation}}
+\markboth{Chapter 3 · Why Was ʿĪsā Created?}{}
+\paperdate{17 July 2026}
+\BriefThree
+
+\section{The stages of creation}
+The stages can be written as four “equations” of creation. Each one adds two boxes, a male box and a female box; a box stays empty when the person had no origin from that side.
+
+\begin{table}[htb]
+\centering\large
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c l c c c c l}
+\toprule
+ & \textbf{Created being} & & \textbf{Male box} & & \textbf{Female box} & \textbf{Evidence}\\
+\midrule
+a & Adam & = & \fbox{\phantom{female}} & + & \fbox{\phantom{female}} & \small Al ʿImran 3:59\\
+b & Hawwa (Eve) & = & \fbox{\makebox[\widthof{female}]{male}} & + & \fbox{\phantom{female}} & \small An-Nisa' 4:1\\
+c & Children of Adam & = & \fbox{\makebox[\widthof{female}]{male}} & + & \fbox{female} & \small Al-Hujurat 49:13\\
+d & ʿĪsā ibn Maryam & = & \fbox{\phantom{female}} & + & \fbox{female} & \small Al ʿImran 3:59; Maryam 19:21\\
+\bottomrule
+\end{tabular}
+\caption{The four equations of creation.}
+\end{table}
+
+Figure~\ref{fig:grid} sets the same four cases out as a square: one column for having a father and one for not, one row for having a mother and one for not.
+Figure~\ref{fig:modes} then shows them as a row of picture panels, in the order they happened.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[
+  cell/.style={minimum width=5.6cm,minimum height=3.6cm,text width=4.3cm,align=center,draw=white,line width=2pt,rounded corners=4pt,font=\small},
+  hdr/.style={font=\bfseries,align=center}]
+  % columns: right = with father (male origin), left = without — same layout as the mini grids in illustrations.tex
+  \node[cell,fill=softgreen] (ba) at (3.1,1.85) {{\large\bfseries Children of Adam}\\[3pt]from a male\\ and a female\\[2pt]\scriptsize “We created you from a male and a female”\\\scriptsize [Al-Hujurat 49:13]};
+  \node[cell,fill=softgold] (hw) at (3.1,-1.85) {{\large\bfseries Hawwa}\\[3pt]from a male,\\ without a female\\[2pt]\scriptsize “and created from it its mate”\\\scriptsize [An-Nisa' 4:1]\\\scriptsize [Bukhari 3331; Muslim 1468]};
+  \node[cell,fill=softslate] (is) at (-3.1,1.85) {{\large\bfseries ʿĪsā ibn Maryam}\\[3pt]from a female,\\ without a male\\[2pt]\scriptsize “so that We make him a sign for people”\\\scriptsize [Maryam 19:21]; [Al ʿImran 3:59]};
+  \node[cell,fill=softrose] (ad) at (-3.1,-1.85) {{\large\bfseries Adam}\\[3pt]from neither a\\ male nor a female\\[2pt]\scriptsize “He created him from dust, then said to him: Be”\\\scriptsize [Al ʿImran 3:59]};
+  % axis headers (row headers on the left, where an LTR reader looks for them)
+  \node[hdr,deepgreen] at (3.1,3.95) {From a male (father)};
+  \node[hdr,deepgreen] at (-3.1,3.95) {Without a male (father)};
+  \node[hdr,gold!75!black] at (-7.05,1.85) {From a\\female\\(mother)};
+  \node[hdr,gold!75!black] at (-7.05,-1.85) {Without a\\female\\(mother)};
+  % centre badge
+  \node[circle,fill=deepgreen,text=white,minimum size=1.85cm,inner sep=1pt,align=center,font=\scriptsize\bfseries,drop shadow] at (0,0) {Indeed He is\\All-Knowing,\\All-Powerful\\[-1pt]\tiny[Ash-Shura 42:50]};
+  % order of appearance
+  \tikzset{ord/.style={circle,draw=ink,fill=white,font=\scriptsize\bfseries,minimum size=0.5cm,inner sep=0}}
+  \node[ord] at ([shift={(0.42,-0.42)}]ad.north west) {1};
+  \node[ord] at ([shift={(-0.42,-0.42)}]hw.north east) {2};
+  \node[ord] at ([shift={(-0.42,-0.42)}]ba.north east) {3};
+  \node[ord] at ([shift={(0.42,-0.42)}]is.north west) {4};
+  \node[font=\scriptsize,ink!70,align=center,text width=12cm] at (0,-4.1) {The numbers in the corners give the order in which each form appeared in history. With ʿĪsā (peace be upon him) all four forms were complete.};
+\end{tikzpicture}
+\caption{The fourfold division of creation: every possible combination of a male and a female origin has actually happened. Had ʿĪsā (peace be upon him) not been created, the box “from a female without a male” would have stayed empty.}
+\label{fig:grid}
+\end{figure}
+
+\FigCreationModes
+
+\section{First idea: the manner of creation gives no claim to divinity}
+\begin{notebox}{Reflection}
+Adam was created without a father or a mother; Hawwa without a mother; ʿĪsā without a father; and everyone else from a father and a mother.
+So, in the manner of their creation, Hawwa and ʿĪsā stand at the same rank. And if any human being had a claim to be a son of God, Adam would have had a better claim than both Hawwa and ʿĪsā.
+\end{notebox}
+
+This is exactly the Qur'anic argument:\par\nopagebreak
+\begin{ayahbox}{Surat Al ʿImran 3:59}
+\QB{إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَۖ خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ}
+\meaningtext{Indeed, the example of ʿĪsā with Allah is like that of Adam: He created him from dust, then said to him “Be”, and he was.}
+\versesrc{Al ʿImran}{3:59}
+\end{ayahbox}
+The commentators mention that these verses came down during the debate with the Christian delegation of Najran. If being created without a father proved, as they claimed, that someone is God's son,
+then Adam, created without a father or a mother, would have a better claim to it, and no one holds that. So a creation outside the usual pattern is a sign of the Creator's power,
+not of the divinity of the one created \cite{tabari,ibnkathir}. And Allah says:\par\nopagebreak
+\begin{ayahbox}{Surat Maryam 19:35}
+\QB{مَا كَانَ لِلَّهِ أَن يَتَّخِذَ مِن وَلَدٍۖ سُبْحَانَهُ}
+\meaningtext{It is not fitting for Allah to take a son; exalted is He above that.}
+\versesrc{Maryam}{19:35}
+\end{ayahbox}
+
+\section{Second idea: completing the proof of absolute power}
+\begin{notebox}{Reflection}
+Had Allah not created ʿĪsā ibn Maryam, there would be people among us today claiming that Allah does not have absolute power over creation,
+since one of the possible ways of bringing a human being into existence would never have been carried out. So it was part of the wisdom of the All-Knowing, All-Wise Creator
+to create ʿĪsā ibn Maryam, so that the children of Adam could see the full extent of Allah's power in bringing offspring into being.
+\end{notebox}
+
+\FigCreationProgress
+
+This reflection agrees with what al-Hafiz Ibn Kathir wrote in his commentary on the words of Allah \Q{وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ} (“so that We make him a sign for people”) \sura{Maryam}{19:21}.
+He explained that Allah the Exalted created human beings in four ways (Adam from neither male nor female, Hawwa from a male without a female, everyone else from a male and a female,
+and ʿĪsā from a female without a male), and that with the creation of ʿĪsā the proof of His perfect power was complete \cite{ibnkathir}.
+The words of Allah also speak of this variety in offspring:\par\nopagebreak
+\begin{ayahbox}{Surat Ash-Shura 42:49–50}
+\QB{لِّلَّهِ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِۚ يَخْلُقُ مَا يَشَاءُۚ يَهَبُ لِمَن يَشَاءُ إِنَاثًا وَيَهَبُ لِمَن يَشَاءُ الذُّكُورَ ۝٤٩ أَوْ يُزَوِّجُهُمْ ذُكْرَانًا وَإِنَاثًاۖ وَيَجْعَلُ مَن يَشَاءُ عَقِيمًاۚ إِنَّهُ عَلِيمٌ قَدِيرٌ}
+\meaningtext{To Allah belongs the dominion of the heavens and the earth; He creates what He wills. He grants daughters to whom He wills and sons to whom He wills,
+or He gives both sons and daughters, and He makes barren whom He wills. Indeed, He is All-Knowing, All-Powerful.}
+\versesrc{Ash-Shura}{42:49–50}
+\end{ayahbox}
+The verse ends with \Q{عَلِيمٌ قَدِيرٌ} (“All-Knowing, All-Powerful”), which fits the reflection's mention of the Creator's knowledge and His unlimited power in bringing offspring into being.
+And Allah says of Maryam and her son: \Q{وَجَعَلْنَاهَا وَابْنَهَا آيَةً لِّلْعَالَمِينَ} — “and We made her and her son a sign for all the worlds” \sura{Al-Anbiya'}{21:91}.
+
+\begin{hadithbox}{On the creation of Hawwa — agreed upon: al-Bukhari 3331, Muslim 1468}
+\begin{Arabic}
+عن أبي هريرة رضي الله عنه قال: قال رسول الله \pbuh: «اسْتَوْصُوا بِالنِّسَاءِ، فَإِنَّ الْمَرْأَةَ خُلِقَتْ مِنْ ضِلَعٍ...».
+\end{Arabic}
+\meaningtext{Abu Hurayrah reported that the Messenger of Allah \pbuh{} said: “Treat women kindly, for woman was created from a rib…”}
+\par\smallskip{\small This agrees with the words of Allah \Q{خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا} — “He created you from a single soul and created from it its mate” \sura{An-Nisa'}{4:1}.}
+\end{hadithbox}
+
+% =====================================================================
+
+
+\section{What if ʿĪsā had not been created?}
+Picture the four modes as four boxes in a table, with only three of them filled: Adam (from neither male nor female), Hawwa (from a male without a female), and the children of Adam (from a male and a female).
+One box would still be empty: \textbf{from a female without a male}.
+
+Then it would be easy for someone today to say: “No human being has ever been created from a mother alone, so perhaps that is beyond God's power.”
+And nothing anyone had seen could answer him, because that case would never have happened even once.
+
+An everyday example: an engineer says his device works in all four positions of two switches (off--off, on--off, on--on, off--on),
+but only ever demonstrates three of them in front of you. However much you trust him, a question about the fourth position stays in your mind.
+Once he demonstrates the fourth as well, there is nothing left to doubt.
+
+This is exactly the wisdom the Qur'an gives for the creation of ʿĪsā (peace be upon him): \Q{وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ} — “and so that We make him a sign for people” \sura{Maryam}{19:21}.
+Allah's power is complete in itself; it does not depend on being shown to us. But the creation of ʿĪsā was made \emph{a sign for people}:
+a visible witness that fills the last box, so that no one can claim there is a gap in Allah's power to create, or a mode of creation He never carried out.
+
+\section{Who said this before}
+The fourfold division of creation is not new. Ibn Kathir sets it out in his commentary on \Q{وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ} (“so that We make him a sign for people”) \sura{Maryam}{19:21} \cite{ibnkathir};
+al-Tabari gives its meaning on \sura{Al ʿImran}{3:59}: the creation of ʿĪsā is no more wondrous than that of Adam, who had neither male nor female origin \cite{tabari};
+and Ibn Taymiyya discusses Hawwa's creation from Adam and ʿĪsā's creation from two origins in \emph{Majmuʿ al-Fatawa}, vol.~17 \cite{ibntaymiyya}.
+The picture of the empty fourth box, what could be claimed without ʿĪsā, and the mathematical treatment in the next section are the author's own additions.
+
+\section{Further study — a mathematical view: a complete space of possibilities}
+\begin{notebox}{A note of caution}
+The mathematics here is a way to illustrate and reflect, not a religious proof: the basis of this question is the text of the
+Qur'an and the Sunnah. What it does show is that the division of creation is logically complete, and that the
+creation of ʿĪsā (peace be upon him) is what completed it.
+\end{notebox}
+
+The fourfold division can be stated precisely. Describe the origin of each human being by an ordered pair $(a,m)$:
+$a=1$ if there is an origin from a male (a father) and $a=0$ if not; $m=1$ if there is an origin from a female (a mother) and $m=0$ if not.
+The set of all possible modes is the Cartesian product
+\[
+S=\{0,1\}\times\{0,1\}=\{(0,0),\ (1,0),\ (1,1),\ (0,1)\},\qquad |S|=2^{2}=4 .
+\]
+In the language of set theory, this is the power set of the two origins (male and female): every subset of them is a possible
+mode of creation, and there are exactly $2^2=4$ of them. There is no fifth mode.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{c c c l l}
+\toprule
+$(a,m)$ & \textbf{From a male?} & \textbf{From a female?} & \textbf{Created being} & \textbf{Evidence}\\
+\midrule
+$(0,0)$ & no & no & Adam & Al ʿImran 3:59\\
+$(1,0)$ & yes & no & Hawwa & An-Nisa' 4:1\\
+$(1,1)$ & yes & yes & the children of Adam & Al-Hujurat 49:13\\
+$(0,1)$ & no & yes & ʿĪsā & Maryam 19:21\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\FigCreationCube[0.8]
+
+\subsection*{1. Proof by exhaustion}
+In mathematics, a statement about a finite set can be proved by checking each of its elements in turn. This is called
+\emph{proof by exhaustion}. Let $R\subseteq S$ be the set of modes that actually occurred. Then the visible evidence of
+Allah's unlimited power in bringing offspring into being is complete exactly when $R=S$.
+Had ʿĪsā (peace be upon him) not been created, we would have
+\[
+R=S\setminus\{(0,1)\},\qquad |R|=3<4=|S| ,
+\]
+leaving one case without a witness, which is exactly the gap the reflection points to. With his creation $R=S$, and every possibility
+is covered. (In the language of functions, the map from “creation as it happened” to “possible modes” became onto, or surjective.)
+And because $|S|=4$ and no more, the division ended with ʿĪsā: no fifth mode is waiting for a witness.
+
+\subsection*{2. The order of appearance: a Gray code and a Hamiltonian path}
+Historically, the four modes appeared in this order:
+\[
+(0,0)\ \longrightarrow\ (1,0)\ \longrightarrow\ (1,1)\ \longrightarrow\ (0,1)
+\]
+Each step changes exactly one origin: a male origin is added (Hawwa from Adam), then a female origin is added (the children
+of Adam), then the male origin is removed (ʿĪsā from Maryam). This is exactly what a two-bit
+\emph{Gray code} is: a sequence that visits every possible state, where each state differs from the one before it in a single digit.
+Picture the four states as the corners of a square (the hypercube $Q_2$), as in Figure~\ref{fig:cube}. The historical order is then a path that visits
+every corner exactly once, never repeating and never jumping across: a \emph{Hamiltonian path}. From the last corner, $(0,1)$, one more
+step leads back to $(0,0)$, so the path closes into a full cycle around the square.
+
+\chapter*{Index of Verses and Hadiths}
+\addcontentsline{toc}{chapter}{Index of Verses and Hadiths}
+\markboth{Index of Verses and Hadiths}{}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.47\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} c}
+\toprule
+\textbf{Reference} & \textbf{Source} & \textbf{Chapter}\\
+\midrule
+Al-Qasas 28:76–77 & The Noble Qur'an & 1\\
+An-Nahl 16:44 & The Noble Qur'an & 1\\
+Al-Baqarah 2:245; Al-Hadid 57:11; Al-Muzzammil 73:20 & The Noble Qur'an & 1\\
+An-Najm 53:39–40 & The Noble Qur'an & 2\\
+Al-Mu'minun 23:112–113; Luqman 31:34; Al-Munafiqun 63:10 & The Noble Qur'an & 2\\
+Al ʿImran 3:59; Maryam 19:21, 35; Al-Anbiya' 21:91 & The Noble Qur'an & 3\\
+An-Nisa' 4:1; Al-Hujurat 49:13; Ash-Shura 42:49–50 & The Noble Qur'an & 3\\
+\midrule
+The hadith of the garden owner & Sahih Muslim 2984 & 1\\
+The hadith of the seedling & Musnad Ahmad 12981 (see also 12902); al-Adab al-Mufrad 479; al-Sahihah 9 & 2\\
+“No Muslim plants a tree…” & al-Bukhari 2320; Muslim 1553 & 2\\
+“Be in this world as though you were a stranger” and Ibn ʿUmar's saying & al-Bukhari 6416 & 2\\
+“When a person dies, his deeds come to an end…” & Muslim 1631 & 2\\
+“Treat women kindly… created from a rib” & al-Bukhari 3331; Muslim 1468 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References}
+\markboth{References}{}
+\bibitem{mushaf} \textit{The Noble Qur'an}, Madinah Mushaf, narration of Hafs from ʿAsim. King Fahd Complex for the Printing of the Holy Qur'an, Madinah.
+\bibitem{bukhari} al-Bukhari, Muhammad ibn Ismaʿil. \textit{al-Jamiʿ al-Musnad al-Sahih} (Sahih al-Bukhari), numbering of Muhammad Fu'ad ʿAbd al-Baqi.
+\bibitem{muslim} Muslim ibn al-Hajjaj al-Naysaburi. \textit{al-Musnad al-Sahih} (Sahih Muslim), ed. Muhammad Fu'ad ʿAbd al-Baqi. Dar Ihya' al-Turath al-ʿArabi, Beirut.
+\bibitem{ahmad} Ahmad ibn Hanbal. \textit{al-Musnad}, ed. Shu'ayb al-Arna'ut et al. Mu'assasat al-Risalah, Beirut, 1421 AH / 2001 CE.
+\bibitem{adab} al-Bukhari, Muhammad ibn Ismaʿil. \textit{al-Adab al-Mufrad}, numbering of Muhammad Fu'ad ʿAbd al-Baqi. Dar al-Basha'ir al-Islamiyyah, Beirut.
+\bibitem{sahihah} al-Albani, Muhammad Nasir al-Din. \textit{Silsilat al-Ahadith al-Sahihah wa Shay' min Fiqhiha wa Fawa'idiha}. Maktabat al-Maʿarif, Riyadh.
+\bibitem{nawawi} al-Nawawi, Yahya ibn Sharaf. \textit{al-Minhaj Sharh Sahih Muslim ibn al-Hajjaj}. Dar Ihya' al-Turath al-ʿArabi, Beirut.
+\bibitem{ibnkathir} Ibn Kathir, Ismaʿil ibn ʿUmar. \textit{Tafsir al-Qur'an al-ʿAzim}, ed. Sami ibn Muhammad al-Salamah. Dar Taybah, Riyadh, 1420 AH / 1999 CE.
+\bibitem{tabari} al-Tabari, Muhammad ibn Jarir. \textit{Jamiʿ al-Bayan ʿan Ta'wil Ay al-Qur'an}, ed. ʿAbd Allah ibn ʿAbd al-Muhsin al-Turki. Dar Hajar, Cairo, 1422 AH / 2001 CE.
+\bibitem{qurtubi} al-Qurtubi, Muhammad ibn Ahmad. \textit{al-Jamiʿ li-Ahkam al-Qur'an}, ed. Ahmad al-Barduni and Ibrahim Atfayyish. Dar al-Kutub al-Misriyyah, Cairo.
+\bibitem{fath} Ibn Hajar al-ʿAsqalani. \textit{Fath al-Bari Sharh Sahih al-Bukhari}. Dar al-Maʿrifah, Beirut.
+\bibitem{ibntaymiyya} Ibn Taymiyya, Ahmad ibn ʿAbd al-Halim. \textit{Majmuʿ al-Fatawa}, compiled by ʿAbd al-Rahman ibn Qasim. King Fahd Complex, Madinah.
+\bibitem{khattabi} al-Khattabi, Hamd ibn Muhammad. \textit{Sha'n al-Duʿa'}, ed. Ahmad Yusuf al-Daqqaq. Dar al-Thaqafah al-ʿArabiyyah, Damascus.
+\bibitem{ashqar} al-Ashqar, ʿUmar Sulayman. \textit{al-Qiyamah al-Sughra}. Dar al-Nafa'is, Amman.
+\bibitem{binbaz} Ibn Baz, ʿAbd al-ʿAziz. “Aqsam al-Qiyamah” (The kinds of Qiyamah), official website: \url{https://binbaz.org.sa/audios/1335}.
+\end{thebibliography}
+\vspace{0.8em}
+\begin{notebox}{Corrections and feedback}
+Found a mistake, or have a suggestion? Please share it on the repository page:\\
+\url{https://github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}\par\smallskip
+This work is dedicated to the public domain (CC0): copy it, share it, translate it and adapt it freely, with no need to name the author or the source.
+\par\smallskip{\hfill\footnotesize\color{ink!55}Written by Ahmed Hussein}
+\end{notebox}
+
+
+\end{document}
