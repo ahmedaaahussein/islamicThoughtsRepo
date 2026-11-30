@@ -619,17 +619,17 @@
   \item \lbl{فاغرس اليوم كأن الساعة تقوم غداً.}{So plant today as if the Hour were coming tomorrow.}}}
 \newcommand{\BriefThree}{\briefitems{
   \item \lbl{صور خلق الإنسان الممكنة أربع، ووقعت كلها: آدم بلا أب ولا أم، وحواء بلا أم، وبنو آدم من أب وأم، وعيسى بلا أب.}{There are four possible ways to create a human, and all four happened: Adam with no father or mother, Hawwa (Eve) with no mother, the children of Adam with both, and ʿĪsā with no father.}
-  \item \lbl{خُلق آدم بلا أب ولا أم، ولا يقول أحدٌ بألوهيته؛ فالولادة من غير أب ليست دليلاً على الألوهية [آل عمران: 59]، [مريم: 35].}{Adam had neither father nor mother, and no one calls him divine; so a birth without a father is no claim to divinity [Al ʿImran 3:59; Maryam 19:35].}
-  \item \lbl{ميلاد عيسى آيةٌ على قدرة الله تُتمّ القسمة، ولولاه لأمكن أن يشكّ أحدٌ في قدرته [مريم: 21].}{The birth of ʿĪsā is a sign of Allah's power that completes the set; without it, someone could doubt that power [Maryam 19:21].}}}
+  \item \lbl{خُلق آدم بلا أب ولا أم، ولا يقول أحدٌ بألوهيته؛ فالولادة من غير أب ليست دليلاً على الألوهية \mbox{[آل عمران: 59]}، \mbox{[مريم: 35]}.}{Adam had neither father nor mother, and no one calls him divine; so a birth without a father is no claim to divinity [Al ʿImran 3:59; Maryam 19:35].}
+  \item \lbl{ميلاد عيسى آيةٌ على قدرة الله تُتمّ القسمة، ولولاه لأمكن أن يشكّ أحدٌ في قدرته \mbox{[مريم: 21]}.}{The birth of ʿĪsā is a sign of Allah's power that completes the set; without it, someone could doubt that power [Maryam 19:21].}}}
 
 % the four modes as a simple 2x2 table (one-pager): father yes/no x mother yes/no.
-% The "with a father" column comes first in the reading direction.
+% Same layout as the book's square: "with a father" on the right, row labels at the reader's start.
 \newcommand{\DiagCreationTable}{%
 \begin{LTR}
-\ifEN\def\xf{-2.75}\def\xn{2.75}\def\xr{-7.0}\else\def\xf{2.75}\def\xn{-2.75}\def\xr{7.0}\fi
+\def\xf{2.75}\def\xn{-2.75}\ifEN\def\xr{-7.0}\else\def\xr{7.0}\fi
 \begin{tikzpicture}[
   tc/.style={minimum width=5.4cm,minimum height=1.75cm,align=center,draw=white,line width=2pt,rounded corners=4pt},
-  th/.style={font=\bfseries,align=center}]
+  th/.style={font=\bfseries,align=center,text depth=0.3ex,text height=1.8ex}]
   \node[tc,fill=softgreen] at (\xf,0.9)  {{\large\bfseries\lbl{بنو آدم}{the children of Adam}}\\[1pt]{\footnotesize\lbl{[الحجرات: 13]}{[Al-Hujurat 49:13]}}};
   \node[tc,fill=softslate] at (\xn,0.9)  {{\large\bfseries\lbl{عيسى}{ʿĪsā}}\\[1pt]{\footnotesize\lbl{[مريم: 21]}{[Maryam 19:21]}}};
   \node[tc,fill=softgold]  at (\xf,-0.9) {{\large\bfseries\lbl{حواء}{Hawwa (Eve)}}\\[1pt]{\footnotesize\lbl{[النساء: 1]}{[An-Nisa' 4:1]}}};
@@ -637,7 +637,7 @@
   \node[th,deepgreen] at (\xf,2.1) {\lbl{من أب (أصل من ذكر)}{with a father (male origin)}};
   \node[th,deepgreen] at (\xn,2.1) {\lbl{بلا أب}{without a father}};
   \node[th,gold!75!black] at (\xr,0.9)  {\lbl{من أم}{with a}\ifEN\\mother\fi};
-  \node[th,gold!75!black] at (\xr,-0.9) {\lbl{بلا أم}{without}\ifEN\\a mother\fi};
+  \node[th,gold!75!black] at (\xr,-0.9) {\lbl{بلا أم}{without a}\ifEN\\mother\fi};
   \node[font=\small,ink!70] at (0,-2.15) {\lbl{الخانات الأربع كلها مملوءة، وعيسى عليه السلام ملأ آخرها.}{All four boxes are filled; ʿĪsā (peace be upon him) filled the last one.}};
 \end{tikzpicture}
 \end{LTR}}
