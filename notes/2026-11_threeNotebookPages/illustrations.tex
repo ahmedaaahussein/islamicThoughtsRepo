@@ -512,39 +512,6 @@
 \label{fig:modes}
 \end{figure}}
 
-% mini 2x2 grid: {x}{y}{Adam}{Hawwa}{Bani Adam}{Isa}  (colour or "white")
-% layout as in the big grid: right column = with a father, left = without; top row = with a mother.
-\newcommand{\minigrid}[6]{\begin{scope}[shift={(#1,#2)}]
-  \fill[#5] (0.02,0.02) rectangle (0.78,0.78);   % top-right: children of Adam
-  \fill[#4] (0.02,-0.02) rectangle (0.78,-0.78); % bottom-right: Hawwa
-  \fill[#6] (-0.02,0.02) rectangle (-0.78,0.78); % top-left: Isa
-  \fill[#3] (-0.02,-0.02) rectangle (-0.78,-0.78); % bottom-left: Adam
-  \draw[ink!50,line width=0.6pt] (-0.8,-0.8) rectangle (0.8,0.8) (-0.8,0) -- (0.8,0) (0,-0.8) -- (0,0.8);
-  \node[font=\tiny,ink!70] at (0.4,0.4) {\lbl{ذ+أ}{M+F}}; \node[font=\tiny,ink!70] at (0.4,-0.4) {\lbl{ذ}{M}};
-  \node[font=\tiny,ink!70] at (-0.4,0.4) {\lbl{أ}{F}};   \node[font=\tiny,ink!70] at (-0.4,-0.4) {—};
-\end{scope}}
-\newcommand{\FigCreationProgress}{%
-\begin{figure}[htbp]
-\centering
-\ifEN\def\gA{0}\def\gB{3.9}\def\gC{7.8}\def\gD{11.7}\def\gdir{1}\else\def\gA{11.7}\def\gB{7.8}\def\gC{3.9}\def\gD{0}\def\gdir{-1}\fi
-\begin{LTR}
-\begin{tikzpicture}[scale=1.1]
-  \minigrid{\gA}{0}{rose!45}{white}{white}{white}
-  \minigrid{\gB}{0}{rose!45}{gold!45}{white}{white}
-  \minigrid{\gC}{0}{rose!45}{gold!45}{deepgreen!35}{white}
-  \minigrid{\gD}{0}{rose!45}{gold!45}{deepgreen!35}{slate!45}
-  \draw[deepgreen,line width=1.4pt,rounded corners=1pt] ({\gD-0.84},-0.84) rectangle ({\gD+0.84},0.84);
-  \foreach \x in {\gA,\gB,\gC} \draw[medalarrow] ({\x+\gdir*1.05},0) -- ({\x+\gdir*2.85},0);
-  \node[tag,font=\small,anchor=north] at (\gA,-0.98) {\lbl{بعد آدم}{after Adam}\\\lbl{1 من 4}{1 of 4}};
-  \node[tag,font=\small,anchor=north] at (\gB,-0.98) {\lbl{بعد حواء}{after Hawwa}\\\lbl{2 من 4}{2 of 4}};
-  \node[tag,font=\small,anchor=north] at (\gC,-0.98) {\lbl{بعد بني آدم}{after the children of Adam}\\\lbl{3 من 4}{3 of 4}};
-  \node[tag,font=\small\bfseries,deepgreen,anchor=north] at (\gD,-0.98) {\lbl{بعد عيسى}{after ʿĪsā}\\\lbl{4 من 4 — اكتملت}{4 of 4: complete}};
-  \draw[deepgreen,line width=2pt,line cap=round] ({\gD+0.55},1.12) -- ({\gD+0.75},0.92) -- ({\gD+1.15},1.42);
-\end{tikzpicture}
-\end{LTR}
-\caption{\lbl{كيف امتلأت خانات القسمة الرباعية عبر التاريخ. (ذ = من ذكر، أ = من أنثى.) لولا خلق عيسى عليه السلام لبقيت خانة «من أنثى بلا ذكر» فارغة.}{How the four cells filled over history (M = from a male, F = from a female). Without the creation of ʿĪsā (peace be upon him), the cell “from a female without a male” would have stayed empty.}}
-\label{fig:progress}
-\end{figure}}
 
 % =====================================================================
 %  PAPER 3 — the four modes as the corners of a square (Gray-code path)
@@ -614,31 +581,39 @@
   \item \lbl{اقتراحٌ للنقاش: إن كان ثلث دخلك يكفي بيتك فأنت في مكان صاحب الحديقة، وإلا فالقسمة خيرٌ تؤجر عليه.}{A suggestion for discussion: if a third of your income covers your household, you stand where the garden owner stood; below that, dividing in thirds is a good deed you are rewarded for.}}}
 \newcommand{\BriefTwo}{\briefitems{
   \item \lbl{اعمل الخير ولو بقيت لحظة واحدة؛ فالمطلوب العمل، لا رؤية ثمرته.}{Do good even if only one moment remains: what is asked is the deed, not seeing its fruit.}
-  \item \lbl{وإن لم تقم الساعة في حياتي؟ فلكل إنسان قيامته الصغرى: موته، ووقته مجهول وقد يأتي بغتة [لقمان: 34]؛ فالحديث ينطبق عليّ على ظاهره.}{And if the Hour does not come in my lifetime? Every person has a minor Qiyamah, their death, whose time is unknown and may come suddenly [Luqman 31:34]; so the hadith applies to me literally.}
-  \item \lbl{والغرس صدقة جارية يجري أجرها بعد الموت [البخاري: 2320؛ مسلم: 1631].}{Planting is ongoing charity whose reward continues after death [Bukhari 2320; Muslim 1631].}
+  \item \lbl{وإن لم تقم الساعة في حياتي؟ فلكل إنسان قيامته الصغرى: موته، ووقته مجهول وقد يأتي بغتة [لقمان: 34]؛ فالحديث يخاطبني أنا حرفياً.}{And if the Hour does not come in my lifetime? Every person has a minor Qiyamah, their death, whose time is unknown and may come suddenly [Luqman 31:34]; so this hadith is about me too.}
+  \item \lbl{والغرس صدقة جارية يجري أجرها بعد الموت [البخاري: 2320؛ مسلم: 1631].}{Planting is ongoing charity (\emph{sadaqah jariyah}) whose reward continues after death [Bukhari 2320; Muslim 1631].}
   \item \lbl{فاغرس اليوم كأن الساعة تقوم غداً.}{So plant today as if the Hour were coming tomorrow.}}}
 \newcommand{\BriefThree}{\briefitems{
   \item \lbl{صور خلق الإنسان الممكنة أربع، ووقعت كلها: آدم بلا أب ولا أم، وحواء بلا أم، وبنو آدم من أب وأم، وعيسى بلا أب.}{There are four possible ways to create a human, and all four happened: Adam with no father or mother, Hawwa (Eve) with no mother, the children of Adam with both, and ʿĪsā with no father.}
-  \item \lbl{خُلق آدم بلا أب ولا أم، ولا يقول أحدٌ بألوهيته؛ فالولادة من غير أب ليست دليلاً على الألوهية \mbox{[آل عمران: 59]}، \mbox{[مريم: 35]}.}{Adam had neither father nor mother, and no one calls him divine; so a birth without a father is no claim to divinity [Al ʿImran 3:59; Maryam 19:35].}
-  \item \lbl{ميلاد عيسى آيةٌ على قدرة الله تُتمّ القسمة، ولولاه لأمكن أن يشكّ أحدٌ في قدرته \mbox{[مريم: 21]}.}{The birth of ʿĪsā is a sign of Allah's power that completes the set; without it, someone could doubt that power [Maryam 19:21].}}}
+  \item \lbl{خُلق آدم بلا أب ولا أم، ولا يقول أحدٌ بألوهيته؛ فالولادة من غير أب لا تجعله إلهاً \mbox{[آل عمران: 59]}، \mbox{[مريم: 35]}.}{Adam had neither father nor mother, and no one calls him divine; so a birth without a father doesn't make him God [Al ʿImran 3:59; Maryam 19:35].}
+  \item \lbl{ميلاد عيسى آيةٌ على قدرة الله تُكمل الصور الأربع، ولولاه لأمكن أن يشكّ أحدٌ في قدرته \mbox{[مريم: 21]}.}{The birth of ʿĪsā is a sign of Allah's power that fills the last of the four ways; without it, someone could doubt that power [Maryam 19:21].}}}
 
-% the four modes as a simple 2x2 table (one-pager): father yes/no x mother yes/no.
-% Same layout as the book's square: "with a father" on the right, row labels at the reader's start.
+% the four modes as a simple 2x2 table (one-pager): from a man yes/no x from a woman yes/no.
+% Same layout as the book's square: "from a man" on the right, row labels at the reader's start;
+% the boxes carry the numbers of the picture panels above (1 Adam, 2 Hawwa, 3 children of Adam, 4 Isa).
 \newcommand{\DiagCreationTable}{%
 \begin{LTR}
 \def\xf{2.75}\def\xn{-2.75}\ifEN\def\xr{-7.0}\else\def\xr{7.0}\fi
 \begin{tikzpicture}[
   tc/.style={minimum width=5.4cm,minimum height=1.75cm,align=center,draw=white,line width=2pt,rounded corners=4pt},
   th/.style={font=\bfseries,align=center,text depth=0.3ex,text height=1.8ex}]
-  \node[tc,fill=softgreen] at (\xf,0.9)  {{\large\bfseries\lbl{بنو آدم}{the children of Adam}}\\[1pt]{\footnotesize\lbl{[الحجرات: 13]}{[Al-Hujurat 49:13]}}};
-  \node[tc,fill=softslate] at (\xn,0.9)  {{\large\bfseries\lbl{عيسى}{ʿĪsā}}\\[1pt]{\footnotesize\lbl{[مريم: 21]}{[Maryam 19:21]}}};
-  \node[tc,fill=softgold]  at (\xf,-0.9) {{\large\bfseries\lbl{حواء}{Hawwa (Eve)}}\\[1pt]{\footnotesize\lbl{[النساء: 1]}{[An-Nisa' 4:1]}}};
-  \node[tc,fill=softrose]  at (\xn,-0.9) {{\large\bfseries\lbl{آدم}{Adam}}\\[1pt]{\footnotesize\lbl{[آل عمران: 59]}{[Al ʿImran 3:59]}}};
-  \node[th,deepgreen] at (\xf,2.1) {\lbl{من أب (أصل من ذكر)}{with a father (male origin)}};
-  \node[th,deepgreen] at (\xn,2.1) {\lbl{بلا أب}{without a father}};
-  \node[th,gold!75!black] at (\xr,0.9)  {\lbl{من أم}{with a}\ifEN\\mother\fi};
-  \node[th,gold!75!black] at (\xr,-0.9) {\lbl{بلا أم}{without a}\ifEN\\mother\fi};
-  \node[font=\small,ink!70] at (0,-2.15) {\lbl{الخانات الأربع كلها مملوءة، وعيسى عليه السلام ملأ آخرها.}{All four boxes are filled; ʿĪsā (peace be upon him) filled the last one.}};
+  \node[tc,fill=softgreen] (ba) at (\xf,0.9)  {{\large\bfseries\lbl{بنو آدم}{the children of Adam}}\\[1pt]{\footnotesize\lbl{[الحجرات: 13]}{[Al-Hujurat 49:13]}}};
+  \node[tc,fill=softslate] (is) at (\xn,0.9)  {{\large\bfseries\lbl{عيسى}{ʿĪsā}}\\[1pt]{\footnotesize\lbl{[مريم: 21]}{[Maryam 19:21]}}};
+  \node[tc,fill=softgold]  (hw) at (\xf,-0.9) {{\large\bfseries\lbl{حواء}{Hawwa (Eve)}}\\[1pt]{\footnotesize\lbl{[النساء: 1]}{[An-Nisa' 4:1]}}};
+  \node[tc,fill=softrose]  (ad) at (\xn,-0.9) {{\large\bfseries\lbl{آدم}{Adam}}\\[1pt]{\footnotesize\lbl{[آل عمران: 59]}{[Al ʿImran 3:59]}}};
+  \node[th,deepgreen] at (\xf,2.1) {\lbl{من رجل}{from a man}};
+  \node[th,deepgreen] at (\xn,2.1) {\lbl{بلا رجل}{without a man}};
+  \node[th,gold!75!black] at (\xr,0.9)  {\lbl{من امرأة}{from a}\ifEN\\woman\fi};
+  \node[th,gold!75!black] at (\xr,-0.9) {\lbl{بلا امرأة}{without a}\ifEN\\woman\fi};
+  \tikzset{ord/.style={circle,fill=deepgreen,text=white,font=\small\bfseries,minimum size=0.55cm,inner sep=0}}
+  \ifEN\def\oc{north west}\def\os{(0.4,-0.38)}\else\def\oc{north east}\def\os{(-0.4,-0.38)}\fi
+  \node[ord] at ([shift={\os}]ad.\oc) {1};
+  \node[ord] at ([shift={\os}]hw.\oc) {2};
+  \node[ord] at ([shift={\os}]ba.\oc) {3};
+  \node[ord] at ([shift={\os}]is.\oc) {4};
+  \node[font=\small,ink!70] at (0,-2.15) {\lbl{في العرض: من رجل أو لا. وفي الطول: من امرأة أو لا.}{Across: from a man or not. Down: from a woman or not.}};
+  \node[font=\small,ink!70] at (0,-2.65) {\lbl{الخانات الأربع كلها مملوءة، وعيسى عليه السلام ملأ آخرها.}{All four boxes are filled; ʿĪsā (peace be upon him) filled the last one.}};
 \end{tikzpicture}
 \end{LTR}}
 
