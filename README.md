@@ -12,7 +12,7 @@ Three short reflections on the Qur'an and Sunnah. Each has a one-page summary, a
 |---|---|---|---|
 | 1 | **ثلاثية الكسب** · The Threefold Use of Wealth<br><sub>أخبر القرآنُ قارونَ كيف يستعمل ماله، ويُرينا حديثٌ نبويّ مزارعاً يفعل ذلك أثلاثاً · The Qur'an told Qarun how to use wealth (Al-Qasas 28:77); a hadith shows a farmer doing it in thirds (Muslim 2984)</sub> | [عربي](pdf/onePagers/1_threefoldWealth_ar.pdf) · [English](pdf/onePagers/1_threefoldWealth_en.pdf) | Chapter 1 |
 | 2 | **غرس الفسيلة** · Planting the Seedling<br><sub>ماذا لو لم تقم الساعة في حياتي؟ · What if the Hour doesn't come in my lifetime? Death as each person's "minor Qiyamah"</sub> | [عربي](pdf/onePagers/2_plantingTheSeedling_ar.pdf) · [English](pdf/onePagers/2_plantingTheSeedling_en.pdf) | Chapter 2 |
-| 3 | **ماذا لو لم يُخلق عيسى؟** · What If Jesus (ʿĪsā) Had Not Been Created?<br><sub>لماذا خلقه الله من غير أب · Why Allah created him without a father: a birth without a father is no claim to divinity (Adam had neither parent), and it completes the four ways of creation</sub> | [عربي](pdf/onePagers/3_creationOfIsa_ar.pdf) · [English](pdf/onePagers/3_creationOfIsa_en.pdf) | Chapter 3 |
+| 3 | **ماذا لو لم يُخلق عيسى؟** · What If Jesus (ʿĪsā) Had Not Been Created?<br><sub>لماذا خلقه الله من غير أب · Why Allah created him without a father: a birth without a father doesn't make him God (Adam had neither parent), and it is the last of the four ways Allah creates people</sub> | [عربي](pdf/onePagers/3_creationOfIsa_ar.pdf) · [English](pdf/onePagers/3_creationOfIsa_en.pdf) | Chapter 3 |
 
 **Full books:** [الكتاب كاملاً بالعربية](pdf/islamicThoughts_ar.pdf) · [Full book in English](pdf/islamicThoughts_en.pdf)
 
