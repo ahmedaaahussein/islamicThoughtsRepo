@@ -280,9 +280,10 @@
   \worker{1.95}{1.2}{0.82}{1}{deepgreen!45!white}
   \talker{6.05}{1.2}{0.82}{-1}{rose!60!white}
   % three bubbles stacked strictly top-to-bottom (1 -> 2 -> 3), borders tinted by speaker
-  \node[bubble,draw=rose!70,callout absolute pointer={(6.05,4.92)}] at (3.85,5.38) {\lbl{(1) يا عبدَ الله، ما اسمُك؟}{(1) What is your name, servant of Allah?}};
-  \node[bubble,draw=deepgreen!70,text width=3.1cm,callout absolute pointer={(1.95,2.55)}] at (1.95,4.48) {\lbl{(2) فلان. ولِمَ تسألني\\عن اسمي؟}{(2) So-and-so. Why\\do you ask my name?}};
-  \node[bubble,draw=rose!70,text width=4.45cm,callout absolute pointer={(6.05,2.55)}] at (5.45,3.34) {\lbl{(3) سمعتُ صوتاً في السحاب يقول: «اسقِ حديقةَ فلانٍ» لاسمِك، فما تصنع فيها؟}{(3) I heard a voice in the cloud say, ‘Water the garden of so-and-so’ — your name. What do you do with it?}};
+  \node[bubble,draw=rose!70,shape=rectangle] (b1) at ({\ifEN 4.05\else 4.75\fi},5.33) {\lbl{(1) يا عبدَ الله، ما اسمُك؟}{(1) What is your name, servant of Allah?}};
+  \node[bubble,draw=deepgreen!70,text width=2.8cm,callout absolute pointer={(1.95,2.55)}] (b2) at (1.65,4.35) {\lbl{(2) فلان. ولِمَ تسألني\\عن اسمي؟}{(2) So-and-so.\\Why do you ask?}};
+  \node[bubble,draw=rose!70,text width=4.3cm,callout absolute pointer={(6.05,2.55)}] (b3) at (5.55,3.28) {\lbl{(3) سمعتُ صوتاً في السحاب يقول: «اسقِ حديقةَ فلانٍ» لاسمِك، فما تصنع فيها؟}{(3) I heard a voice in the cloud say, ‘Water the garden of so-and-so’ — your name. What do you do with it?}};
+  \draw[rose!70,line width=0.8pt] (5.5,0 |- b1.south) -- (5.5,0 |- b3.north);
 \end{storypanel}}
 
 \newcommand{\PanelCloudF}{%
