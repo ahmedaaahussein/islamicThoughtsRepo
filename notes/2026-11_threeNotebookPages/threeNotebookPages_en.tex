@@ -30,6 +30,7 @@
 \usepackage{caption}
 \captionsetup{font={small},labelfont={bf,color=deepgreen}}
 \usepackage{hyperref}
+\usepackage{placeins}% \FloatBarrier
 \hypersetup{colorlinks=true,linkcolor=deepgreen,citecolor=gold,urlcolor=slate}
 
 % polyglossia loads bidi, which must come after every other package
@@ -187,25 +188,9 @@ Each chapter opens with \emph{the idea in brief}, then gives the texts, then the
 \paperdate{4 August 2025}
 \BriefOne
 
-\section{The idea: a general command in the Qur'an, a concrete example in the Sunnah}
-The Qur'an gives Qarun three commands about his wealth: to seek the Hereafter through what Allah gave him, not to forget his share of this world,
-and to do good as Allah did good to him. These commands are general; they name no amounts. How much goes to the Hereafter? How much is kept for oneself?
-How much goes back into the wealth itself? The Sunnah then gives a concrete example that answers in numbers: a man who divides what his garden produces into thirds:
-a third in charity, a third for himself and his family, and a third put back into the garden.
-
-The two examples are far apart in wealth. Qarun was given treasures \Q{مَا إِنَّ مَفَاتِحَهُ لَتَنُوءُ بِالْعُصْبَةِ أُولِي الْقُوَّةِ}
-(“whose keys alone would weigh down a group of strong men”) \sura{Al-Qasas}{28:76}. The garden owner has one garden, and stands in it himself, turning the water with his spade.
-So a command addressed to a man of enormous wealth was carried out by a man of ordinary means. That raises the question of this chapter:
-
-\begin{notebox}{The question of this chapter}
-At what level of income does this division into thirds become a duty for a Muslim, rather than only a voluntary good deed?
-And what would the garden owner's income be worth in today's dollars?
-\end{notebox}
-The section “What was the garden owner's income?” gives a short answer, and the full calculation is in a further-study section at the end of the chapter. Anyone, at any income, may of course follow this division voluntarily.
-
-
 \section{The Qur'anic text}
-In the story of Qarun, Allah the Exalted says:
+Qarun was given immense treasures — \Q{مَا إِنَّ مَفَاتِحَهُ لَتَنُوءُ بِالْعُصْبَةِ أُولِي الْقُوَّةِ}
+(“whose keys alone would weigh down a group of strong men”) \sura{Al-Qasas}{28:76}. In his story, Allah the Exalted says:
 
 \begin{ayahbox}{Surat Al-Qasas 28:76–77}
 \QB{إِذْ قَالَ لَهُ قَوْمُهُ لَا تَفْرَحْۖ إِنَّ اللَّهَ لَا يُحِبُّ الْفَرِحِينَ ۝٧٦ وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَۖ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَاۖ وَأَحْسِن كَمَا أَحْسَنَ اللَّهُ إِلَيْكَۖ وَلَا تَبْغِ الْفَسَادَ فِي الْأَرْضِۖ إِنَّ اللَّهَ لَا يُحِبُّ الْمُفْسِدِينَ}
@@ -224,6 +209,8 @@ Verse 77 gives three positive commands about the wealth Allah has given a person
 Two warnings frame these three commands. Before them comes \Q{إِنَّ اللَّهَ لَا يُحِبُّ الْفَرِحِينَ}
 (“Allah does not love those who show off”: boasting about wealth); after them comes \Q{إِنَّ اللَّهَ لَا يُحِبُّ الْمُفْسِدِينَ}
 (“Allah does not love those who spread corruption”: using wealth to do harm). The right path runs between these two limits.
+
+These commands are general; they name no amounts. How much goes to the Hereafter? How much is kept for oneself? How much goes back into the wealth itself? The Sunnah gives a concrete example that answers in numbers.
 
 \begin{notebox}{Reflection: why does the Hereafter come before one's own share?}
 The commands come in this order: the Hereafter, then your own share, then doing good.\footnotemark{} The right of the Hereafter, which includes the right of people in need, is put before the owner's own share.
@@ -255,9 +242,11 @@ He said: ‘Since you have said this: I look at what it produces, and \textbf{I 
 \par\smallskip{\small\color{ink!75} Words: \emph{falāh}, a desert; \emph{ḥarrah}, ground of black stones; \emph{sharjah}, a water channel; \emph{misḥāh}, a spade.}
 \end{hadithbox}
 
+\enlargethispage{1.2\baselineskip}
 Figure~\ref{fig:cloudstory} tells the whole story in six picture panels.
 
 \FigCloudStory
+\FloatBarrier
 
 \section{From the general command to the concrete example}
 Put the verse and the hadith side by side, and each command of the verse meets one of the garden owner's thirds.
@@ -268,58 +257,38 @@ Figure~\ref{fig:correspond} draws this as two facing columns with three levels e
 \begin{figure}[htb]
 \centering
 \begin{tikzpicture}[
-  qbox/.style={draw=deepgreen,fill=softgreen,rounded corners=3pt,minimum width=6.2cm,minimum height=1.15cm,align=center,line width=0.8pt,font=\small},
-  hbox/.style={draw=gold,fill=softgold,rounded corners=3pt,minimum width=6.2cm,minimum height=1.15cm,align=center,line width=0.8pt,font=\small},
-  num/.style={circle,fill=deepgreen,text=white,minimum size=0.75cm,font=\bfseries},
-  link/.style={{Latex[length=2.5mm]}-{Latex[length=2.5mm]},line width=1pt,color=ink!70}]
+  qbox/.style={draw=deepgreen,fill=softgreen,rounded corners=3pt,minimum width=6.1cm,minimum height=1.15cm,align=center,line width=0.8pt,font=\small},
+  hbox/.style={draw=gold,fill=softgold,rounded corners=3pt,minimum width=6.1cm,minimum height=1.15cm,align=center,line width=0.8pt,font=\small},
+  num/.style={circle,fill=deepgreen,text=white,minimum size=0.72cm,font=\bfseries},
+  flow/.style={-{Latex[length=2.4mm]},line width=1.1pt,color=ink!65}]
   % rails
-  \fill[rose!12] (-8.15,-0.95) rectangle (-7.75,4.35);
-  \fill[rose!12] (7.75,-0.95) rectangle (8.15,4.35);
-  \draw[rose,line width=1.6pt] (-7.95,-0.95) -- (-7.95,4.35);
-  \draw[rose,line width=1.6pt] (7.95,-0.95) -- (7.95,4.35);
-  \node[rose,font=\small\bfseries,align=left,above right] at (-8.15,4.4) {Limit: “Allah does not love\\those who show off” [28:76]};
-  \node[rose,font=\small\bfseries,align=right,above left] at (8.15,4.4) {Limit: “Allah does not love\\the corrupters” [28:77]};
+  \fill[rose!12] (-8.1,-0.95) rectangle (-7.7,4.25);
+  \fill[rose!12] (7.7,-0.95) rectangle (8.1,4.25);
+  \draw[rose,line width=1.6pt] (-7.9,-0.95) -- (-7.9,4.25);
+  \draw[rose,line width=1.6pt] (7.9,-0.95) -- (7.9,4.25);
+  \node[rose,font=\footnotesize\bfseries,align=left,above right] at (-8.1,4.35) {Limit: “Allah does not love\\those who show off” [28:76]};
+  \node[rose,font=\footnotesize\bfseries,align=right,above left] at (8.1,4.35) {Limit: “Allah does not love\\those who spread corruption” [28:77]};
   % headers
-  \node[font=\large\bfseries,deepgreen] at (-3.6,5.75) {Qur'an: the command};
-  \node[font=\large\bfseries,gold!80!black] at (3.6,5.75) {Sunnah: the practice};
-  % levels (1 at the top, so the figure reads in order from top to bottom)
-  \node[qbox] (q1) at (-4.15,3.3) {Seek the home of the Hereafter\\through what Allah has given you};
-  \node[qbox] (q2) at (-4.15,1.65) {Do not forget your share\\of this world};
-  \node[qbox] (q3) at (-4.15,0) {Do good as Allah\\has done good to you};
-  \node[hbox] (h1) at (4.15,3.3) {I give a third in charity\\[-1pt]\footnotesize(charity: the Hereafter's share)};
-  \node[hbox] (h2) at (4.15,1.65) {I and my family eat a third\\[-1pt]\footnotesize(spending: this world's share)};
-  \node[hbox] (h3) at (4.15,0) {I put a third back into it\\[-1pt]\footnotesize(doing good to the source of provision)};
-  \node[num] at (0,3.3) {1}; \node[num] at (0,1.65) {2}; \node[num] at (0,0) {3};
-  \draw[link] (q1.east) -- (-0.42,3.3);\draw[link] (h1.west) -- (0.42,3.3);
-  \draw[link] (q2.east) -- (-0.42,1.65);\draw[link] (h2.west) -- (0.42,1.65);
-  \draw[link] (q3.east) -- (-0.42,0);  \draw[link] (h3.west) -- (0.42,0);
-  \node[font=\footnotesize,ink!70] at (-4.15,-0.95) {[Al-Qasas 28:77]};
-  \node[font=\footnotesize,ink!70] at (4.15,-0.95) {[Muslim 2984]};
+  \node[font=\large\bfseries,deepgreen] at (-4.1,5.65) {Qur'an: the command};
+  \node[font=\large\bfseries,gold!80!black] at (4.1,5.65) {Sunnah: the practice};
+  % levels (1 at the top, left-to-right from command to practice)
+  \node[qbox] (q1) at (-4.1,3.3) {Seek the home of the Hereafter\\through what Allah has given you};
+  \node[qbox] (q2) at (-4.1,1.65) {Do not forget your share\\of this world};
+  \node[qbox] (q3) at (-4.1,0) {Do good as Allah\\has done good to you};
+  \node[hbox] (h1) at (4.1,3.3) {I give a third in charity\\[-1pt]\footnotesize(charity: the Hereafter's share)};
+  \node[hbox] (h2) at (4.1,1.65) {I and my family eat a third\\[-1pt]\footnotesize(spending: this world's share)};
+  \node[hbox] (h3) at (4.1,0) {I put a third back into it\\[-1pt]\footnotesize(doing good to the source of provision)};
+  \node[num] (n1) at (0,3.3) {1}; \node[num] (n2) at (0,1.65) {2}; \node[num] (n3) at (0,0) {3};
+  \draw[flow] (q1.east) -- (n1.west);\draw[flow] (n1.east) -- (h1.west);
+  \draw[flow] (q2.east) -- (n2.west);\draw[flow] (n2.east) -- (h2.west);
+  \draw[flow] (q3.east) -- (n3.west);\draw[flow] (n3.east) -- (h3.west);
+  \node[font=\footnotesize,ink!70] at (-4.1,-0.95) {[Al-Qasas 28:77]};
+  \node[font=\footnotesize,ink!70] at (4.1,-0.95) {[Muslim 2984]};
 \end{tikzpicture}
 \caption{The three Qur'anic commands of Al-Qasas (left) and how the garden owner lived them out (right). Two limits bound the whole path: no showing off, and no corruption.}
 \label{fig:correspond}
 \end{figure}
 
-
-\section{What was the garden owner's income?}
-It was an ordinary income, roughly \$45,000 a year today, far below Qarun's treasures.
-And because the last third goes back into the garden, today's equivalent is someone who owns and looks after a source of income: a farm, a business, a property or a trade.
-
-\begin{notebox}{Note: rough figures that differ from country to country}
-A rough estimate for reflection, not a ruling: depending on the assumptions, anywhere from about \$10,000 to \$156,000.
-Dollars only illustrate; prices and currencies differ from country to country, so work it out in your own currency.
-The full calculation is in the further-study section at the end of the chapter.
-\end{notebox}
-
-\subsection*{When does dividing in thirds become a duty? A suggestion for discussion}
-The family's third alone covered the garden owner's household with room to spare (see Further study). And the verse puts the Hereafter and the right of the needy before one's own share, because the rich can wait and the poor cannot (see the reflection “Why does the Hereafter come before one's own share?”). That suggests a simple measure:
-\begin{notebox}{The proposed measure}
-If a third of your income covers your household, you stand where the garden owner stood, and the Qur'an's command to Qarun speaks to you. Below that, dividing in thirds is a good deed you are rewarded for.
-For example, if your family needs \$30,000--50,000 a year, you reach that point when your income is around \$90,000--150,000.
-\par\smallskip{\small This is a personal reading to be put before scholars, not a fatwa. Most scholars say the duty on wealth is zakat; giving more is voluntary, except when someone is in urgent need that no one else meets. Needs differ from country to country and home to home, so the dollar example is only an illustration.}
-\end{notebox}
-
-\section{The conclusion}
 \begin{notebox}{Reflection}
 Here we see how the Qur'an and the Prophetic Sunnah complete each other: the hadith of the Messenger of Allah \pbuh{}
 gives a practical example of how to carry out the commands of the Noble Qur'an.
@@ -337,6 +306,34 @@ the heading “Charity to the poor” (\AR{باب الصدقة في المساك
 and the virtue of eating from one's own earnings and spending on one's family \cite{nawawi}.
 
 \par\smallskip{\small This one-to-one matching of the verse's three commands with the hadith's three thirds is the author's own reflection; we have not found it set out this way elsewhere.}
+\FloatBarrier
+
+\section{What was the garden owner's income?}
+The two men are far apart in wealth. Qarun had treasures whose keys weighed down strong men, while the garden owner had one garden and stood in it himself, turning the water with his spade.
+So a command addressed to a man of enormous wealth was carried out by a man of ordinary means. That raises two questions:
+
+\begin{notebox}{The question of this chapter}
+What would the garden owner's income be worth in today's dollars?
+And at what level of income does this division into thirds become a duty for a Muslim, rather than only a voluntary good deed?
+\end{notebox}
+
+His income was ordinary — roughly \$45,000 a year today, far below Qarun's treasures.
+And because the last third goes back into the garden, today's equivalent is someone who owns and looks after a source of income: a farm, a business, a property or a trade.
+Anyone, at any income, may of course follow this division voluntarily.
+
+\begin{notebox}{Note: rough figures that differ from country to country}
+A rough estimate for reflection, not a ruling: depending on the assumptions, anywhere from about \$10,000 to \$156,000.
+Dollars only illustrate; prices and currencies differ from country to country, so work it out in your own currency.
+The full calculation is in the further-study section at the end of the chapter.
+\end{notebox}
+
+\subsection*{When does dividing in thirds become a duty? A suggestion for discussion}
+The family's third alone covered the garden owner's household with room to spare (see Further study). And the verse puts the Hereafter and the right of the needy before one's own share, because the rich can wait and the poor cannot (see the reflection “Why does the Hereafter come before one's own share?”). That suggests a simple measure:
+\begin{notebox}{The proposed measure}
+If a third of your income covers your household, you stand where the garden owner stood, and the Qur'an's command to Qarun speaks to you. Below that, dividing in thirds is a good deed you are rewarded for.
+For example, if your family needs \$30,000--50,000 a year, you reach that point when your income is around \$90,000--150,000.
+\par\smallskip{\small This is a personal reading to be put before scholars, not a fatwa. Most scholars say the duty on wealth is zakat; giving more is voluntary, except when someone is in urgent need that no one else meets. Needs differ from country to country and home to home, so the dollar example is only an illustration.}
+\end{notebox}
 
 \section{Further study — how we estimated the garden owner's income}
 This section is for readers who want the details. Because every figure rests on an assumption, each one is given at three levels: low, central and high. All figures are in dollars only to illustrate: the price of dates, the gold price behind the zakat threshold, the cost of living and exchange rates all differ from country to country and year to year, so work it out with local prices, not just by converting the dollars.
@@ -388,6 +385,7 @@ If the garden is valued by what it yields to its owner (two thirds of the harves
 \end{enumerate}
 
 \DiagIncomeScale
+\FloatBarrier
 
 \section{Further study — an open question: when does “lending to Allah” become obligatory?}
 The word \emph{qarḍ} (“loan”), as a loan made to Allah, appears in six places in the Qur'an. Most of them invite and
@@ -460,6 +458,7 @@ A \textit{fasilah} is a young palm shoot cut from its mother tree and planted. N
 So the point is the work itself, not waiting for its fruit (Figure~\ref{fig:seedling}).
 
 \FigSeedlingHour
+\FloatBarrier
 
 \begin{notebox}{The question of this chapter}
 The hadith speaks of when the Hour comes. What if the Hour does not come in my lifetime?
@@ -496,6 +495,7 @@ So he should apply this hadith to his own death.
 Figure~\ref{fig:lifejourney}, “the planter's journey”, shows this in four stages: planting in youth, planting still in old age or illness, reward flowing on after death, and the raising, when all that passed seems “a day or part of a day”.
 
 \FigLifeJourney
+\FloatBarrier
 
 
 
@@ -607,20 +607,20 @@ Figure~\ref{fig:modes} then shows them as a row of picture panels, in the order 
 \begin{tikzpicture}[
   cell/.style={minimum width=5.6cm,minimum height=3.6cm,text width=4.3cm,align=center,draw=white,line width=2pt,rounded corners=4pt,font=\small},
   hdr/.style={font=\bfseries,align=center}]
-  % columns: right = from a man, left = without; rows: top = from a woman. Same order as the one-pager table.
-  \node[cell,fill=softgreen] (ba) at (3.1,1.85) {{\large\bfseries Children of Adam}\\[3pt]from a man\\ and a woman\\[2pt]\scriptsize “We created you from a male and a female”\\\scriptsize [Al-Hujurat 49:13]};
-  \node[cell,fill=softgold] (hw) at (3.1,-1.85) {{\large\bfseries Hawwa}\\[3pt]from a man,\\ without a woman\\[2pt]\scriptsize “and created from it its mate”\\\scriptsize [An-Nisa' 4:1]\\\scriptsize [Bukhari 3331; Muslim 1468]};
-  \node[cell,fill=softslate] (is) at (-3.1,1.85) {{\large\bfseries ʿĪsā ibn Maryam}\\[3pt]from a woman,\\ without a man\\[2pt]\scriptsize “so that We make him a sign for people”\\\scriptsize [Maryam 19:21]; [Al ʿImran 3:59]};
-  \node[cell,fill=softrose] (ad) at (-3.1,-1.85) {{\large\bfseries Adam}\\[3pt]from neither a\\ man nor a woman\\[2pt]\scriptsize “He created him from dust, then said to him: Be”\\\scriptsize [Al ʿImran 3:59]};
+  % 1 (Adam) at top-left, then 2, 3, 4 clockwise around the square. Same layout as the one-pager table.
+  \node[cell,fill=softrose] (ad) at (-3.1,1.85) {{\large\bfseries Adam}\\[3pt]from neither a\\ man nor a woman\\[2pt]\scriptsize “He created him from dust, then said to him: Be”\\\scriptsize [Al ʿImran 3:59]};
+  \node[cell,fill=softgold] (hw) at (3.1,1.85) {{\large\bfseries Hawwa}\\[3pt]from a man,\\ without a woman\\[2pt]\scriptsize “and created from it its mate”\\\scriptsize [An-Nisa' 4:1]\\\scriptsize [Bukhari 3331; Muslim 1468]};
+  \node[cell,fill=softgreen] (ba) at (3.1,-1.85) {{\large\bfseries Children of Adam}\\[3pt]from a man\\ and a woman\\[2pt]\scriptsize “We created you from a male and a female”\\\scriptsize [Al-Hujurat 49:13]};
+  \node[cell,fill=softslate] (is) at (-3.1,-1.85) {{\large\bfseries ʿĪsā ibn Maryam}\\[3pt]from a woman,\\ without a man\\[2pt]\scriptsize “so that We make him a sign for people”\\\scriptsize [Maryam 19:21]; [Al ʿImran 3:59]};
   % axis headers (row headers on the left, where an LTR reader looks for them)
-  \node[hdr,deepgreen] at (3.1,3.95) {From a man};
   \node[hdr,deepgreen] at (-3.1,3.95) {Without a man};
-  \node[hdr,gold!75!black] at (-7.05,1.85) {From a\\woman};
-  \node[hdr,gold!75!black] at (-7.05,-1.85) {Without a\\woman};
+  \node[hdr,deepgreen] at (3.1,3.95) {From a man};
+  \node[hdr,gold!75!black] at (-7.05,1.85) {Without a\\woman};
+  \node[hdr,gold!75!black] at (-7.05,-1.85) {From a\\woman};
   % centre badge
   \node[circle,fill=deepgreen,text=white,minimum size=1.85cm,inner sep=1pt,align=center,font=\scriptsize\bfseries,drop shadow] at (0,0) {Indeed He is\\All-Knowing,\\All-Powerful\\[-1pt]\tiny[Ash-Shura 42:50]};
-  % order of appearance
-  \tikzset{ord/.style={circle,draw=ink,fill=white,font=\scriptsize\bfseries,minimum size=0.5cm,inner sep=0}}
+  % order of appearance (matches the dark-green numbered badges in the picture panels below)
+  \tikzset{ord/.style={circle,fill=deepgreen,text=white,font=\scriptsize\bfseries,minimum size=0.52cm,inner sep=0}}
   \node[ord] at ([shift={(0.42,-0.42)}]ad.north west) {1};
   \node[ord] at ([shift={(-0.42,-0.42)}]hw.north east) {2};
   \node[ord] at ([shift={(-0.42,-0.42)}]ba.north east) {3};
@@ -632,15 +632,34 @@ Figure~\ref{fig:modes} then shows them as a row of picture panels, in the order 
 \end{figure}
 
 \FigCreationModes
+\FloatBarrier
 
-\section{Completing the proof of absolute power}
+\begin{hadithbox}{On the creation of Hawwa — reported in both Bukhari and Muslim: al-Bukhari 3331, Muslim 1468}
+\begin{Arabic}
+عن أبي هريرة رضي الله عنه قال: قال رسول الله \pbuh: «اسْتَوْصُوا بِالنِّسَاءِ، فَإِنَّ الْمَرْأَةَ خُلِقَتْ مِنْ ضِلَعٍ...».
+\end{Arabic}
+\meaningtext{Abu Hurayrah reported that the Messenger of Allah \pbuh{} said: “Treat women kindly, for woman was created from a rib…”}
+\par\smallskip{\small This agrees with the words of Allah \Q{خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا} — “He created you from a single soul and created from it its mate” \sura{An-Nisa'}{4:1}.}
+\end{hadithbox}
+
+\section{The answer: what if ʿĪsā had not been created?}
 \begin{notebox}{Reflection}
 Had ʿĪsā not been created, someone could say: there is a way of creating that Allah never used. So He created him, so that people could see His power in full.
 \end{notebox}
 
-This reflection agrees with what al-Hafiz Ibn Kathir wrote in his commentary on the words of Allah \Q{وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ} (“so that We make him a sign for people”) \sura{Maryam}{19:21}.
-He explained that Allah the Exalted created human beings in four ways (Adam from neither male nor female, Hawwa from a male without a female, everyone else from a male and a female,
-and ʿĪsā from a female without a male), and that with the creation of ʿĪsā the proof of His perfect power was complete \cite{ibnkathir}.
+Look back at the four boxes above and imagine only three of them filled: Adam (from neither a man nor a woman), Hawwa (from a man without a woman), and the children of Adam (from a man and a woman).
+One box would still be empty: \textbf{from a woman without a man}.
+
+Then it would be easy for someone today to say: “No human being has ever been created from a mother alone, so perhaps that is beyond God's power.”
+And nothing anyone had seen could answer him, because that case would never have happened even once.
+
+An everyday example: it is like a seller who says a washing machine has four programmes but only runs three in front of you.
+However much you trust him, a question about the fourth stays in your mind; once he runs the fourth as well, there is nothing left to doubt.
+
+This is the wisdom the Qur'an gives for the creation of ʿĪsā (peace be upon him): \Q{وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ} — “and so that We make him a sign for people” \sura{Maryam}{19:21}.
+Allah's power is complete in itself; it does not depend on being shown to us. But the creation of ʿĪsā was made \emph{a sign for people}:
+a visible witness that fills the last box, so that no one can claim there is a gap in Allah's power to create, or a mode of creation He never carried out.
+
 The words of Allah also speak of this variety in offspring:\par\nopagebreak
 \begin{ayahbox}{Surat Ash-Shura 42:49–50}
 \QB{لِّلَّهِ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِۚ يَخْلُقُ مَا يَشَاءُۚ يَهَبُ لِمَن يَشَاءُ إِنَاثًا وَيَهَبُ لِمَن يَشَاءُ الذُّكُورَ ۝٤٩ أَوْ يُزَوِّجُهُمْ ذُكْرَانًا وَإِنَاثًاۖ وَيَجْعَلُ مَن يَشَاءُ عَقِيمًاۚ إِنَّهُ عَلِيمٌ قَدِيرٌ}
@@ -651,35 +670,11 @@ or He gives both sons and daughters, and He makes barren whom He wills. Indeed, 
 The verse ends with \Q{عَلِيمٌ قَدِيرٌ} (“All-Knowing, All-Powerful”), which fits the reflection: Allah knows every way a person can be created, and is able to create in every way.
 And Allah says of Maryam and her son: \Q{وَجَعَلْنَاهَا وَابْنَهَا آيَةً لِّلْعَالَمِينَ} — “and We made her and her son a sign for all the worlds” \sura{Al-Anbiya'}{21:91}.
 
-\begin{hadithbox}{On the creation of Hawwa — reported in both Bukhari and Muslim: al-Bukhari 3331, Muslim 1468}
-\begin{Arabic}
-عن أبي هريرة رضي الله عنه قال: قال رسول الله \pbuh: «اسْتَوْصُوا بِالنِّسَاءِ، فَإِنَّ الْمَرْأَةَ خُلِقَتْ مِنْ ضِلَعٍ...».
-\end{Arabic}
-\meaningtext{Abu Hurayrah reported that the Messenger of Allah \pbuh{} said: “Treat women kindly, for woman was created from a rib…”}
-\par\smallskip{\small This agrees with the words of Allah \Q{خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا} — “He created you from a single soul and created from it its mate” \sura{An-Nisa'}{4:1}.}
-\end{hadithbox}
-
-% =====================================================================
-
-
-\section{The answer: what if ʿĪsā had not been created?}
-Picture the four ways as four boxes in a table, with only three of them filled: Adam (from neither a man nor a woman), Hawwa (from a man without a woman), and the children of Adam (from a man and a woman).
-One box would still be empty: \textbf{from a woman without a man}.
-
-Then it would be easy for someone today to say: “No human being has ever been created from a mother alone, so perhaps that is beyond God's power.”
-And nothing anyone had seen could answer him, because that case would never have happened even once.
-
-An everyday example: it is like a seller who says a washing machine has four programmes but only runs three in front of you.
-However much you trust him, a question about the fourth stays in your mind; once he runs the fourth as well, there is nothing left to doubt.
-
-This is exactly the wisdom the Qur'an gives for the creation of ʿĪsā (peace be upon him): \Q{وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ} — “and so that We make him a sign for people” \sura{Maryam}{19:21}.
-Allah's power is complete in itself; it does not depend on being shown to us. But the creation of ʿĪsā was made \emph{a sign for people}:
-a visible witness that fills the last box, so that no one can claim there is a gap in Allah's power to create, or a mode of creation He never carried out.
-
 So the two answers meet: the birth of ʿĪsā is a sign that completed the witness to Allah's power, and because it is a sign of His power, it does not make him God.
 
 \section{Who said this before}
-The fourfold division of creation is not new. Ibn Kathir sets it out in his commentary on \Q{وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ} (“so that We make him a sign for people”) \sura{Maryam}{19:21} \cite{ibnkathir};
+The fourfold division of creation is not new. In his commentary on \Q{وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ} (“so that We make him a sign for people”) \sura{Maryam}{19:21}, al-Hafiz Ibn Kathir sets out all four ways
+(Adam from neither male nor female, Hawwa from a male without a female, everyone else from both, and ʿĪsā from a female without a male) and explains that with the creation of ʿĪsā the proof of Allah's perfect power was complete \cite{ibnkathir};
 al-Tabari gives its meaning on \sura{Al ʿImran}{3:59}: the creation of ʿĪsā is no more wondrous than that of Adam, who had neither male nor female origin \cite{tabari};
 and Ibn Taymiyya discusses Hawwa's creation from Adam and ʿĪsā's creation from two origins in \emph{Majmuʿ al-Fatawa}, vol.~17 \cite{ibntaymiyya}.
 The picture of the empty fourth box, what could be claimed without ʿĪsā, and the mathematical treatment in the next section are the author's own additions.

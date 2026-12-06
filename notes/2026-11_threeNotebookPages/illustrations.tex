@@ -204,7 +204,7 @@
   \rock{3.3}{1.5}{0.6} \rock{7.0}{1.4}{0.5}
   \cloudat{3.2}{4.5}{1.0}{white!75!softslate}
   \node[bubble,callout absolute pointer={(4.35,4.75)}] at (5.75,5.1) {\lbl{اسْقِ حديقةَ فلان}{Water the garden\\of so-and-so!}};
-  \foreach \i in {0,1,2} \draw[slate,line width=0.8pt] ($(4.35,4.1)+(\i*0.22,-\i*0.22)$) -- ++(0.3,-0.3);
+  \foreach \r in {0.35,0.58,0.81} \draw[slate!85,line width=0.85pt,line cap=round] (4.05,4.25) ++(-58:\r) arc (-58:-16:\r);
   \foreach \x/\y in {6.05/1.82,6.5/1.85,6.95/1.87,7.4/1.89} \fill[sanddark!80!brown] (\x,\y) ellipse (0.07 and 0.03);
   \walker{5.45}{1.74}{1.15}{-1}{rose!60!white}
   \node[tag] at (1.55,1.68) {\lbl{فلاة: صحراء واسعة}{desert: open land}\\\lbl{لا ماء فيها}{without water}};
@@ -272,21 +272,17 @@
 \end{storypanel}}
 
 \newcommand{\PanelCloudE}{%
-\begin{storypanel}{8}{5.8}{5}{\lbl{«يَا عَبْدَ اللهِ، مَا اسْمُكَ؟ … لِمَ تَسْأَلُنِي عَنِ اسْمِي؟»}{“O servant of Allah, what is your name?” … “Why do you ask me my name?”}}
-  \fill[grass] (0,1.1) rectangle (4.0,2.3);
-  \fill[sand] (4.0,1.1) rectangle (8,2.3);
-  \foreach \x in {0.3,0.9,...,3.6} {\tuft{\x}{1.6}}
-  \bush{0.55}{1.55}{1.3} \bush{1.2}{1.35}{0.9}
-  \worker{2.45}{1.25}{0.95}{1}{deepgreen!45!white}
-  \talker{5.75}{1.25}{0.95}{-1}{rose!60!white}
-  % two linked balloons per speaker: the upper one (said first) joins the lower one,
-  % whose tail points at the speaker; borders are tinted by speaker
-  \node[bubble,draw=deepgreen!70,callout absolute pointer={(2.5,2.8)}] (b3) at (1.9,3.6) {\lbl{(3) لِمَ تسألني}{(3) Why do you}\\\lbl{عن اسمي؟}{ask my name?}};
-  \node[bubble,draw=rose!70,text width=4.4cm,callout absolute pointer={(5.75,2.8)}] (b4) at (5.6,3.85) {\lbl{(4) سمعتُ صوتاً في السحاب يقول: «اسقِ حديقةَ فلانٍ» لاسمِك، فما تصنع فيها؟}{(4) I heard a voice in the cloud say, ‘Water the garden of so-and-so’ — your name. What do you do with it?}};
-  \node[bubble,draw=deepgreen!70,shape=rectangle] (b2) at (1.15,5.3) {\lbl{(2) فلان}{(2) So-and-so.}};
-  \node[bubble,draw=rose!70,shape=rectangle] (b1) at (4.8,5.3) {\lbl{(1) يا عبدَ الله، ما اسمُك؟}{(1) Your name, servant of Allah?}};
-  \draw[deepgreen!70,line width=0.8pt] (b2.south) -- (b2.south |- b3.north);
-  \draw[rose!70,line width=0.8pt] (b1.south) -- (b1.south |- b4.north);
+\begin{storypanel}{8}{5.8}{5}{\lbl{«يَا عَبْدَ اللهِ، مَا اسْمُكَ؟ … فَمَا تَصْنَعُ فِيهَا؟»}{“O servant of Allah, what is your name?” … “So what do you do with it?”}}
+  \fill[grass] (0,1.1) rectangle (4.0,2.25);
+  \fill[sand] (4.0,1.1) rectangle (8,2.25);
+  \foreach \x in {0.3,0.9,...,3.6} {\tuft{\x}{1.55}}
+  \bush{0.5}{1.5}{1.1} \bush{1.1}{1.35}{0.8}
+  \worker{1.95}{1.2}{0.82}{1}{deepgreen!45!white}
+  \talker{6.05}{1.2}{0.82}{-1}{rose!60!white}
+  % three bubbles stacked strictly top-to-bottom (1 -> 2 -> 3), borders tinted by speaker
+  \node[bubble,draw=rose!70,callout absolute pointer={(6.05,4.92)}] at (3.85,5.38) {\lbl{(1) يا عبدَ الله، ما اسمُك؟}{(1) What is your name, servant of Allah?}};
+  \node[bubble,draw=deepgreen!70,text width=3.1cm,callout absolute pointer={(1.95,2.55)}] at (1.95,4.48) {\lbl{(2) فلان. ولِمَ تسألني\\عن اسمي؟}{(2) So-and-so. Why\\do you ask my name?}};
+  \node[bubble,draw=rose!70,text width=4.45cm,callout absolute pointer={(6.05,2.55)}] at (5.45,3.34) {\lbl{(3) سمعتُ صوتاً في السحاب يقول: «اسقِ حديقةَ فلانٍ» لاسمِك، فما تصنع فيها؟}{(3) I heard a voice in the cloud say, ‘Water the garden of so-and-so’ — your name. What do you do with it?}};
 \end{storypanel}}
 
 \newcommand{\PanelCloudF}{%
@@ -351,7 +347,7 @@
 % =====================================================================
 \newcommand{\PanelSeedlingHour}{%
 \begin{LTR}
-\begin{storypanel}{16.4}{5.6}{}{\lbl{«إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ»}{“If the Hour comes while one of you holds a palm seedling, then if he is able to plant it before it comes, let him do so.”}}
+\begin{storypanel}{16.4}{5.6}{}{\lbl{الساعة تقوم، ومع ذلك يُتمّ غرسها — فالمطلوب العمل نفسه، لا انتظار ثمرته}{The Hour has begun, yet he finishes planting — what matters is the deed itself, not seeing its fruit.}}
   % axis shadings are not flipped by the mirroring scope, so swap the colours by hand
   \ifEN\shade[left color=rose!18,right color=slate!80] (0,1.1) rectangle (16.4,5.6);
   \else\shade[left color=slate!80,right color=rose!18] (0,1.1) rectangle (16.4,5.6);\fi
@@ -396,7 +392,7 @@
   % scene 1: youth
   \kneeler{13.6}{1.95}{1.15}{1}{deepgreen!45!white}
   \sapling{14.33}{1.95}{1.1}
-  \bush{15.6}{2.05}{1.2}
+  \bush{15.6}{1.95}{1.1}
   \node[tag,text width=3.7cm] at (14.3,5.6) {\lbl{\textbf{1. في شبابه}}{\textbf{1. In his youth}}\\\lbl{يغرس وهو قادر}{he plants while he is able}};
   % scene 2: old age / final illness
   \palm{11.35}{1.95}{0.85}
@@ -409,7 +405,7 @@
   % scene 3: grave, tree keeps giving
   \gravemound{6.95}{1.95}
   \palm{5.45}{1.95}{1.05}
-  \bird{5.75}{4.75} \bird{6.3}{4.55} \bird{6.75}{4.8}
+  \bird{5.95}{4.55} \bird{6.35}{4.3} \bird{6.7}{4.08}
   \stander{4.75}{1.95}{0.9}{1}{slate!40!white}
   \foreach \x/\y in {6.35/3.3,6.65/3.0,6.9/2.65,7.05/2.3} \node[gold!80!black,font=\bfseries] at (\x,\y) {+};
   \node[tag,text width=3.7cm] at (6.15,5.6) {\lbl{\textbf{3. في قبره}}{\textbf{3. In his grave}}\\\lbl{يأكل من نخله طير وإنسان: صدقة جارية}{birds and people eat from his palm: ongoing charity}};
@@ -590,22 +586,22 @@
   \item \lbl{ميلاد عيسى آيةٌ على قدرة الله تُكمل الصور الأربع، ولولاه لأمكن أن يشكّ أحدٌ في قدرته \mbox{[مريم: 21]}.}{The birth of ʿĪsā is a sign of Allah's power that fills the last of the four ways; without it, someone could doubt that power [Maryam 19:21].}}}
 
 % the four modes as a simple 2x2 table (one-pager): from a man yes/no x from a woman yes/no.
-% Same layout as the book's square: "from a man" on the right, row labels at the reader's start;
+% Same layout as the book's square: 1 (Adam) at the reader's top-start corner, then 2, 3, 4 around the square;
 % the boxes carry the numbers of the picture panels above (1 Adam, 2 Hawwa, 3 children of Adam, 4 Isa).
 \newcommand{\DiagCreationTable}{%
 \begin{LTR}
-\def\xf{2.75}\def\xn{-2.75}\ifEN\def\xr{-7.0}\else\def\xr{7.0}\fi
+\ifEN\def\xn{-2.75}\def\xf{2.75}\def\xr{-7.0}\else\def\xn{2.75}\def\xf{-2.75}\def\xr{7.0}\fi
 \begin{tikzpicture}[
   tc/.style={minimum width=5.4cm,minimum height=1.75cm,align=center,draw=white,line width=2pt,rounded corners=4pt},
   th/.style={font=\bfseries,align=center,text depth=0.3ex,text height=1.8ex}]
-  \node[tc,fill=softgreen] (ba) at (\xf,0.9)  {{\large\bfseries\lbl{بنو آدم}{children of Adam}}\\[1pt]{\footnotesize\lbl{[الحجرات: 13]}{[Al-Hujurat 49:13]}}};
-  \node[tc,fill=softslate] (is) at (\xn,0.9)  {{\large\bfseries\lbl{عيسى}{ʿĪsā}}\\[1pt]{\footnotesize\lbl{[مريم: 21]}{[Maryam 19:21]}}};
-  \node[tc,fill=softgold]  (hw) at (\xf,-0.9) {{\large\bfseries\lbl{حواء}{Hawwa (Eve)}}\\[1pt]{\footnotesize\lbl{[النساء: 1]}{[An-Nisa' 4:1]}}};
-  \node[tc,fill=softrose]  (ad) at (\xn,-0.9) {{\large\bfseries\lbl{آدم}{Adam}}\\[1pt]{\footnotesize\lbl{[آل عمران: 59]}{[Al ʿImran 3:59]}}};
-  \node[th,deepgreen] at (\xf,2.1) {\lbl{من رجل}{from a man}};
+  \node[tc,fill=softrose]  (ad) at (\xn,0.9)  {{\large\bfseries\lbl{آدم}{Adam}}\\[1pt]{\footnotesize\lbl{[آل عمران: 59]}{[Al ʿImran 3:59]}}};
+  \node[tc,fill=softgold]  (hw) at (\xf,0.9)  {{\large\bfseries\lbl{حواء}{Hawwa (Eve)}}\\[1pt]{\footnotesize\lbl{[النساء: 1]}{[An-Nisa' 4:1]}}};
+  \node[tc,fill=softgreen] (ba) at (\xf,-0.9) {{\large\bfseries\lbl{بنو آدم}{children of Adam}}\\[1pt]{\footnotesize\lbl{[الحجرات: 13]}{[Al-Hujurat 49:13]}}};
+  \node[tc,fill=softslate] (is) at (\xn,-0.9) {{\large\bfseries\lbl{عيسى}{ʿĪsā}}\\[1pt]{\footnotesize\lbl{[مريم: 21]}{[Maryam 19:21]}}};
   \node[th,deepgreen] at (\xn,2.1) {\lbl{بلا رجل}{without a man}};
-  \node[th,gold!75!black] at (\xr,0.9)  {\lbl{من امرأة}{from a}\ifEN\\woman\fi};
-  \node[th,gold!75!black] at (\xr,-0.9) {\lbl{بلا امرأة}{without a}\ifEN\\woman\fi};
+  \node[th,deepgreen] at (\xf,2.1) {\lbl{من رجل}{from a man}};
+  \node[th,gold!75!black] at (\xr,0.9)  {\lbl{بلا امرأة}{without a}\ifEN\\woman\fi};
+  \node[th,gold!75!black] at (\xr,-0.9) {\lbl{من امرأة}{from a}\ifEN\\woman\fi};
   \tikzset{ord/.style={circle,fill=deepgreen,text=white,font=\small\bfseries,minimum size=0.55cm,inner sep=0}}
   \ifEN\def\oc{north west}\def\os{(0.4,-0.38)}\else\def\oc{north east}\def\os{(-0.4,-0.38)}\fi
   \node[ord] at ([shift={\os}]ad.\oc) {1};
@@ -635,7 +631,7 @@
   \node[stepbox=slate]     (s1) at ({\sx*2.05},1.45)  {\textbf{\lbl{1. دعوة وترغيب}{1. Invitation}}\\[1pt]\footnotesize\lbl{«مَن ذا الذي يُقرض الله»}{“Who will lend Allah…?”}\\\scriptsize\lbl{[البقرة: 245]، [الحديد: 11]}{[2:245], [57:11]}};
   \node[stepbox=gold]      (s2) at ({\sx*6.15},2.35)  {\textbf{\lbl{2. ثناء ووعد}{2. Praise and promise}}\\[1pt]\footnotesize\lbl{«إنّ المصّدّقين… وأقرضوا»}{“Those who give… and lend”}\\\scriptsize\lbl{[الحديد: 18]}{[57:18]}};
   \node[stepbox=deepgreen] (s3) at ({\sx*10.25},3.25) {\textbf{\lbl{3. أمر وإلزام}{3. Command and obligation}}\\[1pt]\footnotesize\lbl{«وأقيموا الصلاة وآتوا الزكاة وأقرضوا»}{prayer, zakat… “and lend”}\\\scriptsize\lbl{[المزمل: 20]، ويشهد له [المائدة: 12]}{[73:20], supported by [5:12]}};
-  \node[stepbox=rose]      (s4) at ({\sx*14.35},4.15) {\textbf{\lbl{4. تقصيرٌ يستحق المؤاخذة}{4. Falling short deserves account}}\\[1pt]\footnotesize\lbl{«ويغفر لكم ۚ والله شكور حليم»}{“Allah is Appreciative, Forbearing”}\\\scriptsize\lbl{[التغابن: 17]}{[64:17]}};
+  \node[stepbox=rose]      (s4) at ({\sx*14.35},4.15) {\textbf{\lbl{4. تقصيرٌ يستحق المؤاخذة}{4. Falling short deserves account}}\\[3pt]\footnotesize\lbl{«ويغفر لكم ۚ والله شكور حليم»}{“Allah is Appreciative, Forbearing”}\\\scriptsize\lbl{[التغابن: 17]}{[64:17]}};
   \ifEN
   \draw[rise] ([yshift=3mm]s1.east) -- ([yshift=-3mm]s2.west);
   \draw[rise] ([yshift=3mm]s2.east) -- ([yshift=-3mm]s3.west);
@@ -645,7 +641,7 @@
   \draw[rise] ([yshift=3mm]s2.west) -- ([yshift=-3mm]s3.east);
   \draw[rise] ([yshift=3mm]s3.west) -- ([yshift=-3mm]s4.east);
   \fi
-  \node[font=\small\bfseries,rose!80!black,align=center,text width=5.6cm] at ({\sx*13.4},6.75) {\lbl{… ولكنّ الله حليم: لا يعجل بالعقوبة}{… but Allah is al-Ḥalīm: He does not hasten to punish}};
+  \node[font=\small\bfseries,rose!80!black,align=center,text width=5.6cm,anchor=south] at ($(s4.north)+(\ifEN -0.9\else 0.9\fi,0.28)$) {\lbl{… ولكنّ الله حليم: لا يعجل بالعقوبة}{… but Allah is al-Ḥalīm: He does not hasten to punish}};
   \node[font=\scriptsize,ink!60,align=center] at ({\sx*8.2},-0.35) {\lbl{القرض الحسن غير الزكاة (العطف يقتضي المغايرة)، لكنه يقترب في القرآن من وزن الفرائض}{The goodly loan is not zakat (they are joined by “and”), yet in the Qur'an it comes close to the weight of the obligations}};
 \end{tikzpicture}
 \end{LTR}
@@ -669,21 +665,23 @@
   \foreach \xx/\t in {0/{\$1k},3.75/{\$10k},7.5/{\$100k},11.25/{\$1M},15/{\$10M}} {
     \draw[ink!45] (\xx,0) -- ++(0,-0.12) node[below,font=\scriptsize,ink!70] {\t};
     \draw[ink!10,line width=0.4pt] (\xx,0.1) -- (\xx,6.3);}
-  \node[font=\scriptsize,ink!60,anchor=north] at (7.5,-0.55) {\lbl{بالدولار في السنة (مقياس لوغاريتمي: كل خط عشرة أضعاف ما قبله)}{US dollars per year (log scale: each line is ten times the one before)}};
+  \node[font=\scriptsize,ink!60,anchor=north] at (7.5,-0.55) {\lbl{بالدولار (مقياس لوغاريتمي: كل خط عشرة أضعاف ما قبله)}{US dollars (log scale: each line is ten times the one before)}};
   % row 1: crop zakat threshold
   \fill[slate!70,rounded corners=2pt] (0.660,5.3) rectangle (1.492,5.75);
-  \node[lab,slate!80!black,anchor=south west] at (0.0,5.8) {\lbl{نصاب زكاة الزروع: نحو 1,500–2,500}{crop zakat threshold: about 1,500--2,500}};
+  \node[lab,slate!80!black,anchor=south west] at (0.0,5.8) {\lbl{نصاب زكاة الزروع (سنوياً): نحو 1,500–2,500}{crop zakat threshold (per year): about 1,500--2,500}};
   % row 2: the garden owner's yearly income
   \shade[left color=deepgreen!25,right color=deepgreen!25,middle color=deepgreen!70,rounded corners=3pt] (3.750,3.9) rectangle (8.224,4.4);
   \node[mid=deepgreen] at (6.200,4.15) {};
-  \node[lab,deepgreen!70!black,anchor=south] at (5.99,4.45) {\lbl{دخل صاحب الحديقة: نحو 45 ألفاً (10–156 ألفاً)}{the garden owner's income: about 45k (10k--156k)}};
+  \node[lab,deepgreen!70!black,anchor=south] at (5.99,4.45) {\lbl{دخل صاحب الحديقة (سنوياً): نحو 45 ألفاً (10–156 ألفاً)}{garden owner's income (per year): about 45k (10k--156k)}};
   % row 3: proposed threshold
   \fill[gold!65,rounded corners=2pt] (7.328,2.55) rectangle (8.160,3.0);
-  \node[lab,gold!50!black,anchor=south] at (7.74,3.05) {\lbl{الحدّ المقترح: 3 أضعاف حاجة الأسرة (مثال: 90–150 ألفاً)}{proposed threshold: 3 × household needs (example: 90k--150k)}};
+  \node[lab,gold!50!black,anchor=south] at (7.74,3.05) {\lbl{الحدّ المقترح (سنوياً): 3 أضعاف حاجة الأسرة (مثال: 90–150 ألفاً)}{proposed threshold (per year): 3 × household needs (example: 90k--150k)}};
+  % separator between yearly figures and total asset value
+  \draw[ink!25,dashed,line width=0.6pt] (0,2.2) -- (15.4,2.2);
   % row 4: value of the garden as an asset
-  \shade[left color=earth!25,right color=earth!25,middle color=earth!70,rounded corners=3pt] (6.919,1.1) rectangle (12.114,1.6);
-  \node[mid=earth] at (9.653,1.35) {};
-  \node[lab,earth!60!black,anchor=south] at (9.52,1.65) {\lbl{قيمة الحديقة نفسها (الأصل): نحو 375 ألفاً (70 ألفاً – \textenglish{1.7} مليون)}{value of the garden itself (the asset): about 375k (70k--1.7M)}};
+  \shade[left color=earth!25,right color=earth!25,middle color=earth!70,rounded corners=3pt] (6.919,1.0) rectangle (12.114,1.5);
+  \node[mid=earth] at (9.653,1.25) {};
+  \node[lab,earth!60!black,anchor=south] at (9.52,1.55) {\lbl{قيمة الحديقة نفسها (أصل، لا دخل سنوي): نحو 375 ألفاً (70 ألفاً – \textenglish{1.7} مليون)}{value of the garden itself (total asset): about 375k (70k--1.7M)}};
   % Qarun: off the scale
   \draw[-{Latex[length=3mm]},rose,line width=1.6pt] (12.9,5.5) -- (15.9,5.5);
   \node[rose,font=\small\bfseries,anchor=south] at (14.4,5.6) {\lbl{قارون}{Qarun}};
