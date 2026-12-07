@@ -1,0 +1,435 @@
+% =====================================================================
+%  familyStories.tex — Simple illustrated story booklet (kids, families & all ages)
+%  Build with (twice for header bar):
+%    xelatex -jobname=familyStories_ar "\def\lang{ar}\input{familyStories}"
+%    xelatex -jobname=familyStories_en "\def\lang{en}\input{familyStories}"
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=1.7cm,right=1.7cm,top=1.8cm,bottom=1.7cm,headheight=18pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\definecolor{deepgreen}{HTML}{1F5F4A}
+\definecolor{softgreen}{HTML}{F2F8F4}
+\definecolor{gold}{HTML}{B08A2E}
+\definecolor{softgold}{HTML}{FCF8EE}
+\definecolor{ink}{HTML}{2B2B2B}
+\definecolor{rose}{HTML}{9C3D3D}
+\definecolor{softrose}{HTML}{FBF2F2}
+\definecolor{slate}{HTML}{3D5A80}
+\definecolor{softslate}{HTML}{F2F5FA}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0}}
+
+\def\ar{ar}
+\ifx\lang\ar
+  % ----- Arabic edition (RTL) -----
+  \usepackage{polyglossia}% must stay the last package
+  \rightfootnoterule
+  \setmainlanguage[numerals=maghrib]{arabic}
+  \setotherlanguage{english}
+  \setmainfont{Amiri}[Script=Arabic,Scale=1.08]
+  \newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.08]
+  \newfontfamily\arabicfonttt{Amiri}[Script=Arabic]
+  \newfontfamily\englishfont{Amiri}[Script=Latin]
+  \newfontfamily\quranfont{Amiri Quran}[Script=Arabic,Scale=1.12]
+  \newcommand{\Q}[1]{{\quranfont ﴿#1﴾}}
+  \newcommand{\QB}[1]{\begin{center}\quranfont\large ﴿#1﴾\end{center}}
+  \newcommand{\AR}[1]{#1}
+  \newcommand{\EN}[1]{\textenglish{#1}}
+  \input{illustrations}
+\else
+  % ----- English edition (LTR) -----
+  \usepackage{polyglossia}% must stay the last package
+  \setmainlanguage{english}
+  \setotherlanguage{arabic}
+  \setmainfont{TeX Gyre Pagella}
+  \newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.1]
+  \newfontfamily\quranfont{Amiri Quran}[Script=Arabic,Scale=1.12]
+  \newcommand{\Q}[1]{\textarabic{\quranfont ﴿#1﴾}}
+  \newcommand{\QB}[1]{\begin{Arabic}\centering\quranfont\large ﴿#1﴾\par\end{Arabic}}
+  \newcommand{\AR}[1]{\textarabic{#1}}
+  \newcommand{\EN}[1]{#1}
+  \expandafter\newif\csname ifEN\endcsname \csname ENtrue\endcsname
+  \input{illustrations}
+  \let\origRL\RL
+  \renewcommand{\RL}[1]{\origRL{\arabicfont #1}}
+\fi
+
+\newcommand{\pbuh}{\AR{ﷺ}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\linespread{1.14}
+\clubpenalty=10000 \widowpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\ifEN
+  \fancyhead[L]{\small\color{deepgreen} Three Short Stories}
+  \fancyhead[R]{\small\color{gold} Simple Edition}
+\else
+  \fancyhead[R]{\small\color{deepgreen} ثلاث قصص قصيرة}
+  \fancyhead[L]{\small\color{gold} طبعة مبسّطة}
+\fi
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% keep TikZ drawings at their designed 11pt metrics while surrounding story text uses warm 12pt (\large)
+\newcommand{\fit}[3][16.6cm]{\resizebox{#2}{!}{\begin{minipage}{#1}\normalsize\centering\begin{LTR}#3\end{LTR}\end{minipage}}}
+
+\newtcolorbox{storybox}[2]{enhanced,colback=#1!8!white,colframe=#1,
+  boxrule=0.7pt,arc=4pt,left=9pt,right=9pt,top=5pt,bottom=5pt,
+  before skip=7pt,after skip=7pt,
+  fonttitle=\normalsize\bfseries,coltitle=white,title={#2}}
+
+\newcommand{\storytitle}[3]{% {num}{title}{subtitle}
+  {\small\bfseries\color{gold}#1\par}\vspace{1pt}
+  {\fontsize{20}{24}\selectfont\bfseries\color{deepgreen}#2\par}\vspace{2pt}
+  {\normalsize\color{ink!75}#3\par}\vspace{4pt}
+  {\color{gold}\hrule height 1pt\relax}\vspace{6pt}}
+
+\newcommand{\Meaning}[1]{\par\smallskip\noindent{\normalsize\color{ink!85}\textit{#1}\par}}
+
+\def\fullurlar{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/islamicThoughts_ar.pdf}
+\def\fullurlen{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/islamicThoughts_en.pdf}
+
+\begin{document}
+\large
+
+% =====================================================================
+%  PAGE 1 — COVER PAGE
+% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+\begin{tikzpicture}
+  \foreach \r in {0,45,...,315}{
+    \draw[gold,line width=0.8pt,rotate=\r] (0,0) -- ++(0:1.05) arc(0:45:1.05) -- cycle;}
+  \node[star,star points=8,star point ratio=0.72,minimum size=2.7cm,draw=deepgreen,line width=1.2pt,fill=softgreen] {};
+  \node[circle,minimum size=1.0cm,fill=deepgreen] {};
+\end{tikzpicture}
+
+\vspace{1.0cm}
+\ifEN
+{\fontsize{28}{34}\selectfont\bfseries\color{deepgreen} Three Short Stories\par}
+\vspace{0.35cm}
+{\Large\color{gold} From the Qur'an and Sunnah\par}
+\vspace{0.3cm}
+{\large\color{ink!75} A simple illustrated booklet for kids, families, and everyone\par}
+\else
+{\fontsize{30}{38}\selectfont\bfseries\color{deepgreen} ثلاث قصص قصيرة\par}
+\vspace{0.35cm}
+{\Large\color{gold} من القرآن الكريم والسنة النبوية\par}
+\vspace{0.3cm}
+{\large\color{ink!75} كتيّب مصوّر مبسّط للأطفال والأسرة والجميع\par}
+\fi
+
+\vspace{0.8cm}
+\tikz\draw[gold,line width=0.9pt](0,0)--(0.55\textwidth,0);\par
+\vspace{0.8cm}
+\end{center}
+
+\begin{storybox}{deepgreen}{\lbl{ما في هذا الكتيّب}{Inside this booklet}}
+\ifEN
+\begin{enumerate}[leftmargin=1.8em,itemsep=8pt]
+  \item \textbf{The Cloud That Knew a Farmer's Name}\\
+        How one ordinary farmer divided his harvest into three thirds: give, live, and grow.
+  \item \textbf{Plant a Tree Even at the Last Moment}\\
+        Why we keep doing good today—even when we cannot see the fruit yet.
+  \item \textbf{Four Ways Allah Created People}\\
+        A simple 2×2 puzzle that answers why Jesus (ʿĪsā, peace be upon him) was born without a father.
+\end{enumerate}
+\else
+\begin{enumerate}[leftmargin=1.8em,itemsep=8pt]
+  \item \textbf{السحابة التي عرفت اسم المزارع}\\
+        كيف قسّم مزارعٌ بسيط ثمر حديقته إلى ثلاثة أثلاث: ثلثٌ للخير، وثلثٌ لأهله، وثلثٌ يُعيده في أرضه.
+  \item \textbf{اغرس نخلةً ولو في آخر لحظة}\\
+        لماذا نواصل عمل الخير اليوم، حتى لو لم نرَ ثمرته أمام أعيننا؟
+  \item \textbf{أربع طرق خلق الله بها الناس}\\
+        لغزٌ بسيط من أربع خانات يجيب: لماذا خلق الله عيسى عليه السلام من غير أب؟
+\end{enumerate}
+\fi
+\end{storybox}
+
+\vfill
+\begin{center}
+\begin{minipage}{0.9\textwidth}\small\centering\color{ink!75}
+\ifEN
+Personal reflections for everyday reading, not a fatwa. English renderings explain the meaning of the Arabic verses and hadiths.\\[4pt]
+People in the drawings have no faces; prophets and Maryam (peace be upon them) are never drawn, only named in circles.\\[4pt]
+Free to copy, print, read aloud, and share (Public domain, CC0).
+\else
+خواطر شخصية للقراءة والتدبّر، لا فتوى. والنصوص القرآنية برواية حفص عن عاصم.\\[4pt]
+الأشخاص في الرسوم بلا ملامح؛ والأنبياء ومريم عليهم السلام لا يُرسمون، بل تُكتب أسماؤهم داخل دوائر.\\[4pt]
+مجاني بالكامل: اطبعه واقرأه وشاركه بلا قيد (ملك عام، \textenglish{CC0}).
+\fi
+\end{minipage}
+\end{center}
+\clearpage
+
+% =====================================================================
+%  PAGE 2 — STORY 1 (PART 1): THE CLOUD STORY
+% =====================================================================
+\ifEN
+\storytitle{Story 1 of 3}{The Cloud That Knew a Farmer's Name}{Give a third · Live on a third · Grow a third}
+
+Long ago, a traveller was walking through a dry, empty desert when something astonishing happened: he heard a voice coming from a cloud above him! Follow the six picture panels below to see who the cloud was sent to—and why.
+\else
+\storytitle{القصة 1 من 3}{السحابة التي عرفت اسم المزارع}{ثلثٌ للخير · ثلثٌ لأهلك · ثلثٌ ينمّي رزقك}
+
+كان رجلٌ يمشي في صحراء واسعة لا ماء فيها، وفجأةً سمع صوتاً يخرج من سحابةٍ فوق رأسه! تتبّع اللوحات الستّ التالية لترى لمن ساق الله تلك السحابة، وماذا كان يصنع صاحب الحديقة.
+\fi
+
+\vspace{2pt}
+{\centering\fit[16.6cm]{0.86\linewidth}{\PanelsCloudStory}\par}
+\vspace{3pt}
+{\centering\footnotesize\color{ink!70}\lbl{قصة صاحب الحديقة من حديث أبي هريرة رضي الله عنه [صحيح مسلم: 2984]}{The story of the garden owner, from the hadith of Abu Hurayrah [Sahih Muslim 2984]}\par}
+\clearpage
+
+% =====================================================================
+%  PAGE 3 — STORY 1 (PART 2): QARUN & THE FARMER'S SECRET
+% =====================================================================
+\ifEN
+\storytitle{Story 1 (continued)}{Three Open Commands — and One Clear Way to Live Them}{From Qarun's treasures to an ordinary garden}
+
+In the Noble Qur'an, Allah tells us about Qarun—a man so rich that the keys to his treasure rooms were heavy for a group of strong men to carry [Al-Qasas 28:76]. His people gave him three wise commands about using his wealth:
+
+\begin{storybox}{deepgreen}{Surat Al-Qasas 28:77}
+\QB{وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَۖ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَاۖ وَأَحْسِن كَمَا أَحْسَنَ اللَّهُ إِلَيْكَ}
+\Meaning{“Seek, through what Allah has given you, the home of the Hereafter, and do not forget your share of this world. Do good as Allah has done good to you.”}
+\end{storybox}
+
+Notice that the verse gives three big goals, without naming percentages:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt,topsep=2pt]
+  \item \textbf{Seek the Hereafter} — use what Allah gave you to help others and earn His pleasure.
+  \item \textbf{Do not forget your share of this world} — enjoy your lawful blessings and take care of your family.
+  \item \textbf{Do good as Allah did good to you} — care well for your blessings so they stay healthy and useful.
+\end{enumerate}
+
+Qarun refused to listen. Yet the humble farmer in the hadith [Sahih Muslim 2984]—who worked his own single garden with a spade—lived all three commands in three simple thirds:\footnote{Classical commentators explain “do good” here mainly as kindness and charity to people; pairing the three commands with the farmer's three thirds is a personal reflection.}
+
+\begin{storybox}{gold}{The farmer's secret — Sahih Muslim 2984}
+\begin{Arabic}\centering\large «فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ»\par\end{Arabic}
+\Meaning{“I give a third of it in charity, my family and I eat a third, and I put a third back into it.”}
+\end{storybox}
+
+\begin{storybox}{slate}{Try it at any age (personal reflection, not a fatwa)}
+You do not need a treasure room or a big farm to live by this spirit. Even with a weekly allowance, a birthday gift, or a first job, you can try the same balance voluntarily:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Give a share} to help someone in need.
+  \item \textbf{Enjoy a share} for yourself and your family.
+  \item \textbf{Save or grow a share} so you can keep doing good tomorrow.
+\end{itemize}
+\end{storybox}
+\else
+\storytitle{تابع القصة 1}{ثلاثة أوامر في القرآن — ومثالٌ حيّ في السنة}{من كنوز قارون إلى حديقةٍ واحدة}
+
+في القرآن الكريم يحكي الله لنا قصة قارون؛ رجلٌ كان غنياً جداً حتى إن مفاتيح خزائنه وحدها يثقل حملها على الجماعة من الرجال الأقوياء [القصص: 76]. وقد نصحه قومه بثلاثة أوامر عظيمة في ماله:
+
+\begin{storybox}{deepgreen}{سورة القصص: 77}
+\QB{وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَۖ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَاۖ وَأَحْسِن كَمَا أَحْسَنَ اللَّهُ إِلَيْكَ}
+\end{storybox}
+
+تأمّل أن الآية تضع ثلاثة أهدافٍ جميلة من غير أن تذكر نسباً محددة:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item \textbf{ابتغِ الدار الآخرة} — اجعل مالك طريقاً لمساعدة المحتاجين ورضا الله.
+  \item \textbf{ولا تنسَ نصيبك من الدنيا} — تمتّع بالحلال وأنفق على نفسك وأهلك.
+  \item \textbf{وأحسن كما أحسن الله إليك} — اعتنِ بنعمتك ونمِّها حتى تبقى نافعةً مثمرة.
+\end{enumerate}
+
+لم يستجب قارون للنصيحة، أما صاحب الحديقة البسيط في الحديث [صحيح مسلم: 2984] — الذي يقف في أرضه بنفسه يحوّل الماء بمسحاته — فقد عاش هذه الأوامر الثلاثة بأبسط قسمة:\footnote{يفسّر أكثر المفسّرين «وأحسن كما أحسن الله إليك» بالإحسان إلى الناس بالصدقة والمعروف؛ وأما ربط الأوامر الثلاثة بأثلاث صاحب الحديقة فتأمّلٌ شخصي.}
+
+\begin{storybox}{gold}{سرّ صاحب الحديقة — صحيح مسلم: 2984}
+\begin{center}\large «فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ»\end{center}
+\end{storybox}
+
+\begin{storybox}{slate}{جرّبها في أي عمر (خاطرة للتدبّر، لا فتوى)}
+لا تحتاج إلى كنوزٍ ولا مزرعةٍ كبيرة لتعيش بهذه الروح. حتى لو كان معك مصروفٌ أسبوعي، أو عيدية، أو راتب، يمكنك أن تجرّب التوازن نفسه تطوّعاً:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{نصيبٌ للخير} تُسعد به محتاجاً.
+  \item \textbf{نصيبٌ لنفسك وأهلك} تستمتع به بالحلال.
+  \item \textbf{نصيبٌ للادّخار والتنمية} يقوّيك على الخير في المستقبل.
+\end{itemize}
+\end{storybox}
+\fi
+\clearpage
+
+% =====================================================================
+%  PAGE 4 — STORY 2 (PART 1): THE SEEDLING HADITH
+% =====================================================================
+\ifEN
+\storytitle{Story 2 of 3}{Plant a Tree Even at the Last Moment}{What if the Hour does not come in my lifetime?}
+
+One day, the Prophet \pbuh{} taught his companions a short, unforgettable lesson:
+
+\begin{storybox}{gold}{Hadith of Anas ibn Malik — Ahmad 12981; al-Adab al-Mufrad 479; graded sahih (al-Sahihah 9)}
+\begin{Arabic}\centering\large «إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ»\par\end{Arabic}
+\Meaning{“If the Hour comes while one of you holds a young palm shoot in his hand, then if he is able to plant it before it comes, let him do so.”}
+\end{storybox}
+
+A young palm shoot (\emph{fasīlah}) takes years to grow and give dates—so if the Hour is already arriving, no one will ever eat from it! Why plant it then?
+
+Because \textbf{Allah rewards you for trying and doing good}, even if you never see the result with your own eyes. As Allah says in the Qur'an: \Q{وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ} (“And that man has nothing except what he strives for”) [An-Najm 53:39].
+\else
+\storytitle{القصة 2 من 3}{اغرس نخلةً ولو في آخر لحظة}{ماذا لو لم تقم الساعة في حياتي؟}
+
+علّمنا النبي \pbuh{} يوماً درساً قصيراً لا يُنسى:
+
+\begin{storybox}{gold}{حديث أنس بن مالك رضي الله عنه — أحمد 12981؛ الأدب المفرد 479؛ صحّحه الألباني (الصحيحة 9)}
+\begin{center}\large «إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ»\end{center}
+\end{storybox}
+
+الفسيلة نخلةٌ صغيرة تحتاج سنواتٍ طويلة قبل أن تطرح تمراً؛ فكيف إذا كانت الساعة تقوم الآن؟ لن يأكل أحدٌ من ثمرها! فلماذا يغرسها؟
+
+لأن \textbf{الله يأجرك على عمل الخير نفسه}، حتى لو لم ترَ النتيجة بعينك. كما قال الله تعالى: \Q{وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ} [النجم: 39].
+\fi
+
+\vspace{6pt}
+{\centering\fit[16.6cm]{\linewidth}{\PanelSeedlingHour}\par}
+\clearpage
+
+% =====================================================================
+%  PAGE 5 — STORY 2 (PART 2): THE PLANTER'S JOURNEY
+% =====================================================================
+\ifEN
+\storytitle{Story 2 (continued)}{What If the Hour Does Not Come in My Lifetime?}{Every good seed keeps growing after you}
+
+\textbf{Now ask yourself a smart question:} What if the Day of Resurrection does not happen during my lifetime? Does this hadith still speak directly to me?
+
+\textbf{Yes!} Because none of us knows how many days we have in this world—Allah tells us:
+
+\begin{storybox}{deepgreen}{Surat Luqman 31:34}
+\QB{وَمَا تَدْرِي نَفْسٌ مَّاذَا تَكْسِبُ غَدًاۖ وَمَا تَدْرِي نَفْسٌ بِأَيِّ أَرْضٍ تَمُوتُ}
+\Meaning{“No soul knows what it will earn tomorrow, and no soul knows in which land it will die.”}
+\end{storybox}
+
+Each person has their own last day in this world—what scholars call the \emph{minor Qiyamah}. And here is the best part: the Prophet \pbuh{} promised that whenever a bird, a person, or an animal eats from a tree a Muslim planted, it counts as charity for them [al-Bukhari 2320; Sahih Muslim 1553]—and ongoing charity keeps earning reward even after we are gone [Sahih Muslim 1631].
+\else
+\storytitle{تابع القصة 2}{ماذا لو لم تقم الساعة في حياتي؟}{بذرة الخير يبقى أجرها بعدك}
+
+\textbf{والآن اسأل نفسك سؤالاً ذكياً:} ماذا لو لم تقم الساعة في حياتي أنا؟ هل يظلّ هذا الحديث يخاطبني مباشرة؟
+
+\textbf{نعم!} لأن أحداً منّا لا يعلم كم يوماً بقي له في الدنيا؛ قال الله تعالى:
+
+\begin{storybox}{deepgreen}{سورة لقمان: 34}
+\QB{وَمَا تَدْرِي نَفْسٌ مَّاذَا تَكْسِبُ غَدًاۖ وَمَا تَدْرِي نَفْسٌ بِأَيِّ أَرْضٍ تَمُوتُ}
+\end{storybox}
+
+فلكل إنسانٍ يومُه الأخير — وهو ما يسمّيه العلماء «القيامة الصغرى». والأجمل من ذلك أن النبي \pbuh{} بشّرنا بأن كل طيرٍ أو إنسانٍ أو دابةٍ يأكل مما يغرسه المسلم يُكتب له به صدقة [البخاري: 2320؛ مسلم: 1553]، وأن الصدقة الجارية يبقى أجرها يجري لصاحبها حتى بعد رحيله [مسلم: 1631].
+\fi
+
+\vspace{6pt}
+{\centering\fit[16.6cm]{\linewidth}{\PanelLifeJourney}\par}
+\vspace{8pt}
+
+\begin{storybox}{deepgreen}{\lbl{الفكرة التي نأخذها معنا}{Takeaway}}
+\ifEN
+Do not wait for “someday” to do something kind. Plant a tree, help someone, share something useful—every good seed you plant today can keep growing long after you.
+\else
+لا تؤجّل الخير إلى الغد. اغرس شجرة، ساعد محتاجاً، علّم غيرك شيئاً نافعاً — فكل بذرة خيرٍ تزرعها اليوم قد يبقى نفعها وأجرها بعدك سنين طويلة.
+\fi
+\end{storybox}
+\clearpage
+
+% =====================================================================
+%  PAGE 6 — STORY 3 (PART 1): THE FOUR WAYS PUZZLE
+% =====================================================================
+\ifEN
+\storytitle{Story 3 of 3}{Four Ways Allah Created People}{Why was Jesus (ʿĪsā, peace be upon him) born without a father?}
+
+Many people wonder about the miraculous birth of Jesus (ʿĪsā, peace be upon him) without a father. Does being born without a father mean he is the son of God? And if not, why did Allah create him that way?
+
+Think of it as a simple \textbf{four-box puzzle}. Every human being can come from a man or without a man, and from a woman or without a woman. That gives \textbf{four} possible ways—and Allah used all four!
+\else
+\storytitle{القصة 3 من 3}{أربع طرق خلق الله بها الناس}{لماذا خُلق عيسى عليه السلام من غير أب؟}
+
+يتساءل كثيرٌ من الناس عن ميلاد عيسى (المسيح) عليه السلام من غير أب: هل تجعله الولادة من غير أب ابناً لله؟ وإن لم تكن كذلك، فلماذا خلقه الله بهذه الطريقة؟
+
+تخيّل الأمر \textbf{لغزاً بسيطاً من أربع خانات}: إما من رجل أو بلا رجل، وإما من امرأة أو بلا امرأة. المجموع \textbf{أربع} طرقٍ ممكنة فقط — وقد خلق الله البشر بها كلها!
+\fi
+
+\vspace{4pt}
+{\centering\fit[16.6cm]{0.95\linewidth}{\PanelCreationModes}\par}
+\vspace{8pt}
+{\centering\fit[16.6cm]{0.92\linewidth}{\DiagCreationTable}\par}
+\vspace{4pt}
+{\centering\footnotesize\color{ink!70}\lbl{في خلق حواء: [النساء: 1]، [البخاري: 3331؛ مسلم: 1468].}{On the creation of Hawwa (Eve): [An-Nisa' 4:1]; [al-Bukhari 3331; Sahih Muslim 1468].}\par}
+\clearpage
+
+% =====================================================================
+%  PAGE 7 — STORY 3 (PART 2): TWO CLEAR ANSWERS + FURTHER READING
+% =====================================================================
+\ifEN
+\storytitle{Story 3 (continued)}{Two Clear Answers}{What if ʿĪsā had not been created?}
+
+\textbf{1. Does having no father make ʿĪsā the son of God?}
+
+Look at Box 1: \textbf{Adam} had \emph{neither} a father \emph{nor} a mother—and nobody calls Adam God! That is the exact answer Allah gives in the Qur'an:
+
+\begin{storybox}{deepgreen}{Surat Al ʿImran 3:59 \& Surat Maryam 19:35}
+\QB{إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَۖ خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ}
+\Meaning{“Indeed, the example of ʿĪsā with Allah is like that of Adam: He created him from dust, then said to him ‘Be’, and he was.” [Al ʿImran 3:59]}
+\vspace{2pt}
+\QB{مَا كَانَ لِلَّهِ أَن يَتَّخِذَ مِن وَلَدٍۖ سُبْحَانَهُۚ إِذَا قَضَىٰ أَمْرًا فَإِنَّمَا يَقُولُ لَهُ كُن فَيَكُونُ}
+\Meaning{“It is not fitting for Allah to take a son; exalted is He. When He decrees a matter, He only says to it ‘Be’, and it is.” [Maryam 19:35]}
+\end{storybox}
+
+\textbf{2. Then why did Allah create him without a father?}
+
+Imagine a shopkeeper showing you a washing machine with \textbf{four programmes}, but he only runs three of them. You might still wonder: \emph{does the fourth really work?} Once he runs the fourth too, zero doubt remains.
+
+In the same way, had ʿĪsā (peace be upon him) not been created, Box 4 (\emph{from a woman, without a man}) would have stayed empty, and someone could claim that way was impossible. So Allah created ʿĪsā to fill the last box and show people His full power:
+
+\begin{storybox}{slate}{Surat Maryam 19:21}
+\QB{قَالَ كَذَٰلِكِ قَالَ رَبُّكِ هُوَ عَلَيَّ هَيِّنٌۖ وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ وَرَحْمَةً مِّنَّاۚ وَكَانَ أَمْرًا مَّقْضِيًّا}
+\Meaning{“He said: ‘So it will be. Your Lord says: It is easy for Me, and We will make him a sign for people and a mercy from Us.’ It is a matter already decreed.”}
+\end{storybox}
+
+A road sign points to the city—it is not the city. Likewise, the miraculous birth of ʿĪsā points to the Creator who said “Be”; it does not make him God.\footnote{Christians also give other reasons for their belief; this short story answers only the question of his birth.}
+
+\begin{storybox}{gold}{Want to go deeper?}
+\raggedright\normalsize
+For older readers, parents, and students who want all the verses, hadith gradings, income estimates, scholarly references, and optional mathematics, read the \textbf{Full Book}:\\
+\footnotesize\href{\fullurlen}{\texttt{github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/islamicThoughts\_en.pdf}}\\[3pt]
+Public domain (CC0): copy, print, share, and translate freely. Feedback: \href{https://github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}{\texttt{github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}}
+\end{storybox}
+\else
+\storytitle{تابع القصة 3}{جوابان واضحان}{ماذا لو لم يُخلق عيسى عليه السلام؟}
+
+\textbf{1. هل تجعله الولادة من غير أب ابناً لله؟}
+
+انظر إلى الخانة الأولى: \textbf{آدم} خُلق من غير أب \emph{ولا أم} — ولا يقول أحدٌ إنه إله! وهذا هو الجواب نفسه الذي جاء في القرآن الكريم:
+
+\begin{storybox}{deepgreen}{سورة آل عمران: 59 وسورة مريم: 35}
+\QB{إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَۖ خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ}
+\QB{مَا كَانَ لِلَّهِ أَن يَتَّخِذَ مِن وَلَدٍۖ سُبْحَانَهُۚ إِذَا قَضَىٰ أَمْرًا فَإِنَّمَا يَقُولُ لَهُ كُن فَيَكُونُ}
+\end{storybox}
+
+\textbf{2. إذن لماذا خلقه الله من غير أب؟}
+
+تخيّل بائعاً يعرض عليك غسالةً فيها \textbf{أربعة برامج}، لكنه لا يشغّل أمامك إلا ثلاثة. سيبقى في نفسك سؤال: \emph{هل يعمل البرنامج الرابع حقاً؟} فإذا شغّله أمامك أيضاً لم يبقَ للشك موضع.
+
+وبالطريقة نفسها، لو لم يُخلق عيسى عليه السلام لبقيت الخانة الرابعة (\emph{من امرأة بلا رجل}) فارغة، ولأمكن أن يزعم أحدٌ أن ذلك غير ممكن. فخلقه الله ليكمل الصور الأربع ويُري الناس قدرته كاملة:
+
+\begin{storybox}{slate}{سورة مريم: 21}
+\QB{قَالَ كَذَٰلِكِ قَالَ رَبُّكِ هُوَ عَلَيَّ هَيِّنٌۖ وَلِنَجْعَلَهُ آيَةً لِّلنَّاسِ وَرَحْمَةً مِّنَّاۚ وَكَانَ أَمْرًا مَّقْضِيًّا}
+\end{storybox}
+
+والآية كاللافتة على الطريق: تدلّ على المدينة، وليست هي المدينة. وكذلك ميلاد عيسى المعجز يدلّ على قدرة الخالق الذي قال «كن»، ولا يجعله إلهاً.\footnote{وللمسيحيين أسبابٌ أخرى أيضاً؛ وهذه القصة القصيرة تجيب عن مسألة الولادة وحدها.}
+
+\begin{storybox}{gold}{هل تريد التفصيل والمصادر كاملة؟}
+\normalsize
+للكبار والآباء والباحثين ممّن يريدون الشواهد كاملةً ودرجات الأحاديث وتقدير الدخل والمراجع والمنظور الرياضي، اقرأ \textbf{الكتاب الكامل}:\\
+\footnotesize\EN{\href{\fullurlar}{\texttt{github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/islamicThoughts\_ar.pdf}}}\\[3pt]
+ملك عام (\textenglish{CC0}): انسخه واطبعه وشاركه وترجمه بلا قيد. ملاحظاتك:\\
+\EN{\href{https://github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}{\texttt{github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}}}
+\end{storybox}
+\fi
+
+\end{document}

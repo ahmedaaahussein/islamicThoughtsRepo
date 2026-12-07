@@ -16,6 +16,11 @@ try {
         1..3 | ForEach-Object { xelatex -interaction=nonstopmode "$($job[0]).tex" | Out-Null }
         Copy-Item "$($job[0]).pdf" (Join-Path $out "$($job[1]).pdf") -Force
     }
+    foreach ($l in 'ar', 'en') {
+        $job = "familyStories_$l"
+        1..2 | ForEach-Object { xelatex -interaction=nonstopmode "-jobname=$job" "\def\lang{$l}\input{familyStories}" | Out-Null }
+        Copy-Item "$job.pdf" (Join-Path $out "$job.pdf") -Force
+    }
     $names = @{ 1 = 'threefoldWealth'; 2 = 'plantingTheSeedling'; 3 = 'creationOfIsa' }
     foreach ($t in 1..3) {
         foreach ($l in 'ar', 'en') {
