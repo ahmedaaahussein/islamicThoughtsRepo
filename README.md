@@ -14,7 +14,9 @@ Three short reflections on the Qur'an and Sunnah. Each has a one-page summary, a
 | 2 | **غرس الفسيلة** · Planting the Seedling<br><sub>ماذا لو لم تقم الساعة في حياتي؟ · What if the Hour doesn't come in my lifetime? Death as each person's "minor Qiyamah"</sub> | [عربي](pdf/onePagers/2_plantingTheSeedling_ar.pdf) · [English](pdf/onePagers/2_plantingTheSeedling_en.pdf) | Chapter 2 |
 | 3 | **ماذا لو لم يُخلق عيسى؟** · What If Jesus (ʿĪsā) Had Not Been Created?<br><sub>لماذا خلقه الله من غير أب · Why Allah created him without a father: a birth without a father doesn't make him God (Adam had neither parent), and it is the last of the four ways Allah creates people</sub> | [عربي](pdf/onePagers/3_creationOfIsa_ar.pdf) · [English](pdf/onePagers/3_creationOfIsa_en.pdf) | Chapter 3 |
 
-**Full books:** [الكتاب كاملاً بالعربية](pdf/islamicThoughts_ar.pdf) · [Full book in English](pdf/islamicThoughts_en.pdf)
+**Simple story booklet (kids & families):** [الكتيّب المبسّط بالعربية](pdf/familyStories_ar.pdf) · [Simple booklet in English](pdf/familyStories_en.pdf)
+
+**Full books (adults & further study):** [الكتاب كاملاً بالعربية](pdf/islamicThoughts_ar.pdf) · [Full book in English](pdf/islamicThoughts_en.pdf)
 
 ---
 
@@ -29,6 +31,7 @@ Three short reflections on the Qur'an and Sunnah. Each has a one-page summary, a
 | `notes/2026-11_threeNotebookPages/threeNotebookPages.tex` | Arabic full book |
 | `notes/2026-11_threeNotebookPages/threeNotebookPages_en.tex` | English full book |
 | `notes/2026-11_threeNotebookPages/onePager.tex` | One-page summaries (one source, built per topic and language) |
+| `notes/2026-11_threeNotebookPages/familyStories.tex` | Simple illustrated story booklet for kids, families, and all ages (bilingual) |
 | `notes/2026-11_threeNotebookPages/illustrations.tex` | Shared TikZ drawings and "idea in brief" boxes, bilingual |
 | `REVIEW.md`, `check.py` | The review each PR gets: a checklist, and the automatic checks (`python check.py` after building) |
 | `CLAUDE.md` | How a change lands: branch, build, check, PR, one reviewer, merge |

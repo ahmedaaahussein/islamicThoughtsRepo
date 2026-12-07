@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 NOTES = "notes/2026-11_threeNotebookPages"
 BOOKS = {"ar": "pdf/islamicThoughts_ar.pdf", "en": "pdf/islamicThoughts_en.pdf"}
+FAMILY = {"ar": "pdf/familyStories_ar.pdf", "en": "pdf/familyStories_en.pdf"}
 NAMES = ["أحمد حسين", "Ahmed Hussein"]
 SELF = {"REVIEW.md", "CLAUDE.md", "check.py"}
 
@@ -60,6 +61,13 @@ for lang, p in BOOKS.items():
         if docs[lang].page_count < 10:
             fail("B7", f"{p} has only {docs[lang].page_count} pages")
     except Exception as e:  # missing or unreadable
+        fail("B7", f"{p} does not open: {e}")
+for lang, p in FAMILY.items():
+    try:
+        n = pymupdf.open(p).page_count
+        if n < 4:
+            fail("B7", f"{p} has only {n} pages")
+    except Exception as e:
         fail("B7", f"{p} does not open: {e}")
 
 # B8: the name line shares the last page with the feedback box, inside the text area
@@ -123,7 +131,8 @@ needs = {
     f"{NOTES}/threeNotebookPages.tex": [BOOKS["ar"]],
     f"{NOTES}/threeNotebookPages_en.tex": [BOOKS["en"]],
     f"{NOTES}/onePager.tex": [p for p in one_pagers],
-    f"{NOTES}/illustrations.tex": list(BOOKS.values()) + one_pagers,
+    f"{NOTES}/familyStories.tex": list(FAMILY.values()),
+    f"{NOTES}/illustrations.tex": list(BOOKS.values()) + list(FAMILY.values()) + one_pagers,
 }
 for src, outs in needs.items():
     if src in changed:
