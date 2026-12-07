@@ -31,6 +31,7 @@
 \ifx\lang\ar
   % ----- Arabic edition (RTL) -----
   \usepackage{polyglossia}% must stay the last package
+  \rightfootnoterule
   \setmainlanguage[numerals=maghrib]{arabic}
   \setotherlanguage{english}
   \setmainfont{Amiri}[Script=Arabic,Scale=1.08]
@@ -52,7 +53,7 @@
   \newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.1]
   \newfontfamily\quranfont{Amiri Quran}[Script=Arabic,Scale=1.12]
   \newcommand{\Q}[1]{\textarabic{\quranfont ﴿#1﴾}}
-  \newcommand{\QB}[1]{\begin{Arabic}\centering\quranfont\large ﴿#1﴾\end{Arabic}}
+  \newcommand{\QB}[1]{\begin{Arabic}\centering\quranfont\large ﴿#1﴾\par\end{Arabic}}
   \newcommand{\AR}[1]{\textarabic{#1}}
   \newcommand{\EN}[1]{#1}
   \expandafter\newif\csname ifEN\endcsname \csname ENtrue\endcsname
@@ -130,7 +131,7 @@
 \fi
 
 \vspace{0.8cm}
-{\color{gold}\rule{0.55\textwidth}{0.9pt}}\par
+\tikz\draw[gold,line width=0.9pt](0,0)--(0.55\textwidth,0);\par
 \vspace{0.8cm}
 \end{center}
 
@@ -211,10 +212,10 @@ Notice that the verse gives three big goals, without naming percentages:
   \item \textbf{Do good as Allah did good to you} — care well for your blessings so they stay healthy and useful.
 \end{enumerate}
 
-Qarun refused to listen. Yet the humble farmer in the hadith [Sahih Muslim 2984]—who worked his own single garden with a spade—lived all three commands in three simple thirds:
+Qarun refused to listen. Yet the humble farmer in the hadith [Sahih Muslim 2984]—who worked his own single garden with a spade—lived all three commands in three simple thirds:\footnote{Classical commentators explain “do good” here mainly as kindness and charity to people; pairing the three commands with the farmer's three thirds is a personal reflection.}
 
 \begin{storybox}{gold}{The farmer's secret — Sahih Muslim 2984}
-\begin{Arabic}\centering\large «فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ»\end{Arabic}
+\begin{Arabic}\centering\large «فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ»\par\end{Arabic}
 \Meaning{“I give a third of it in charity, my family and I eat a third, and I put a third back into it.”}
 \end{storybox}
 
@@ -242,7 +243,7 @@ You do not need a treasure room or a big farm to live by this spirit. Even with 
   \item \textbf{وأحسن كما أحسن الله إليك} — اعتنِ بنعمتك ونمِّها حتى تبقى نافعةً مثمرة.
 \end{enumerate}
 
-لم يستجب قارون للنصيحة، أما صاحب الحديقة البسيط في الحديث [صحيح مسلم: 2984] — الذي يقف في أرضه بنفسه يحوّل الماء بمسحاته — فقد عاش هذه الأوامر الثلاثة بأبسط قسمة:
+لم يستجب قارون للنصيحة، أما صاحب الحديقة البسيط في الحديث [صحيح مسلم: 2984] — الذي يقف في أرضه بنفسه يحوّل الماء بمسحاته — فقد عاش هذه الأوامر الثلاثة بأبسط قسمة:\footnote{يفسّر أكثر المفسّرين «وأحسن كما أحسن الله إليك» بالإحسان إلى الناس بالصدقة والمعروف؛ وأما ربط الأوامر الثلاثة بأثلاث صاحب الحديقة فتأمّلٌ شخصي.}
 
 \begin{storybox}{gold}{سرّ صاحب الحديقة — صحيح مسلم: 2984}
 \begin{center}\large «فَأَتَصَدَّقُ بِثُلُثِهِ، وَآكُلُ أَنَا وَعِيَالِي ثُلُثًا، وَأَرُدُّ فِيهَا ثُلُثَهُ»\end{center}
@@ -268,7 +269,7 @@ You do not need a treasure room or a big farm to live by this spirit. Even with 
 One day, the Prophet \pbuh{} taught his companions a short, unforgettable lesson:
 
 \begin{storybox}{gold}{Hadith of Anas ibn Malik — Ahmad 12981; al-Adab al-Mufrad 479; graded sahih (al-Sahihah 9)}
-\begin{Arabic}\centering\large «إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ»\end{Arabic}
+\begin{Arabic}\centering\large «إِنْ قَامَتِ السَّاعَةُ وَبِيَدِ أَحَدِكُمْ فَسِيلَةٌ، فَإِنِ اسْتَطَاعَ أَنْ لَا تَقُومَ حَتَّى يَغْرِسَهَا فَلْيَفْعَلْ»\par\end{Arabic}
 \Meaning{“If the Hour comes while one of you holds a young palm shoot in his hand, then if he is able to plant it before it comes, let him do so.”}
 \end{storybox}
 
