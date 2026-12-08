@@ -301,10 +301,10 @@
   \node[tag,text=slate!90!black] at (0.98,3.62) {\ifEN innocent\\neighbor\else\RL{شخصٌ بريء}\fi};
   % hasty rumor-bringer (start side)
   \talker{6.70}{1.82}{1.00}{-1}{rose!60!white}
-  \node[bubble,draw=rose!70,callout absolute pointer={(6.58,3.36)}] at (5.45,5.30) {\lbl{سمعتُ أنّ فلاناً}{Did you hear what}\\\lbl{فعل كذا وكذا!}{he supposedly did?!}};
+  \node[bubble,draw=rose!70,callout absolute pointer={(6.58,3.36)}] at ({\ifEN 5.72\else 5.45\fi},5.32) {\lbl{سمعتُ أنّ فلاناً}{Did you hear what}\\\lbl{فعل كذا وكذا!}{he supposedly did?!}};
   % thoughtful verifier in the middle
   \talker{4.25}{1.84}{1.02}{1}{deepgreen!55!white}
-  \node[bubble,draw=deepgreen!75,callout absolute pointer={(4.25,3.44)}] at (3.68,4.05) {\lbl{مهلاً! أتبيّن أولاً}{Wait — let me verify}\\\lbl{قبل أن أحكم أو أنشر}{before judging or sharing!}};
+  \node[bubble,draw=deepgreen!75,callout absolute pointer={(4.25,3.44)}] at ({\ifEN 3.52\else 3.68\fi},4.02) {\lbl{مهلاً! أتبيّن أولاً}{Wait — let me verify}\\\lbl{قبل أن أحكم أو أنشر}{before judging or sharing!}};
   % magnifying glass with check near verifier
   \begin{scope}[shift={(1.45,5.22)},scale=0.82]
     \draw[deepgreen,line width=1.6pt,fill=white] (-0.08,0.12) circle (0.34);
@@ -369,7 +369,7 @@
   % step 1: bad suspicion (start side)
   \stander{6.25}{1.82}{0.98}{-1}{rose!50!white}
   \cloudat[rose!75]{5.85}{4.48}{0.78}{rose!16}
-  \node[font=\bfseries\normalsize,text=rose] at (5.92,4.54) {?};
+  \node[font=\bfseries\normalsize,text=rose] at (5.92,4.54) {\lbl{؟}{?}};
   \node[tag,text=rose,font=\scriptsize\bfseries] at (5.85,5.35) {\lbl{سوء الظنّ}{bad suspicion}};
   \noBadge{6.75}{4.82}{0.82}
   % dashed arrow showing suspicion leads to spying
@@ -414,10 +414,10 @@
   \stander{3.85}{1.84}{0.94}{1}{deepgreen!55!white}
   \talker{5.05}{1.82}{0.92}{-1}{rose!50!white}
   \stander{6.05}{1.88}{0.88}{-1}{earth!75!white}
-  \sparkle{2.25}{5.02}{gold} \sparkle{5.85}{5.02}{gold}
+  \sparkle{2.05}{3.82}{gold} \sparkle{5.80}{3.82}{gold}
   % glowing central principle banner
-  \node[rounded corners=4pt,fill=white,draw=deepgreen,line width=0.8pt,inner xsep=7pt,inner ysep=3pt,align=center,drop shadow={opacity=0.14}]
-    at (4.05,4.88) {{\scriptsize\bfseries\color{deepgreen}\lbl{أصلٌ واحد · للتعارف لا التفاخر}{One origin · To know one another}}\\[1pt]{\scriptsize\bfseries\color{gold!80!black}\lbl{الميزان عند الله: التقوى وحدها}{True honor = Taqwa alone}}};
+  \node[rounded corners=4pt,fill=white,draw=deepgreen,line width=0.8pt,inner xsep=5.5pt,inner ysep=3pt,align=center,drop shadow={opacity=0.14}]
+    at ({\ifEN 4.45\else 4.05\fi},4.88) {{\scriptsize\bfseries\color{deepgreen}\lbl{أصلٌ واحد · للتعارف لا التفاخر}{One origin · To know one another}}\\[1pt]{\scriptsize\bfseries\color{gold!80!black}\lbl{الميزان عند الله: التقوى وحدها}{True honor = Taqwa alone}}};
 \end{storypanel}}
 
 \newcommand{\HujuratGrid}{%
