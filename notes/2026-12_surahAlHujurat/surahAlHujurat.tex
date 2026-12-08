@@ -69,13 +69,13 @@
 \tcbset{tbbase/.style={enhanced,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=7pt,bottom=5pt,
   before skip=7pt,after skip=5pt,fonttitle=\small\bfseries,coltitle=white,fontupper=\srcsize}}
 \ifEN
-  \newcommand{\srcsize}{\Large}
+  \newcommand{\srcsize}{\Large\linespread{1.25}\selectfont}
   \newcommand{\meansize}{\small}
   \newcommand{\briefsize}{\small}
   \newtcolorbox{textbox}[2]{tbbase,colback=#1!10!white,colframe=#1,
     attach boxed title to top left={yshift=-2.2mm,xshift=4mm},boxed title style={colback=#1,arc=2pt,boxrule=0pt},title={#2}}
 \else
-  \newcommand{\srcsize}{\large}
+  \newcommand{\srcsize}{\large\linespread{1.25}\selectfont}
   \newcommand{\meansize}{\normalsize}
   \newcommand{\briefsize}{\small}
   \newtcolorbox{textbox}[2]{tbbase,colback=#1!10!white,colframe=#1,halign=center,
@@ -242,24 +242,24 @@
   \draw[charrow] (h2.south) -- (h3.north);
 
   % ---------- BAND 3: Foundation Banner [49:13] ----------
-  \fill[softgreen,rounded corners=6pt] (0,-0.40) rectangle (17.4,2.68);
-  \draw[deepgreen,line width=1.1pt,rounded corners=6pt] (0,-0.40) rectangle (17.4,2.68);
-  \draw[gold,line width=0.6pt,rounded corners=4.5pt] (0.12,-0.28) rectangle (17.28,2.56);
+  \fill[softgreen,rounded corners=6pt] (0,-0.52) rectangle (17.4,2.68);
+  \draw[deepgreen,line width=1.1pt,rounded corners=6pt] (0,-0.52) rectangle (17.4,2.68);
+  \draw[gold,line width=0.6pt,rounded corners=4.5pt] (0.12,-0.40) rectangle (17.28,2.56);
   \node[badge=deepgreen,draw=gold,line width=1pt] at ({\ifEN 0.62\else 16.78\fi},2.16) {5};
   \node[font=\bfseries\small,text=deepgreen,align=center] at ({\ifEN 9.05\else 8.35\fi},2.17) {%
     \lbl{الأصل الواحد وميزان الكرامة الحقيقي — خطابٌ للناس جميعاً [الحجرات: 13]}{One Human Family \& The True Scale of Honor — To All Mankind [49:13]}};
   \draw[gold!65,line width=0.5pt] (0.55,1.76) -- (16.85,1.76);
-  \draw[gold!50,line width=0.5pt] (5.8,-0.08) -- (5.8,1.60);
-  \draw[gold!50,line width=0.5pt] (11.6,-0.08) -- (11.6,1.60);
-  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cA,1.66) {%
-    {\bfseries\color{deepgreen}\lbl{أصلٌ إنسانيّ واحد}{One Shared Origin}}\\[0.5pt]%
-    \lbl{«مِنْ ذَكَرٍ وَأُنْثَىٰ»\\لا فضل لنسبٍ أو لونٍ أو قبيلة}{\RL{«مِنْ ذَكَرٍ وَأُنْثَىٰ»}\\No lineage or race is superior}};
-  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cB,1.66) {%
-    {\bfseries\color{deepgreen}\lbl{التنوّع للتعارف لا التفاخر}{Diversity to Know One Another}}\\[0.5pt]%
-    \lbl{«شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا»\\لنتعاون ونفهم بعضنا لا لنتعالى}{\RL{«لِتَعَارَفُوا»}\\Nations exist to connect, not boast}};
-  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cC,1.66) {%
-    {\bfseries\color{deepgreen}\lbl{ميزان الشرف: التقوى وحدها}{True Honor = Taqwa Alone}}\\[0.5pt]%
-    \lbl{«إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ»\\والله وحده العليم بالقلوب}{\RL{«أَتْقَاكُمْ»}\\Only Allah truly knows every heart}};
+  \draw[gold!50,line width=0.5pt] (5.8,-0.20) -- (5.8,1.60);
+  \draw[gold!50,line width=0.5pt] (11.6,-0.20) -- (11.6,1.60);
+  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cA,1.68) {%
+    {\bfseries\color{deepgreen}\rule{0pt}{10pt}\lbl{أصلٌ إنسانيّ واحد}{One Shared Origin}}\\[1pt]%
+    \rule{0pt}{10pt}\lbl{«مِنْ ذَكَرٍ وَأُنْثَىٰ»\\لا فضل لنسبٍ أو لونٍ أو قبيلة}{\RL{«مِنْ ذَكَرٍ وَأُنْثَىٰ»}\\No lineage or race is superior}};
+  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cB,1.68) {%
+    {\bfseries\color{deepgreen}\rule{0pt}{10pt}\lbl{التنوّع للتعارف لا التفاخر}{Diversity to Know One Another}}\\[1pt]%
+    \rule{0pt}{10pt}\lbl{«شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا»\\لنتعاون ونفهم بعضنا لا لنتعالى}{\RL{«لِتَعَارَفُوا»}\\Nations exist to connect, not boast}};
+  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cC,1.68) {%
+    {\bfseries\color{deepgreen}\rule{0pt}{10pt}\lbl{ميزان الشرف: التقوى وحدها}{True Honor = Taqwa Alone}}\\[1pt]%
+    \rule{0pt}{10pt}\lbl{«إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ»\\والله وحده العليم بالقلوب}{\RL{«أَتْقَاكُمْ»}\\Only Allah truly knows every heart}};
 \end{tikzpicture}
 \end{LTR}}
 
@@ -272,13 +272,13 @@
 \surahhead{\lbl{أخلاق سورة الحجرات}{The Ethics of Surah Al-Hujurat}}{\lbl{خريطة مبسّطة لحفظ الحقيقة والأخوّة والكرامة والقلوب · الآيات 6 و 9–13}{a simple map for protecting truth, peace, dignity, and hearts · verses 49:6 \& 49:9–13}}
 \gap{2pt}
 \begin{textbox}{deepgreen}{\lbl{[الحجرات: 13] — الأصل الواحد وميزان الكرامة}{Al-Hujurat 49:13 — one human family and the true scale of honor}}
-\ifEN\QB{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}
+\ifEN\QB{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}
 \Meaning{“O mankind, We created you from a male and a female, and made you into nations and tribes so that you may know one another. Indeed, the most noble of you with Allah is the most righteous of you. Indeed, Allah is All-Knowing, All-Aware.”}
-\else{\Q{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}\par}\fi
+\else{\Q{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}\par}\fi
 \end{textbox}
 \gap{2pt}
-\teaser{\lbl{تُرسم آيات الأخلاق في سورة الحجرات (6 و 9–13) خريطةً عمليةً لمجتمعٍ سليمٍ في خمس ركائز}{The moral verses of Surah Al-Hujurat (49:6 \& 49:9–13) lay out a practical five-part map for a healthy community}}
-{\centering\ifEN\fit[17.4cm]{0.95\linewidth}{\DiagHujuratMap}\else\fit[17.4cm]{0.92\linewidth}{\DiagHujuratMap}\fi\par}
+\teaser{\lbl{تَرسم آيات الأخلاق في سورة الحجرات (6 و 9–13) خريطةً عمليةً لمجتمعٍ سليمٍ في خمس ركائز}{The moral verses of Surah Al-Hujurat (49:6 \& 49:9–13) lay out a practical five-part map for a healthy community}}
+{\centering\ifEN\fit[17.4cm]{0.94\linewidth}{\DiagHujuratMap}\else\fit[17.4cm]{0.91\linewidth}{\DiagHujuratMap}\fi\par}
 \gap{3pt}
 {\briefsize\BriefHujurat}
 \surahfoot
