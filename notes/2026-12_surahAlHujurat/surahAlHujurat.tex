@@ -1,0 +1,285 @@
+% =====================================================================
+%  surahAlHujurat.tex — one A4 page, Arabic or English.
+%  Focuses on the moral & social-ethics verses of Surah Al-Hujurat
+%  (49:6 and 49:9–13). Build with (run twice for header remember picture):
+%    xelatex -jobname=surahAlHujurat_ar "\def\lang{ar}\input{surahAlHujurat}"
+%    xelatex -jobname=surahAlHujurat_en "\def\lang{en}\input{surahAlHujurat}"
+%  Each build must give EXACTLY one A4 page.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.0cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\definecolor{deepgreen}{HTML}{1F5F4A}
+\definecolor{softgreen}{HTML}{F2F8F4}
+\definecolor{gold}{HTML}{B08A2E}
+\definecolor{softgold}{HTML}{FCF8EE}
+\definecolor{ink}{HTML}{2B2B2B}
+\definecolor{rose}{HTML}{9C3D3D}
+\definecolor{softrose}{HTML}{FBF2F2}
+\definecolor{slate}{HTML}{3D5A80}
+\definecolor{softslate}{HTML}{F2F5FA}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shadows}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\def\ar{ar}
+\ifx\lang\ar
+  % ----- Arabic page (RTL) -----
+  \usepackage{polyglossia}% must stay the last package
+  \setmainlanguage[numerals=maghrib]{arabic}
+  \setotherlanguage{english}
+  \setmainfont{Amiri}[Script=Arabic,Scale=1.08]
+  \newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.08]
+  \newfontfamily\arabicfonttt{Amiri}[Script=Arabic]
+  \newfontfamily\englishfont{Amiri}[Script=Latin]
+  \newfontfamily\quranfont{Amiri Quran}[Script=Arabic,Scale=1.12]
+  \newcommand{\Q}[1]{{\quranfont ﴿#1﴾}}
+  \newcommand{\QB}[1]{\Q{#1}}
+  \newcommand{\EN}[1]{\textenglish{#1}}
+  \expandafter\newif\csname ifEN\endcsname
+\else
+  % ----- English page (LTR) -----
+  \usepackage{polyglossia}% must stay the last package
+  \setmainlanguage{english}
+  \setotherlanguage{arabic}
+  \setmainfont{TeX Gyre Pagella}
+  \newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.1]
+  \newfontfamily\quranfont{Amiri Quran}[Script=Arabic,Scale=1.12]
+  \newcommand{\Q}[1]{\textarabic{\quranfont ﴿#1﴾}}
+  \newcommand{\QB}[1]{\begin{Arabic}\quranfont ﴿#1﴾\end{Arabic}}
+  \newcommand{\EN}[1]{#1}
+  \expandafter\newif\csname ifEN\endcsname \csname ENtrue\endcsname
+  \let\origRL\RL
+  \renewcommand{\RL}[1]{\origRL{\arabicfont #1}}
+\fi
+
+% NB: English branch is ungrouped so \\ works inside align=center TikZ nodes
+\newcommand{\lbl}[2]{\ifEN #2\else\RL{#1}\fi}
+\newcommand{\fit}[3][17.4cm]{\resizebox{#2}{!}{\begin{minipage}{#1}\centering\begin{LTR}#3\end{LTR}\end{minipage}}}
+
+% ---------- source box ----------
+\tcbset{tbbase/.style={enhanced,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=7pt,bottom=5pt,
+  before skip=7pt,after skip=5pt,fonttitle=\small\bfseries,coltitle=white,fontupper=\srcsize}}
+\ifEN
+  \newcommand{\srcsize}{\Large}
+  \newcommand{\meansize}{\small}
+  \newcommand{\briefsize}{\small}
+  \newtcolorbox{textbox}[2]{tbbase,colback=#1!10!white,colframe=#1,
+    attach boxed title to top left={yshift=-2.2mm,xshift=4mm},boxed title style={colback=#1,arc=2pt,boxrule=0pt},title={#2}}
+\else
+  \newcommand{\srcsize}{\large}
+  \newcommand{\meansize}{\normalsize}
+  \newcommand{\briefsize}{\small}
+  \newtcolorbox{textbox}[2]{tbbase,colback=#1!10!white,colframe=#1,halign=center,
+    attach boxed title to top right={yshift=-2.2mm,xshift=-4mm},boxed title style={colback=#1,arc=2pt,boxrule=0pt},title={#2}}
+\fi
+\newcommand{\Meaning}[1]{\par\vspace{2pt}{\meansize\color{ink!85}\textit{#1}\par}}
+
+% ---------- brief box ----------
+\newtcolorbox{briefbox}{enhanced,colback=softgreen,colframe=deepgreen,boxrule=0pt,leftrule=3pt,rightrule=3pt,
+  arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,coltitle=deepgreen,colbacktitle=softgreen,
+  title={\lbl{الفكرة باختصار}{The idea in brief}}}
+\newcommand{\briefitems}[1]{\begin{briefbox}\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=0pt]#1\end{itemize}\end{briefbox}}
+
+% ---------- URLs ----------
+\def\fullurlar{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/islamicThoughts_ar.pdf}
+\def\fullurlen{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/islamicThoughts_en.pdf}
+\def\famurlar{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/familyStories_ar.pdf}
+\def\famurlen{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/familyStories_en.pdf}
+\def\siteurlar{https://ahmedaaahussein.github.io/islamicThoughtsRepo/}
+\def\siteurlen{https://ahmedaaahussein.github.io/islamicThoughtsRepo/en/}
+\def\hujurlar{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/onePagers/4_surahAlHujurat_ar.pdf}
+\def\hujurlen{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/onePagers/4_surahAlHujurat_en.pdf}
+\newcommand{\showurl}[1]{\texttt{\expandafter\detokenize\expandafter{#1}}}
+
+% ---------- header / footer ----------
+\newcommand{\surahhead}[2]{% {title}{subtitle}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[deepgreen] ([yshift=-0.80cm]current page.north west) rectangle ([yshift=-0.85cm]current page.north east);
+    \fill[gold] ([yshift=-0.85cm]current page.north west) rectangle ([yshift=-0.93cm]current page.north east);
+    \ifEN
+    \node[deepgreen,font=\small\bfseries,anchor=west] at ([xshift=1.5cm,yshift=-0.43cm]current page.north west) {Islamic Reflections};
+    \node[gold!90!black,font=\small\bfseries,anchor=east] at ([xshift=-1.5cm,yshift=-0.43cm]current page.north east) {Surah Guide · 49:6, 9–13};
+    \else
+    \node[deepgreen,font=\small\bfseries,anchor=east] at ([xshift=-1.5cm,yshift=-0.43cm]current page.north east) {\RL{خواطر إسلامية}};
+    \node[gold!90!black,font=\small\bfseries,anchor=west] at ([xshift=1.5cm,yshift=-0.43cm]current page.north west) {\RL{خلاصة سورة · الحجرات (6، 9–13)}};
+    \fi
+  \end{tikzpicture}\par\vspace{-0.6\baselineskip}%
+  {\fontsize{23}{28}\selectfont\bfseries\color{deepgreen}#1\par}
+  \vspace{1pt}
+  {\large\color{ink!70}#2\par}
+  \vspace{4pt}{\color{gold}\hrule height 1pt\relax}}
+
+\newcommand{\surahfoot}{%
+  \vspace*{0pt plus 1fill}
+  {\color{gold}\hrule height 0.6pt\relax}\vspace{4pt}
+  {\centering\small
+  \lbl{صفحة مختصرة لآيات الأخلاق في سورة الحجرات (الآيات 6 و 9–13) · برواية حفص عن عاصم · للتدبّر لا للفتوى}{One-page guide to the moral verses of Surah Al-Hujurat (49:6 \& 49:9–13) · Hafs text · Personal reflection, not a fatwa}\par\vspace{1pt}
+  \ifEN
+  {\scriptsize\href{\siteurlen}{\showurl\siteurlen}}\par
+  {\footnotesize\href{\hujurlar}{Arabic edition of this page} · \href{\fullurlen}{Islamic Reflections book} · \href{\famurlen}{Kids \& families booklet}}\par
+  \else
+  {\scriptsize\EN{\href{\siteurlar}{\showurl\siteurlar}}}\par
+  {\footnotesize\href{\hujurlen}{النسخة الإنجليزية لهذه الصفحة} · \href{\fullurlar}{كتاب خواطر إسلامية} · \href{\famurlar}{كتيّب القصص المبسّط}}\par
+  \fi
+  \vspace{2pt}{\scriptsize\color{ink!65}\lbl{ملك عام \textenglish{(CC0)}: انسخه وانشره وترجمه بلا قيد · ملاحظاتك:}{Public domain (CC0): copy, share and translate freely · Feedback:}
+  \EN{\href{https://github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}{\texttt{github.com/ahmedaaahussein/islamicThoughtsRepo/discussions}}}\par}}}
+
+\newcommand{\teaser}[1]{{\centering\small\color{deepgreen}\bfseries #1\par}\vspace{2pt}}
+\newcommand{\gap}[1]{\vspace{#1 plus 1fill}}
+
+% ---------- five-pillar moral map ----------
+\newcommand{\DiagHujuratMap}{%
+\begin{LTR}
+\ifEN
+  \def\xOne{4.225}\def\xTwo{13.175}
+  \def\xLOne{0.0}\def\xROne{8.45}\def\xLTwo{8.95}\def\xRTwo{17.4}
+  \def\bOff{-3.72}\def\iOff{3.62}
+  \def\cA{2.9}\def\cB{8.7}\def\cC{14.5}
+\else
+  \def\xOne{13.175}\def\xTwo{4.225}
+  \def\xLOne{8.95}\def\xROne{17.4}\def\xLTwo{0.0}\def\xRTwo{8.45}
+  \def\bOff{3.72}\def\iOff{-3.62}
+  \def\cA{14.5}\def\cB{8.7}\def\cC{2.9}
+\fi
+\begin{tikzpicture}[
+  line join=round,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  badge/.style={circle,fill=##1,text=white,font=\small\bfseries,minimum size=0.58cm,inner sep=0,drop shadow={opacity=0.2}},
+  subpill/.style={rounded corners=3pt,draw=##1!45,fill=white,line width=0.6pt,text width=7.65cm,minimum height=1.00cm,align=center,inner sep=3pt},
+  charrow/.style={-{Latex[length=2mm]},line width=1.1pt,rose!80}
+]
+  % ---------- CARD 1: Verify News [49:6] ----------
+  \fill[softslate,rounded corners=6pt] (\xLOne,9.10) rectangle (\xROne,12.65);
+  \draw[slate,line width=0.95pt,rounded corners=6pt] (\xLOne,9.10) rectangle (\xROne,12.65);
+  \node[badge=slate] at ({\xOne+\bOff},12.22) {1};
+  % icon: magnifying glass with checkmark
+  \begin{scope}[shift={({\xOne+\iOff},12.20)},scale=0.60]
+    \draw[slate,line width=1.4pt,fill=white] (-0.08,0.12) circle (0.32);
+    \draw[slate,line width=2.0pt,line cap=round] (0.15,-0.12) -- (0.44,-0.41);
+    \draw[slate!75,line width=1.0pt,line cap=round] (-0.21,0.12) -- (-0.11,0.02) -- (0.09,0.23);
+  \end{scope}
+  \node[font=\bfseries\normalsize,text=slate!90!black,align=center] at (\xOne,12.26) {\lbl{تبيّن من الأخبار}{Verify News First}};
+  \node[font=\scriptsize,text=ink!65,align=center] at (\xOne,11.82) {\lbl{[الحجرات: 6] — حماية الحقيقة والناس}{[Al-Hujurat 49:6] — Guarding truth \& people}};
+  \draw[slate!30,line width=0.5pt] ({\xLOne+0.35},11.55) -- ({\xROne-0.35},11.55);
+  \node[rounded corners=3pt,fill=white,draw=slate!45,line width=0.6pt,inner xsep=9pt,inner ysep=3pt,font=\small\bfseries,text=slate!90!black]
+    at (\xOne,11.02) {\lbl{«فَتَبَيَّنُوا»}{\RL{«فَتَبَيَّنُوا»} · \emph{Verify!}}};
+  \node[text width=7.7cm,align=center,font=\footnotesize,text=ink] at (\xOne,9.90) {%
+    \lbl{تحقّق من الخبر قبل التصديق أو الحكم أو النقل؛\\فالتسرّع يُصيب الأبرياء بجهالةٍ ويورث الندم.}{Check news and rumors before believing, acting, or sharing —\\rushing harms innocent people and ends in regret.}};
+
+  % ---------- CARD 2: Brotherhood & Just Peace [49:9-10] ----------
+  \fill[softgreen,rounded corners=6pt] (\xLTwo,9.10) rectangle (\xRTwo,12.65);
+  \draw[deepgreen,line width=0.95pt,rounded corners=6pt] (\xLTwo,9.10) rectangle (\xRTwo,12.65);
+  \node[badge=deepgreen] at ({\xTwo+\bOff},12.22) {2};
+  % icon: balanced scales of justice
+  \begin{scope}[shift={({\xTwo+\iOff},12.17)},scale=0.56]
+    \draw[deepgreen,line width=1.2pt] (0,-0.40) -- (0,0.38);
+    \draw[deepgreen,line width=1.3pt,line cap=round] (-0.28,-0.40) -- (0.28,-0.40);
+    \draw[gold,line width=1.4pt,line cap=round] (-0.52,0.22) -- (0.52,0.22);
+    \draw[deepgreen!80,line width=0.8pt] (-0.46,0.22) -- (-0.60,-0.08) -- (-0.32,-0.08) -- cycle;
+    \draw[deepgreen!80,line width=0.8pt] (0.46,0.22) -- (0.32,-0.08) -- (0.60,-0.08) -- cycle;
+    \fill[gold] (0,0.38) circle (0.08);
+  \end{scope}
+  \node[font=\bfseries\normalsize,text=deepgreen,align=center] at (\xTwo,12.26) {\lbl{الأخوّة والإصلاح بالعدل}{Brotherhood \& Just Peace}};
+  \node[font=\scriptsize,text=ink!65,align=center] at (\xTwo,11.82) {\lbl{[الحجرات: 9–10] — إنهاء النزاع بالإنصاف}{[Al-Hujurat 49:9–10] — Ending conflict fairly}};
+  \draw[deepgreen!30,line width=0.5pt] ({\xLTwo+0.35},11.55) -- ({\xRTwo-0.35},11.55);
+  \node[rounded corners=3pt,fill=white,draw=deepgreen!45,line width=0.6pt,inner xsep=9pt,inner ysep=3pt,font=\small\bfseries,text=deepgreen]
+    at (\xTwo,11.02) {\lbl{«إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا»}{\RL{«إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ»} · \emph{Believers are brothers}}};
+  \node[text width=7.7cm,align=center,font=\footnotesize,text=ink] at (\xTwo,9.90) {%
+    \lbl{أصلِح بين المتخاصمين بالعدل والقسط، وردَّ البغي\\إلى أمر الله؛ فالإصلاح والتقوى سبيل الرحمة.}{Reconcile conflicting sides with justice and fairness,\\check aggression until it returns to right, and seek Allah's mercy.}};
+
+  % ---------- CARD 3: Guard Dignity in Public [49:11] ----------
+  \fill[softgold,rounded corners=6pt] (\xLOne,3.05) rectangle (\xROne,8.70);
+  \draw[gold,line width=0.95pt,rounded corners=6pt] (\xLOne,3.05) rectangle (\xROne,8.70);
+  \node[badge=gold] at ({\xOne+\bOff},8.27) {3};
+  % icon: simple double-bordered shield (dignity)
+  \begin{scope}[shift={({\xOne+\iOff},8.26)},scale=0.56]
+    \draw[gold!90!black,line width=1.3pt,fill=white] (0,0.42) -- (0.38,0.26) -- (0.32,-0.16) .. controls (0.20,-0.36) .. (0,-0.46) .. controls (-0.20,-0.36) .. (-0.32,-0.16) -- (-0.38,0.26) -- cycle;
+    \draw[gold!70,line width=0.85pt,fill=softgold] (0,0.27) -- (0.24,0.16) -- (0.20,-0.12) .. controls (0.12,-0.25) .. (0,-0.32) .. controls (-0.12,-0.25) .. (-0.20,-0.12) -- (-0.24,0.16) -- cycle;
+  \end{scope}
+  \node[font=\bfseries\normalsize,text=gold!75!black,align=center] at (\xOne,8.31) {\lbl{احفظ الكرامة في العلن}{Guard Dignity in Public}};
+  \node[font=\scriptsize,text=ink!65,align=center] at (\xOne,7.87) {\lbl{[الحجرات: 11] — ثلاثة مناهٍ ظاهرة باللسان}{[Al-Hujurat 49:11] — Three public harms of speech}};
+  \draw[gold!35,line width=0.5pt] ({\xLOne+0.35},7.60) -- ({\xROne-0.35},7.60);
+  \node[subpill=gold] (p1) at (\xOne,6.82) {%
+    {\footnotesize\lbl{\textbf{\color{gold!75!black}1. لا سخرية} {\scriptsize\color{ink!85}«لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ»}}{\textbf{\color{gold!75!black}1. No mocking} {\scriptsize\color{ink!85}(\RL{لَا يَسْخَرْ})}}}\\[0.5pt]%
+    {\scriptsize\color{ink!80}\lbl{عسى أن يكون المسخور منه خيراً من الساخر (رجالاً ونساءً)}{They may be better than you (men or women)}}};
+  \node[subpill=gold] (p2) at (\xOne,5.32) {%
+    {\footnotesize\lbl{\textbf{\color{gold!75!black}2. لا لمز ولا طعن} {\scriptsize\color{ink!85}«وَلَا تَلْمِزُوا أَنْفُسَكُمْ»}}{\textbf{\color{gold!75!black}2. No fault-finding} {\scriptsize\color{ink!85}(\RL{وَلَا تَلْمِزُوا أَنْفُسَكُمْ})}}}\\[0.5pt]%
+    {\scriptsize\color{ink!80}\lbl{سمّاه الله لمزاً لأنفسكم؛ لأن أذى أخيك أذى لك ولمجتمعك}{“Defaming yourselves” — hurting others hurts you}}};
+  \node[subpill=gold] (p3) at (\xOne,3.82) {%
+    {\footnotesize\lbl{\textbf{\color{gold!75!black}3. لا تنابز بالألقاب} {\scriptsize\color{ink!85}«وَلَا تَنَابَزُوا بِالْأَلْقَابِ»}}{\textbf{\color{gold!75!black}3. No hurtful nicknames} {\scriptsize\color{ink!85}(\RL{وَلَا تَنَابَزُوا})}}}\\[0.5pt]%
+    {\scriptsize\color{ink!80}\lbl{بئس الوصف القبيح بعد الإيمان، ومن لم يتب فقد ظلم نفسه}{Drop demeaning labels after faith, and repent from harm}}};
+
+  % ---------- CARD 4: Guard Hearts & Privacy [49:12] ----------
+  \fill[softrose,rounded corners=6pt] (\xLTwo,3.05) rectangle (\xRTwo,8.70);
+  \draw[rose,line width=0.95pt,rounded corners=6pt] (\xLTwo,3.05) rectangle (\xRTwo,8.70);
+  \node[badge=rose] at ({\xTwo+\bOff},8.27) {4};
+  % icon: heart
+  \begin{scope}[shift={({\xTwo+\iOff},8.25)},scale=0.55]
+    \draw[rose,line width=1.3pt,fill=white] (0,-0.36) .. controls (-0.48,-0.04) and (-0.52,0.34) .. (-0.22,0.38) .. controls (-0.06,0.40) and (0,0.24) .. (0,0.18) .. controls (0,0.24) and (0.06,0.40) .. (0.22,0.38) .. controls (0.52,0.34) and (0.48,-0.04) .. (0,-0.36) -- cycle;
+  \end{scope}
+  \node[font=\bfseries\normalsize,text=rose,align=center] at (\xTwo,8.31) {\lbl{احفظ القلوب والخصوصية}{Guard Hearts \& Privacy}};
+  \node[font=\scriptsize,text=ink!65,align=center] at (\xTwo,7.87) {\lbl{[الحجرات: 12] — ثلاثة مناهٍ خفيّة متسلسلة}{[Al-Hujurat 49:12] — Three hidden harms (a chain)}};
+  \draw[rose!35,line width=0.5pt] ({\xLTwo+0.35},7.60) -- ({\xRTwo-0.35},7.60);
+  \node[subpill=rose] (h1) at (\xTwo,6.84) {%
+    {\footnotesize\lbl{\textbf{\color{rose}1. اجتنب سوء الظنّ} {\scriptsize\color{ink!85}«اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ»}}{\textbf{\color{rose}1. Avoid bad suspicion} {\scriptsize\color{ink!85}(\RL{الظَّنِّ})}}}\\[0.5pt]%
+    {\scriptsize\color{ink!80}\lbl{يبدأ في القلب: إنّ بعض الظنّ إثم — فلا تحكم بالشك}{Starts in the heart: some suspicion is sin}}};
+  \node[subpill=rose] (h2) at (\xTwo,5.32) {%
+    {\footnotesize\lbl{\textbf{\color{rose}2. لا تتجسّس} {\scriptsize\color{ink!85}«وَلَا تَجَسَّسُوا»}}{\textbf{\color{rose}2. Do not spy} {\scriptsize\color{ink!85}(\RL{وَلَا تَجَسَّسُوا})}}}\\[0.5pt]%
+    {\scriptsize\color{ink!80}\lbl{سوء الظنّ يجرّ للتفتيش؛ فاحترم الخصوصية ولا تتّبع العورات}{Suspicion drives prying — never hunt for private faults}}};
+  \node[subpill=rose] (h3) at (\xTwo,3.80) {%
+    {\footnotesize\lbl{\textbf{\color{rose}3. لا تغتب} {\scriptsize\color{ink!85}«وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا»}}{\textbf{\color{rose}3. Do not backbite} {\scriptsize\color{ink!85}(\RL{وَلَا يَغْتَبْ})}}}\\[0.5pt]%
+    {\scriptsize\color{ink!80}\lbl{شبّهه الله بأكل لحم أخيك ميتاً — وباب التوبة مفتوح}{Like eating a dead brother's flesh — so repent}}};
+  \draw[charrow] (h1.south) -- (h2.north);
+  \draw[charrow] (h2.south) -- (h3.north);
+
+  % ---------- BAND 3: Foundation Banner [49:13] ----------
+  \fill[softgreen,rounded corners=6pt] (0,-0.40) rectangle (17.4,2.68);
+  \draw[deepgreen,line width=1.1pt,rounded corners=6pt] (0,-0.40) rectangle (17.4,2.68);
+  \draw[gold,line width=0.6pt,rounded corners=4.5pt] (0.12,-0.28) rectangle (17.28,2.56);
+  \node[badge=deepgreen,draw=gold,line width=1pt] at ({\ifEN 0.62\else 16.78\fi},2.16) {5};
+  \node[font=\bfseries\small,text=deepgreen,align=center] at ({\ifEN 9.05\else 8.35\fi},2.17) {%
+    \lbl{الأصل الواحد وميزان الكرامة الحقيقي — خطابٌ للناس جميعاً [الحجرات: 13]}{One Human Family \& The True Scale of Honor — To All Mankind [49:13]}};
+  \draw[gold!65,line width=0.5pt] (0.55,1.76) -- (16.85,1.76);
+  \draw[gold!50,line width=0.5pt] (5.8,-0.08) -- (5.8,1.60);
+  \draw[gold!50,line width=0.5pt] (11.6,-0.08) -- (11.6,1.60);
+  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cA,1.66) {%
+    {\bfseries\color{deepgreen}\lbl{أصلٌ إنسانيّ واحد}{One Shared Origin}}\\[0.5pt]%
+    \lbl{«مِنْ ذَكَرٍ وَأُنْثَىٰ»\\لا فضل لنسبٍ أو لونٍ أو قبيلة}{\RL{«مِنْ ذَكَرٍ وَأُنْثَىٰ»}\\No lineage or race is superior}};
+  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cB,1.66) {%
+    {\bfseries\color{deepgreen}\lbl{التنوّع للتعارف لا التفاخر}{Diversity to Know One Another}}\\[0.5pt]%
+    \lbl{«شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا»\\لنتعاون ونفهم بعضنا لا لنتعالى}{\RL{«لِتَعَارَفُوا»}\\Nations exist to connect, not boast}};
+  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cC,1.66) {%
+    {\bfseries\color{deepgreen}\lbl{ميزان الشرف: التقوى وحدها}{True Honor = Taqwa Alone}}\\[0.5pt]%
+    \lbl{«إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ»\\والله وحده العليم بالقلوب}{\RL{«أَتْقَاكُمْ»}\\Only Allah truly knows every heart}};
+\end{tikzpicture}
+\end{LTR}}
+
+\newcommand{\BriefHujurat}{\briefitems{
+  \item \lbl{\textbf{احفظ روابط المجتمع:} تثبّت من الأخبار قبل الحكم أو النقل \mbox{[الحجرات: 6]}، وأصلِح بين المتخاصمين بالعدل فالمؤمنون إخوة \mbox{[الحجرات: 9–10]}.}{\textbf{Protect community bonds:} verify news before reacting or sharing [Al-Hujurat 49:6], and reconcile conflicts with fairness because believers are brothers [Al-Hujurat 49:9–10].}
+  \item \lbl{\textbf{أوقف ستة أمراضٍ تهدم الأخوّة:} ثلاثةٌ ظاهرة (السخرية، اللمز، الألقاب المؤذية) \mbox{[الحجرات: 11]}، وثلاثةٌ خفيّة متسلسلة (\mbox{سوء الظنّ $\leftarrow$ التجسّس $\leftarrow$ الغيبة}) \mbox{[الحجرات: 12]}.}{\textbf{Stop six harms that break brotherhood:} three in public — mocking, fault-finding, and hurtful nicknames [Al-Hujurat 49:11] — and three hidden in a chain — suspicion $\rightarrow$ spying $\rightarrow$ backbiting [Al-Hujurat 49:12].}
+  \item \lbl{\textbf{الجذر والعلاج (تأمّلٌ شخصي، لا فتوى):} الكِبر أصلُ هذه الآفات كلها؛ فتذكّر أننا من أصلٍ واحد، وخُلقنا شعوباً للتعارف، وميزان الكرامة عند الله التقوى وحدها \mbox{[الحجرات: 13]}.}{\textbf{The root cure (personal reflection, not a fatwa):} pride feeds all these harms; remember we share one origin, were made diverse to know one another, and are weighed with Allah by \emph{taqwa} alone [Al-Hujurat 49:13].}}}
+
+\begin{document}
+\surahhead{\lbl{أخلاق سورة الحجرات}{The Ethics of Surah Al-Hujurat}}{\lbl{خريطة مبسّطة لحفظ الحقيقة والأخوّة والكرامة والقلوب · الآيات 6 و 9–13}{a simple map for protecting truth, peace, dignity, and hearts · verses 49:6 \& 49:9–13}}
+\gap{2pt}
+\begin{textbox}{deepgreen}{\lbl{[الحجرات: 13] — الأصل الواحد وميزان الكرامة}{Al-Hujurat 49:13 — one human family and the true scale of honor}}
+\ifEN\QB{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}
+\Meaning{“O mankind, We created you from a male and a female, and made you into nations and tribes so that you may know one another. Indeed, the most noble of you with Allah is the most righteous of you. Indeed, Allah is All-Knowing, All-Aware.”}
+\else{\Q{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}\par}\fi
+\end{textbox}
+\gap{2pt}
+\teaser{\lbl{تُرسم آيات الأخلاق في سورة الحجرات (6 و 9–13) خريطةً عمليةً لمجتمعٍ سليمٍ في خمس ركائز}{The moral verses of Surah Al-Hujurat (49:6 \& 49:9–13) lay out a practical five-part map for a healthy community}}
+{\centering\ifEN\fit[17.4cm]{0.95\linewidth}{\DiagHujuratMap}\else\fit[17.4cm]{0.92\linewidth}{\DiagHujuratMap}\fi\par}
+\gap{3pt}
+{\briefsize\BriefHujurat}
+\surahfoot
+\end{document}

@@ -1,4 +1,4 @@
-# Builds the full books, the six one-pagers and their share images into .\pdf
+# Builds the full books, the one-pagers and their share images into .\pdf
 # Needs XeLaTeX (MiKTeX or TeX Live) with the Amiri, Amiri Quran and TeX Gyre Pagella fonts,
 # and Python with PyMuPDF for the share images.
 # 'Continue': MiKTeX prints harmless notices on stderr; a failed build still shows up as a missing PDF in Copy-Item.
@@ -31,10 +31,23 @@ try {
         }
     }
     Remove-Item *.aux, *.log, *.out, *.toc, *.pdf -ErrorAction SilentlyContinue
-
-    # share images (PNG) of the one-pagers, for WhatsApp / social media
-    Get-ChildItem (Join-Path $out 'onePagers\*.pdf') | ForEach-Object {
-        python -c "import pymupdf,sys; d=pymupdf.open(sys.argv[1]); d[0].get_pixmap(dpi=170).save(sys.argv[2])" $_.FullName (Join-Path $out ('share\' + $_.BaseName + '.png'))
-    }
 } finally { Pop-Location }
+
+$hujSrc = Join-Path $root 'notes\2026-12_surahAlHujurat'
+Push-Location $hujSrc
+try {
+    Remove-Item *.aux, *.log, *.out, *.toc, *.pdf -ErrorAction SilentlyContinue
+    foreach ($l in 'ar', 'en') {
+        $job = "surahAlHujurat_$l"
+        # twice: the header bar uses "remember picture"
+        1..2 | ForEach-Object { xelatex -interaction=nonstopmode "-jobname=$job" "\def\lang{$l}\input{surahAlHujurat}" | Out-Null }
+        Copy-Item "$job.pdf" (Join-Path $out "onePagers\4_surahAlHujurat_$l.pdf") -Force
+    }
+    Remove-Item *.aux, *.log, *.out, *.toc, *.pdf -ErrorAction SilentlyContinue
+} finally { Pop-Location }
+
+# share images (PNG) of the one-pagers, for WhatsApp / social media
+Get-ChildItem (Join-Path $out 'onePagers\*.pdf') | ForEach-Object {
+    python -c "import pymupdf,sys; d=pymupdf.open(sys.argv[1]); d[0].get_pixmap(dpi=170).save(sys.argv[2])" $_.FullName (Join-Path $out ('share\' + $_.BaseName + '.png'))
+}
 Write-Host "PDFs written to $out"
