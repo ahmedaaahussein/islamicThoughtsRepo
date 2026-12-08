@@ -15,6 +15,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 NOTES = "notes/2026-11_threeNotebookPages"
+HUJURAT = "notes/2026-12_surahAlHujurat/surahAlHujurat.tex"
+HUJURAT_PDFS = ["pdf/onePagers/4_surahAlHujurat_ar.pdf", "pdf/onePagers/4_surahAlHujurat_en.pdf"]
 BOOKS = {"ar": "pdf/islamicThoughts_ar.pdf", "en": "pdf/islamicThoughts_en.pdf"}
 FAMILY = {"ar": "pdf/familyStories_ar.pdf", "en": "pdf/familyStories_en.pdf"}
 NAMES = ["أحمد حسين", "Ahmed Hussein"]
@@ -48,8 +50,8 @@ text_files = [p for p in tracked if p.endswith((".tex", ".html", ".md", ".css", 
 
 # B7: one-pagers are one page; both books exist and open
 one_pagers = sorted(glob.glob("pdf/onePagers/*.pdf"))
-if len(one_pagers) != 6:
-    fail("B7", f"expected 6 one-pagers, found {len(one_pagers)}")
+if len(one_pagers) != 8:
+    fail("B7", f"expected 8 one-pagers, found {len(one_pagers)}")
 for p in one_pagers:
     n = pymupdf.open(p).page_count
     if n != 1:
@@ -123,16 +125,18 @@ if len(tags) > 1:
     warn("A5", f"landing pages use different version tags: {sorted(tags)}")
 
 # B12: committed source changes come with their rebuilt, committed PDFs
-dirty = [l[3:] for l in git("status", "--porcelain").splitlines() if l[3:].startswith(("pdf/", NOTES))]
+dirty = [l[3:] for l in git("status", "--porcelain").splitlines() if l[3:].startswith(("pdf/", "notes/"))]
 for p in dirty:
     fail("B12", f"not committed: {p}")
 changed = set(p for p in git("diff", "--name-only", "origin/main...HEAD").splitlines() if p)
+book_one_pagers = [p for p in one_pagers if p.replace("\\", "/") not in HUJURAT_PDFS]
 needs = {
     f"{NOTES}/threeNotebookPages.tex": [BOOKS["ar"]],
     f"{NOTES}/threeNotebookPages_en.tex": [BOOKS["en"]],
-    f"{NOTES}/onePager.tex": [p for p in one_pagers],
+    f"{NOTES}/onePager.tex": book_one_pagers,
     f"{NOTES}/familyStories.tex": list(FAMILY.values()),
-    f"{NOTES}/illustrations.tex": list(BOOKS.values()) + list(FAMILY.values()) + one_pagers,
+    f"{NOTES}/illustrations.tex": list(BOOKS.values()) + list(FAMILY.values()) + book_one_pagers,
+    HUJURAT: HUJURAT_PDFS,
 }
 for src, outs in needs.items():
     if src in changed:
