@@ -1,7 +1,9 @@
 % =====================================================================
 %  surahAlHujurat.tex — one A4 page, Arabic or English.
 %  Focuses on the moral & social-ethics verses of Surah Al-Hujurat
-%  (49:6 and 49:9–13). Build with (run twice for header remember picture):
+%  (49:6 and 49:9–13) with six illustrated story panels.
+%  People in the drawings are faceless; prophets are never drawn.
+%  Build with (run twice for header remember picture):
 %    xelatex -jobname=surahAlHujurat_ar "\def\lang{ar}\input{surahAlHujurat}"
 %    xelatex -jobname=surahAlHujurat_en "\def\lang{en}\input{surahAlHujurat}"
 %  Each build must give EXACTLY one A4 page.
@@ -19,8 +21,20 @@
 \definecolor{softrose}{HTML}{FBF2F2}
 \definecolor{slate}{HTML}{3D5A80}
 \definecolor{softslate}{HTML}{F2F5FA}
+% scenery colors (matching illustrations.tex)
+\definecolor{sand}{HTML}{F2E6C4}
+\definecolor{sanddark}{HTML}{E4D2A6}
+\definecolor{earth}{HTML}{B8977A}
+\definecolor{skytop}{HTML}{DCEBF6}
+\definecolor{skybot}{HTML}{FBF8F1}
+\definecolor{leaf}{HTML}{4E8A4B}
+\definecolor{grass}{HTML}{D6E8C7}
+\definecolor{sun}{HTML}{F2C14E}
+\definecolor{skin}{HTML}{C8996B}
+\definecolor{water}{HTML}{A9CCE6}
+
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,shadows}
+\usetikzlibrary{arrows.meta,calc,shapes.symbols,shapes.callouts,decorations.markings,decorations.pathmorphing,shadows}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{graphicx}
@@ -63,19 +77,19 @@
 
 % NB: English branch is ungrouped so \\ works inside align=center TikZ nodes
 \newcommand{\lbl}[2]{\ifEN #2\else\RL{#1}\fi}
-\newcommand{\fit}[3][17.4cm]{\resizebox{#2}{!}{\begin{minipage}{#1}\centering\begin{LTR}#3\end{LTR}\end{minipage}}}
+\newcommand{\fit}[3][25.2cm]{\resizebox{#2}{!}{\begin{minipage}{#1}\centering\begin{LTR}#3\end{LTR}\end{minipage}}}
 
-% ---------- source box ----------
-\tcbset{tbbase/.style={enhanced,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=7pt,bottom=5pt,
-  before skip=7pt,after skip=5pt,fonttitle=\small\bfseries,coltitle=white,fontupper=\srcsize}}
+% ---------- source boxes ----------
+\tcbset{tbbase/.style={enhanced,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=4pt,
+  before skip=6pt,after skip=4pt,fonttitle=\small\bfseries,coltitle=white,fontupper=\srcsize}}
 \ifEN
-  \newcommand{\srcsize}{\Large\linespread{1.25}\selectfont}
+  \newcommand{\srcsize}{\Large\linespread{1.22}\selectfont}
   \newcommand{\meansize}{\small}
   \newcommand{\briefsize}{\small}
   \newtcolorbox{textbox}[2]{tbbase,colback=#1!10!white,colframe=#1,
     attach boxed title to top left={yshift=-2.2mm,xshift=4mm},boxed title style={colback=#1,arc=2pt,boxrule=0pt},title={#2}}
 \else
-  \newcommand{\srcsize}{\large\linespread{1.25}\selectfont}
+  \newcommand{\srcsize}{\large\linespread{1.24}\selectfont}
   \newcommand{\meansize}{\normalsize}
   \newcommand{\briefsize}{\small}
   \newtcolorbox{textbox}[2]{tbbase,colback=#1!10!white,colframe=#1,halign=center,
@@ -136,132 +150,284 @@
 \newcommand{\teaser}[1]{{\centering\small\color{deepgreen}\bfseries #1\par}\vspace{2pt}}
 \newcommand{\gap}[1]{\vspace{#1 plus 1fill}}
 
-% ---------- five-pillar moral map ----------
-\newcommand{\DiagHujuratMap}{%
-\begin{LTR}
-\ifEN
-  \def\xOne{4.225}\def\xTwo{13.175}
-  \def\xLOne{0.0}\def\xROne{8.45}\def\xLTwo{8.95}\def\xRTwo{17.4}
-  \def\bOff{-3.72}\def\iOff{3.62}
-  \def\cA{2.9}\def\cB{8.7}\def\cC{14.5}
-\else
-  \def\xOne{13.175}\def\xTwo{4.225}
-  \def\xLOne{8.95}\def\xROne{17.4}\def\xLTwo{0.0}\def\xRTwo{8.45}
-  \def\bOff{3.72}\def\iOff{-3.62}
-  \def\cA{14.5}\def\cB{8.7}\def\cC{2.9}
-\fi
-\begin{tikzpicture}[
-  line join=round,
-  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  badge/.style={circle,fill=##1,text=white,font=\small\bfseries,minimum size=0.58cm,inner sep=0,drop shadow={opacity=0.2}},
-  subpill/.style={rounded corners=3pt,draw=##1!45,fill=white,line width=0.6pt,text width=7.65cm,minimum height=1.00cm,align=center,inner sep=3pt},
-  charrow/.style={-{Latex[length=2mm]},line width=1.1pt,rose!80}
-]
-  % ---------- CARD 1: Verify News [49:6] ----------
-  \fill[softslate,rounded corners=6pt] (\xLOne,9.10) rectangle (\xROne,12.65);
-  \draw[slate,line width=0.95pt,rounded corners=6pt] (\xLOne,9.10) rectangle (\xROne,12.65);
-  \node[badge=slate] at ({\xOne+\bOff},12.22) {1};
-  % icon: magnifying glass with checkmark
-  \begin{scope}[shift={({\xOne+\iOff},12.20)},scale=0.60]
-    \draw[slate,line width=1.4pt,fill=white] (-0.08,0.12) circle (0.32);
-    \draw[slate,line width=2.0pt,line cap=round] (0.15,-0.12) -- (0.44,-0.41);
-    \draw[slate!75,line width=1.0pt,line cap=round] (-0.21,0.12) -- (-0.11,0.02) -- (0.09,0.23);
+% =====================================================================
+%  Illustrated panel helpers (matching illustrations.tex art style)
+%  All people are faceless; scenes mirror LTR/RTL automatically.
+% =====================================================================
+\def\panelstrip{1.35}
+\newenvironment{storypanel}[4]{% {width}{height}{number}{caption}
+  \def\pw{#1}\def\ph{#2}\def\pnum{#3}\def\pcap{#4}%
+  \ifEN\def\badgex{0.45}\else\edef\badgex{\pw-0.45}\fi
+  \begin{tikzpicture}[line join=round,baseline=0pt,
+    every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+  \begin{scope}
+  \clip[rounded corners=6pt] (0,0) rectangle (\pw,\ph);
+  \shade[top color=skytop,bottom color=skybot] (0,\panelstrip) rectangle (\pw,\ph);
+  \ifEN\begin{scope}[xscale=-1,xshift=-\pw cm]\else\begin{scope}\fi
+}{%
   \end{scope}
-  \node[font=\bfseries\normalsize,text=slate!90!black,align=center] at (\xOne,12.26) {\lbl{تبيّن من الأخبار}{Verify News First}};
-  \node[font=\scriptsize,text=ink!65,align=center] at (\xOne,11.82) {\lbl{[الحجرات: 6] — حماية الحقيقة والناس}{[Al-Hujurat 49:6] — Guarding truth \& people}};
-  \draw[slate!30,line width=0.5pt] ({\xLOne+0.35},11.55) -- ({\xROne-0.35},11.55);
-  \node[rounded corners=3pt,fill=white,draw=slate!45,line width=0.6pt,inner xsep=9pt,inner ysep=3pt,font=\small\bfseries,text=slate!90!black]
-    at (\xOne,11.02) {\lbl{«فَتَبَيَّنُوا»}{\RL{«فَتَبَيَّنُوا»} · \emph{Verify!}}};
-  \node[text width=7.7cm,align=center,font=\footnotesize,text=ink] at (\xOne,9.90) {%
-    \lbl{تحقّق من الخبر قبل التصديق أو الحكم أو النقل؛\\فالتسرّع يُصيب الأبرياء بجهالةٍ ويورث الندم.}{Check news and rumors before believing, acting, or sharing —\\rushing harms innocent people and ends in regret.}};
-
-  % ---------- CARD 2: Brotherhood & Just Peace [49:9-10] ----------
-  \fill[softgreen,rounded corners=6pt] (\xLTwo,9.10) rectangle (\xRTwo,12.65);
-  \draw[deepgreen,line width=0.95pt,rounded corners=6pt] (\xLTwo,9.10) rectangle (\xRTwo,12.65);
-  \node[badge=deepgreen] at ({\xTwo+\bOff},12.22) {2};
-  % icon: balanced scales of justice
-  \begin{scope}[shift={({\xTwo+\iOff},12.17)},scale=0.56]
-    \draw[deepgreen,line width=1.2pt] (0,-0.40) -- (0,0.38);
-    \draw[deepgreen,line width=1.3pt,line cap=round] (-0.28,-0.40) -- (0.28,-0.40);
-    \draw[gold,line width=1.4pt,line cap=round] (-0.52,0.22) -- (0.52,0.22);
-    \draw[deepgreen!80,line width=0.8pt] (-0.46,0.22) -- (-0.60,-0.08) -- (-0.32,-0.08) -- cycle;
-    \draw[deepgreen!80,line width=0.8pt] (0.46,0.22) -- (0.32,-0.08) -- (0.60,-0.08) -- cycle;
-    \fill[gold] (0,0.38) circle (0.08);
   \end{scope}
-  \node[font=\bfseries\normalsize,text=deepgreen,align=center] at (\xTwo,12.26) {\lbl{الأخوّة والإصلاح بالعدل}{Brotherhood \& Just Peace}};
-  \node[font=\scriptsize,text=ink!65,align=center] at (\xTwo,11.82) {\lbl{[الحجرات: 9–10] — إنهاء النزاع بالإنصاف}{[Al-Hujurat 49:9–10] — Ending conflict fairly}};
-  \draw[deepgreen!30,line width=0.5pt] ({\xLTwo+0.35},11.55) -- ({\xRTwo-0.35},11.55);
-  \node[rounded corners=3pt,fill=white,draw=deepgreen!45,line width=0.6pt,inner xsep=9pt,inner ysep=3pt,font=\small\bfseries,text=deepgreen]
-    at (\xTwo,11.02) {\lbl{«إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا»}{\RL{«إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ»} · \emph{Believers are brothers}}};
-  \node[text width=7.7cm,align=center,font=\footnotesize,text=ink] at (\xTwo,9.90) {%
-    \lbl{أصلِح بين المتخاصمين بالعدل والقسط، وردَّ البغي\\إلى أمر الله؛ فالإصلاح والتقوى سبيل الرحمة.}{Reconcile conflicting sides with justice and fairness,\\check aggression until it returns to right, and seek Allah's mercy.}};
-
-  % ---------- CARD 3: Guard Dignity in Public [49:11] ----------
-  \fill[softgold,rounded corners=6pt] (\xLOne,3.05) rectangle (\xROne,8.70);
-  \draw[gold,line width=0.95pt,rounded corners=6pt] (\xLOne,3.05) rectangle (\xROne,8.70);
-  \node[badge=gold] at ({\xOne+\bOff},8.27) {3};
-  % icon: simple double-bordered shield (dignity)
-  \begin{scope}[shift={({\xOne+\iOff},8.26)},scale=0.56]
-    \draw[gold!90!black,line width=1.3pt,fill=white] (0,0.42) -- (0.38,0.26) -- (0.32,-0.16) .. controls (0.20,-0.36) .. (0,-0.46) .. controls (-0.20,-0.36) .. (-0.32,-0.16) -- (-0.38,0.26) -- cycle;
-    \draw[gold!70,line width=0.85pt,fill=softgold] (0,0.27) -- (0.24,0.16) -- (0.20,-0.12) .. controls (0.12,-0.25) .. (0,-0.32) .. controls (-0.12,-0.25) .. (-0.20,-0.12) -- (-0.24,0.16) -- cycle;
+  \begin{scope}
+  \clip[rounded corners=6pt] (0,0) rectangle (\pw,\ph);
+  \fill[softgold] (0,0) rectangle (\pw,\panelstrip);
   \end{scope}
-  \node[font=\bfseries\normalsize,text=gold!75!black,align=center] at (\xOne,8.31) {\lbl{احفظ الكرامة في العلن}{Guard Dignity in Public}};
-  \node[font=\scriptsize,text=ink!65,align=center] at (\xOne,7.87) {\lbl{[الحجرات: 11] — ثلاثة مناهٍ ظاهرة باللسان}{[Al-Hujurat 49:11] — Three public harms of speech}};
-  \draw[gold!35,line width=0.5pt] ({\xLOne+0.35},7.60) -- ({\xROne-0.35},7.60);
-  \node[subpill=gold] (p1) at (\xOne,6.82) {%
-    {\footnotesize\lbl{\textbf{\color{gold!75!black}1. لا سخرية} {\scriptsize\color{ink!85}«لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ»}}{\textbf{\color{gold!75!black}1. No mocking} {\scriptsize\color{ink!85}(\RL{لَا يَسْخَرْ})}}}\\[0.5pt]%
-    {\scriptsize\color{ink!80}\lbl{عسى أن يكون المسخور منه خيراً من الساخر (رجالاً ونساءً)}{They may be better than you (men or women)}}};
-  \node[subpill=gold] (p2) at (\xOne,5.32) {%
-    {\footnotesize\lbl{\textbf{\color{gold!75!black}2. لا لمز ولا طعن} {\scriptsize\color{ink!85}«وَلَا تَلْمِزُوا أَنْفُسَكُمْ»}}{\textbf{\color{gold!75!black}2. No fault-finding} {\scriptsize\color{ink!85}(\RL{وَلَا تَلْمِزُوا أَنْفُسَكُمْ})}}}\\[0.5pt]%
-    {\scriptsize\color{ink!80}\lbl{سمّاه الله لمزاً لأنفسكم؛ لأن أذى أخيك أذى لك ولمجتمعك}{“Defaming yourselves” — hurting others hurts you}}};
-  \node[subpill=gold] (p3) at (\xOne,3.82) {%
-    {\footnotesize\lbl{\textbf{\color{gold!75!black}3. لا تنابز بالألقاب} {\scriptsize\color{ink!85}«وَلَا تَنَابَزُوا بِالْأَلْقَابِ»}}{\textbf{\color{gold!75!black}3. No hurtful nicknames} {\scriptsize\color{ink!85}(\RL{وَلَا تَنَابَزُوا})}}}\\[0.5pt]%
-    {\scriptsize\color{ink!80}\lbl{بئس الوصف القبيح بعد الإيمان، ومن لم يتب فقد ظلم نفسه}{Drop demeaning labels after faith, and repent from harm}}};
+  \node[text width={\dimexpr\pw cm-0.36cm\relax},align=center,font=\footnotesize] at ({\pw/2},{\panelstrip/2}) {\pcap};
+  \draw[gold,line width=0.9pt,rounded corners=6pt] (0,0) rectangle (\pw,\ph);
+  \draw[gold,line width=0.6pt] (0,\panelstrip) -- (\pw,\panelstrip);
+  \ifx\pnum\empty\else
+  \node[circle,fill=deepgreen,text=white,font=\small\bfseries,minimum size=0.62cm,inner sep=0,drop shadow={opacity=0.25}]
+     at ({\badgex},{\ph-0.45}) {\pnum};
+  \fi
+  \end{tikzpicture}%
+}
 
-  % ---------- CARD 4: Guard Hearts & Privacy [49:12] ----------
-  \fill[softrose,rounded corners=6pt] (\xLTwo,3.05) rectangle (\xRTwo,8.70);
-  \draw[rose,line width=0.95pt,rounded corners=6pt] (\xLTwo,3.05) rectangle (\xRTwo,8.70);
-  \node[badge=rose] at ({\xTwo+\bOff},8.27) {4};
-  % icon: heart
-  \begin{scope}[shift={({\xTwo+\iOff},8.25)},scale=0.55]
-    \draw[rose,line width=1.3pt,fill=white] (0,-0.36) .. controls (-0.48,-0.04) and (-0.52,0.34) .. (-0.22,0.38) .. controls (-0.06,0.40) and (0,0.24) .. (0,0.18) .. controls (0,0.24) and (0.06,0.40) .. (0.22,0.38) .. controls (0.52,0.34) and (0.48,-0.04) .. (0,-0.36) -- cycle;
+% ---------- faceless people: {x}{y}{scale}{direction 1|-1}{robe colour} ----------
+\newcommand{\shadowat}[1]{\fill[black,opacity=0.13] (0,0) ellipse ({0.34} and {0.06});}
+\newcommand{\legs}[3]{\draw[ink!85,line width={1.15pt*#3},line cap=round] #1 #2;}
+\newcommand{\arm}[3]{%
+  \draw[#3!82!black,line width={3.4pt*\fsc},line cap=round] #1 -- #2;
+  \fill[skin] #2 circle (0.05);}
+\newcommand{\headrobe}[1]{%
+  \fill[#1] (-0.12,1.27) -- (0.12,1.27) .. controls (0.16,0.8) .. (0.25,0.12) -- (-0.25,0.12) .. controls (-0.16,0.8) .. (-0.12,1.27) -- cycle;
+  \draw[#1!55!black,line width={0.45pt*\fsc}] (-0.12,1.27) .. controls (-0.16,0.8) .. (-0.25,0.12) -- (0.25,0.12) .. controls (0.16,0.8) .. (0.12,1.27);
+  \draw[#1!72!black,line width={0.4pt*\fsc}] (0.03,1.1) -- (0.06,0.18) (-0.07,0.95) -- (-0.12,0.2);
+  \fill[#1!55!black] (-0.155,0.79) -- (0.155,0.79) -- (0.165,0.72) -- (-0.165,0.72) -- cycle;
+  \fill[skin] (0,1.45) circle (0.15);
+  \fill[white!93!#1] (-0.185,1.47) arc (180:0:0.185) -- (0.21,1.27) -- (0.13,1.24) -- (0.11,1.42) -- (-0.11,1.42) -- (-0.13,1.24) -- (-0.21,1.27) -- cycle;
+  \draw[ink,line width={0.9pt*\fsc}] (-0.16,1.54) -- (0.16,1.54);
+}
+\newcommand{\walker}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.21,0.0) -- (-0.29,0.0)}{(0.07,0.14) -- (0.26,0.03) -- (0.34,0.04)}{#3}
+  \arm{(-0.08,1.17)}{(-0.27,0.86)}{#5}
+  \headrobe{#5}
+  \arm{(0.08,1.17)}{(0.31,0.82)}{#5}
+\end{scope}}
+\newcommand{\stander}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.09,0.0) -- (-0.17,0.0)}{(0.07,0.14) -- (0.09,0.0) -- (0.17,0.0)}{#3}
+  \headrobe{#5}
+  \arm{(0.1,1.17)}{(0.21,0.74)}{#5}
+  \arm{(-0.1,1.17)}{(-0.21,0.74)}{#5}
+\end{scope}}
+\newcommand{\talker}[5]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.09,0.0) -- (-0.17,0.0)}{(0.07,0.14) -- (0.09,0.0) -- (0.17,0.0)}{#3}
+  \arm{(-0.1,1.17)}{(-0.21,0.74)}{#5}
+  \headrobe{#5}
+  \draw[#5!82!black,line width={3.4pt*#3},line cap=round] (0.1,1.17) -- (0.32,0.95) -- (0.44,1.1);
+  \fill[skin] (0.44,1.1) circle (0.05);
+\end{scope}}
+% peacemaker: both arms gently outstretched toward both sides
+\newcommand{\peacemaker}[4]{\begin{scope}[shift={(#1,#2)},scale=#3]\def\fsc{#3}
+  \shadowat{}
+  \legs{(-0.07,0.14) -- (-0.09,0.0) -- (-0.17,0.0)}{(0.07,0.14) -- (0.09,0.0) -- (0.17,0.0)}{#3}
+  \headrobe{#4}
+  \draw[#4!82!black,line width={3.4pt*#3},line cap=round] (0.1,1.15) -- (0.46,1.02);
+  \fill[skin] (0.46,1.02) circle (0.05);
+  \draw[#4!82!black,line width={3.4pt*#3},line cap=round] (-0.1,1.15) -- (-0.46,1.02);
+  \fill[skin] (-0.46,1.02) circle (0.05);
+\end{scope}}
+
+% ---------- scenery & badge helpers ----------
+\tikzset{
+  frond/.style={leaf!80!black,line width={1.1pt*#1},line cap=round,
+    postaction={decorate,decoration={markings,
+      mark=between positions 0.12 and 0.98 step 0.085 with {
+        \draw[leaf,line width={0.9pt*#1},line cap=round] (0,0) -- (-0.09,0.13) (0,0) -- (-0.09,-0.13);}}}},
+  frond/.default=1,
+  bubble/.style={rectangle callout,draw=ink!55,fill=white,rounded corners=3pt,font=\footnotesize,inner sep=3pt,align=center,drop shadow={opacity=0.14,shadow xshift=0.4mm,shadow yshift=-0.4mm}},
+  tag/.style={font=\scriptsize,text=ink!80,align=center}
+}
+\newcommand{\palm}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[brown!55!black] (-0.08,0) .. controls (0.06,0.7) and (-0.08,1.2) .. (0.01,1.8) -- (0.11,1.8) .. controls (0.03,1.2) and (0.17,0.7) .. (0.08,0) -- cycle;
+  \foreach \h in {0.15,0.32,...,1.7} \draw[brown!25!black,line width={0.5pt*#3}] (-0.05,\h) -- (0.03,\h+0.05) -- (0.1,\h);
+  \foreach \a in {6,34,62,88,116,146,174}
+    \draw[frond=#3] (0.06,1.8) .. controls ($(0.06,1.8)+(\a:0.6)$) .. ($(0.06,1.8)+(\a:0.98)+(0,-0.44)$);
+  \fill[black,opacity=0.10] (0.03,0) ellipse (0.45 and 0.07);
+\end{scope}}
+\newcommand{\bush}[3]{\fill[leaf!75] (#1,#2) ellipse ({0.28*#3} and {0.16*#3});
+  \fill[leaf!55] ({#1-0.1*#3},{#2+0.05*#3}) ellipse ({0.14*#3} and {0.08*#3});
+  \fill[leaf!90!black] ({#1+0.12*#3},{#2-0.03*#3}) ellipse ({0.1*#3} and {0.06*#3});}
+\newcommand{\tuft}[2]{\draw[leaf!80!black,line width=0.6pt] (#1,#2) -- ++(-0.05,0.13) (#1,#2) -- ++(0,0.16) (#1,#2) -- ++(0.06,0.12);}
+\newcommand{\house}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[black,opacity=0.12] (0.55,0) ellipse (0.75 and 0.07);
+  \fill[sanddark!80!brown] (0,0) rectangle (1.1,0.8);
+  \foreach \y in {0.16,0.32,0.48,0.64} \draw[sanddark!55!brown,line width=0.4pt] (0,\y) -- (1.1,\y);
+  \fill[sanddark!60!brown] (-0.06,0.8) rectangle (1.16,0.9);
+  \foreach \x in {0.05,0.3,0.55,0.8,1.0} \fill[sanddark!60!brown] (\x,0.9) rectangle ++(0.1,0.08);
+  \fill[brown!60!black] (0.45,0) -- (0.45,0.38) arc (180:0:0.115) -- (0.68,0) -- cycle;
+  \fill[slate!45] (0.12,0.45) rectangle (0.32,0.63);
+  \draw[brown!40!black,line width=0.5pt] (0.22,0.45) -- (0.22,0.63) (0.12,0.54) -- (0.32,0.54);
+\end{scope}}
+\newcommand{\sparkle}[3]{\fill[#3] (#1,#2) -- ++(0.05,0.13) -- ++(0.13,0.05) -- ++(-0.13,0.05) -- ++(-0.05,0.13) -- ++(-0.05,-0.13) -- ++(-0.13,-0.05) -- ++(0.13,-0.05) -- cycle;}
+\newcommand{\sunat}[3]{%
+  \shade[inner color=sun!55,outer color=skytop!0,opacity=0.8] (#1,#2) circle ({0.95*#3});
+  \fill[sun] (#1,#2) circle ({0.36*#3});
+  \foreach \a in {0,30,...,330} \draw[sun,line width=1pt] ($(#1,#2)+(\a:{0.47*#3})$) -- ($(#1,#2)+(\a:{0.65*#3})$);}
+\newcommand{\cloudat}[5][slate]{\begin{scope}[shift={(#2,#3)},scale=#4]
+  \foreach \cx/\cy/\r in {-0.75/0/0.32,-0.35/0.22/0.42,0.15/0.3/0.48,0.62/0.12/0.38,0.95/-0.05/0.27}
+     \draw[#1,line width=0.9pt] (\cx,\cy) circle (\r);
+  \draw[#1,line width=0.9pt] (-0.75,-0.32) -- (0.95,-0.32);
+  \foreach \cx/\cy/\r in {-0.75/0/0.32,-0.35/0.22/0.42,0.15/0.3/0.48,0.62/0.12/0.38,0.95/-0.05/0.27}
+     \fill[#5] (\cx,\cy) circle (\r);
+  \fill[#5] (-0.75,-0.31) rectangle (0.95,0.1);
+\end{scope}}
+% red "forbidden" cross badge: {x}{y}{scale}
+\newcommand{\noBadge}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[rose,drop shadow={opacity=0.22}] (0,0) circle (0.28);
+  \draw[white,line width=1.6pt,line cap=round] (-0.12,-0.12) -- (0.12,0.12) (-0.12,0.12) -- (0.12,-0.12);
+\end{scope}}
+% green "good/check" badge: {x}{y}{scale}
+\newcommand{\okBadge}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[deepgreen,drop shadow={opacity=0.22}] (0,0) circle (0.28);
+  \draw[white,line width=1.6pt,line cap=round,line join=round] (-0.13,0.0) -- (-0.03,-0.10) -- (0.14,0.11);
+\end{scope}}
+
+% =====================================================================
+%  SIX ILLUSTRATED PANELS — Surah Al-Hujurat (49:6 & 49:9–13)
+%  Base coordinates read right-to-left (Arabic); mirrored for English.
+% =====================================================================
+
+% Panel 1 — Verify news before acting [49:6]
+\newcommand{\PanelHujA}{%
+\begin{storypanel}{8}{6.2}{1}{\lbl{«إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا» — تثبّت قبل أن تظلم بريئاً فتندم [6]}{“If a troublemaker brings news, verify it” — check before harming the innocent [49:6]}}
+  \fill[sand] (0,1.35) -- (0,2.35) .. controls (2.5,2.55) and (5.5,2.20) .. (8,2.40) -- (8,1.35) -- cycle;
+  \fill[grass] (0,1.35) rectangle (2.50,2.40);
+  \tuft{0.25}{1.65} \tuft{2.20}{1.62}
+  % innocent neighbor by home (protected)
+  \house{0.22}{2.12}{0.92}
+  \stander{1.68}{1.98}{0.86}{1}{slate!45!white}
+  \node[tag,text=slate!90!black] at (0.98,3.62) {\ifEN innocent\\neighbor\else\RL{شخصٌ بريء}\fi};
+  % hasty rumor-bringer (start side)
+  \talker{6.70}{1.82}{1.00}{-1}{rose!60!white}
+  \node[bubble,draw=rose!70,callout absolute pointer={(6.58,3.36)}] at ({\ifEN 5.72\else 5.45\fi},5.32) {\lbl{سمعتُ أنّ فلاناً}{Did you hear what}\\\lbl{فعل كذا وكذا!}{he supposedly did?!}};
+  % thoughtful verifier in the middle
+  \talker{4.25}{1.84}{1.02}{1}{deepgreen!55!white}
+  \node[bubble,draw=deepgreen!75,callout absolute pointer={(4.25,3.44)}] at ({\ifEN 3.52\else 3.68\fi},4.02) {\lbl{مهلاً! أتبيّن أولاً}{Wait — let me verify}\\\lbl{قبل أن أحكم أو أنشر}{before judging or sharing!}};
+  % magnifying glass with check near verifier
+  \begin{scope}[shift={(1.45,5.22)},scale=0.82]
+    \draw[deepgreen,line width=1.6pt,fill=white] (-0.08,0.12) circle (0.34);
+    \draw[deepgreen,line width=2.2pt,line cap=round] (0.16,-0.12) -- (0.46,-0.42);
+    \draw[deepgreen,line width=1.3pt,line cap=round,line join=round] (-0.21,0.11) -- (-0.10,0.01) -- (0.10,0.24);
   \end{scope}
-  \node[font=\bfseries\normalsize,text=rose,align=center] at (\xTwo,8.31) {\lbl{احفظ القلوب والخصوصية}{Guard Hearts \& Privacy}};
-  \node[font=\scriptsize,text=ink!65,align=center] at (\xTwo,7.87) {\lbl{[الحجرات: 12] — ثلاثة مناهٍ خفيّة متسلسلة}{[Al-Hujurat 49:12] — Three hidden harms (a chain)}};
-  \draw[rose!35,line width=0.5pt] ({\xLTwo+0.35},7.60) -- ({\xRTwo-0.35},7.60);
-  \node[subpill=rose] (h1) at (\xTwo,6.84) {%
-    {\footnotesize\lbl{\textbf{\color{rose}1. اجتنب سوء الظنّ} {\scriptsize\color{ink!85}«اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ»}}{\textbf{\color{rose}1. Avoid bad suspicion} {\scriptsize\color{ink!85}(\RL{الظَّنِّ})}}}\\[0.5pt]%
-    {\scriptsize\color{ink!80}\lbl{يبدأ في القلب: إنّ بعض الظنّ إثم — فلا تحكم بالشك}{Starts in the heart: some suspicion is sin}}};
-  \node[subpill=rose] (h2) at (\xTwo,5.32) {%
-    {\footnotesize\lbl{\textbf{\color{rose}2. لا تتجسّس} {\scriptsize\color{ink!85}«وَلَا تَجَسَّسُوا»}}{\textbf{\color{rose}2. Do not spy} {\scriptsize\color{ink!85}(\RL{وَلَا تَجَسَّسُوا})}}}\\[0.5pt]%
-    {\scriptsize\color{ink!80}\lbl{سوء الظنّ يجرّ للتفتيش؛ فاحترم الخصوصية ولا تتّبع العورات}{Suspicion drives prying — never hunt for private faults}}};
-  \node[subpill=rose] (h3) at (\xTwo,3.80) {%
-    {\footnotesize\lbl{\textbf{\color{rose}3. لا تغتب} {\scriptsize\color{ink!85}«وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا»}}{\textbf{\color{rose}3. Do not backbite} {\scriptsize\color{ink!85}(\RL{وَلَا يَغْتَبْ})}}}\\[0.5pt]%
-    {\scriptsize\color{ink!80}\lbl{شبّهه الله بأكل لحم أخيك ميتاً — وباب التوبة مفتوح}{Like eating a dead brother's flesh — so repent}}};
-  \draw[charrow] (h1.south) -- (h2.north);
-  \draw[charrow] (h2.south) -- (h3.north);
+\end{storypanel}}
 
-  % ---------- BAND 3: Foundation Banner [49:13] ----------
-  \fill[softgreen,rounded corners=6pt] (0,-0.52) rectangle (17.4,2.68);
-  \draw[deepgreen,line width=1.1pt,rounded corners=6pt] (0,-0.52) rectangle (17.4,2.68);
-  \draw[gold,line width=0.6pt,rounded corners=4.5pt] (0.12,-0.40) rectangle (17.28,2.56);
-  \node[badge=deepgreen,draw=gold,line width=1pt] at ({\ifEN 0.62\else 16.78\fi},2.16) {5};
-  \node[font=\bfseries\small,text=deepgreen,align=center] at ({\ifEN 9.05\else 8.35\fi},2.17) {%
-    \lbl{الأصل الواحد وميزان الكرامة الحقيقي — خطابٌ للناس جميعاً [الحجرات: 13]}{One Human Family \& The True Scale of Honor — To All Mankind [49:13]}};
-  \draw[gold!65,line width=0.5pt] (0.55,1.76) -- (16.85,1.76);
-  \draw[gold!50,line width=0.5pt] (5.8,-0.20) -- (5.8,1.60);
-  \draw[gold!50,line width=0.5pt] (11.6,-0.20) -- (11.6,1.60);
-  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cA,1.68) {%
-    {\bfseries\color{deepgreen}\rule{0pt}{10pt}\lbl{أصلٌ إنسانيّ واحد}{One Shared Origin}}\\[1pt]%
-    \rule{0pt}{10pt}\lbl{«مِنْ ذَكَرٍ وَأُنْثَىٰ»\\لا فضل لنسبٍ أو لونٍ أو قبيلة}{\RL{«مِنْ ذَكَرٍ وَأُنْثَىٰ»}\\No lineage or race is superior}};
-  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cB,1.68) {%
-    {\bfseries\color{deepgreen}\rule{0pt}{10pt}\lbl{التنوّع للتعارف لا التفاخر}{Diversity to Know One Another}}\\[1pt]%
-    \rule{0pt}{10pt}\lbl{«شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا»\\لنتعاون ونفهم بعضنا لا لنتعالى}{\RL{«لِتَعَارَفُوا»}\\Nations exist to connect, not boast}};
-  \node[anchor=north,text width=5.2cm,align=center,font=\footnotesize,text=ink] at (\cC,1.68) {%
-    {\bfseries\color{deepgreen}\rule{0pt}{10pt}\lbl{ميزان الشرف: التقوى وحدها}{True Honor = Taqwa Alone}}\\[1pt]%
-    \rule{0pt}{10pt}\lbl{«إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ»\\والله وحده العليم بالقلوب}{\RL{«أَتْقَاكُمْ»}\\Only Allah truly knows every heart}};
-\end{tikzpicture}
-\end{LTR}}
+% Panel 2 — Brotherhood & just peacemaking [49:9-10]
+\newcommand{\PanelHujB}{%
+\begin{storypanel}{8}{6.2}{2}{\lbl{«إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ» — أصلِح بالعدل [9–10]}{“Believers are brothers, so make peace between them” — reconcile fairly [49:9–10]}}
+  \sunat{1.0}{5.32}{0.82}
+  \fill[sand] (0,1.35) -- (0,2.30) .. controls (3,2.45) and (5,2.15) .. (8,2.35) -- (8,1.35) -- cycle;
+  \fill[grass] (2.2,1.35) .. controls (3.2,2.20) and (4.8,2.20) .. (5.8,1.35) -- cycle;
+  \tuft{2.85}{1.58} \tuft{5.15}{1.58}
+  % two conflicting sides
+  \talker{6.35}{1.85}{0.95}{-1}{rose!55!white}
+  \stander{7.20}{1.98}{0.86}{-1}{rose!38!white}
+  \talker{1.65}{1.85}{0.95}{1}{slate!55!white}
+  \stander{0.80}{1.98}{0.86}{1}{slate!38!white}
+  % peacemaker in the middle bridging both sides
+  \peacemaker{4.0}{1.85}{1.04}{deepgreen!55!white}
+  \draw[-{Latex[length=2.2mm]},deepgreen,line width=1.1pt] (5.65,3.30) to[bend right=18] (4.55,3.35);
+  \draw[-{Latex[length=2.2mm]},deepgreen,line width=1.1pt] (2.35,3.30) to[bend left=18] (3.45,3.35);
+  % golden scales of justice above peacemaker
+  \begin{scope}[shift={(4.0,4.88)},scale=0.95]
+    \draw[deepgreen,line width=1.4pt] (0,-0.45) -- (0,0.42);
+    \draw[deepgreen,line width=1.5pt,line cap=round] (-0.34,-0.45) -- (0.34,-0.45);
+    \draw[gold,line width=1.7pt,line cap=round] (-0.65,0.24) -- (0.65,0.24);
+    \draw[deepgreen!80,line width=0.9pt] (-0.58,0.24) -- (-0.75,-0.12) -- (-0.41,-0.12) -- cycle;
+    \draw[deepgreen!80,line width=0.9pt] (0.58,0.24) -- (0.41,-0.12) -- (0.75,-0.12) -- cycle;
+    \fill[gold] (0,0.42) circle (0.09);
+  \end{scope}
+  \node[rounded corners=3pt,fill=white,draw=deepgreen!45,line width=0.5pt,inner xsep=6pt,inner ysep=2pt,font=\scriptsize\bfseries,text=deepgreen]
+    at (4.0,4.02) {\lbl{أصلِحوا بالعدل والقسط}{reconcile with justice}};
+\end{storypanel}}
+
+% Panel 3 — Guard dignity in public [49:11]
+\newcommand{\PanelHujC}{%
+\begin{storypanel}{8}{6.2}{3}{\lbl{«لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ … وَلَا تَلْمِزُوا أَنْفُسَكُمْ وَلَا تَنَابَزُوا بِالْأَلْقَابِ» [11]}{No mocking, no fault-finding (“defaming yourselves”), no hurtful nicknames [49:11]}}
+  \fill[sand] (0,1.35) -- (0,2.30) .. controls (3,2.45) and (5,2.20) .. (8,2.35) -- (8,1.35) -- cycle;
+  \bush{0.55}{2.25}{0.85} \tuft{3.8}{1.62}
+  % warm glow behind the humble person being mocked
+  \shade[inner color=sun!50,outer color=skybot!0,opacity=0.85] (1.95,3.05) circle (1.35);
+  \stander{1.95}{1.85}{1.02}{1}{deepgreen!55!white}
+  \sparkle{1.15}{3.85}{gold} \sparkle{2.70}{3.75}{gold}
+  \node[rounded corners=3pt,fill=white,draw=gold!70,line width=0.6pt,inner xsep=5pt,inner ysep=2.5pt,font=\scriptsize\bfseries,text=deepgreen,align=center]
+    at (1.95,5.08) {\lbl{عسى أن يكون}{May be better}\\\lbl{خيراً عند الله!}{with Allah!}};
+  % two mockers on the start side
+  \talker{5.75}{1.82}{0.98}{-1}{rose!55!white}
+  \stander{6.85}{1.88}{0.94}{-1}{gold!50!white}
+  \node[bubble,draw=rose!70,fill=softrose,callout absolute pointer={(5.65,3.35)}] (mb) at (5.30,4.55) {\lbl{سخرية · لمز}{Mocking · Fault-finding}\\\lbl{ألقابٌ مؤذية}{Hurtful nicknames}};
+  \noBadge{5.30}{5.50}{0.92}
+\end{storypanel}}
+
+% Panel 4 — Avoid suspicion and spying [49:12a]
+\newcommand{\PanelHujD}{%
+\begin{storypanel}{8}{6.2}{4}{\lbl{«اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌۖ وَلَا تَجَسَّسُوا» [12]}{“Avoid much suspicion; some suspicion is sin. And do not spy” [49:12]}}
+  \fill[sand] (0,1.35) -- (0,2.30) .. controls (3,2.45) and (5,2.15) .. (8,2.30) -- (8,1.35) -- cycle;
+  % private home on the end side
+  \house{0.35}{2.05}{1.26}
+  % step 1: bad suspicion (start side)
+  \stander{6.25}{1.82}{0.98}{-1}{rose!50!white}
+  \cloudat[rose!75]{5.85}{4.48}{0.78}{rose!16}
+  \node[font=\bfseries\normalsize,text=rose] at (5.92,4.54) {\lbl{؟}{?}};
+  \node[tag,text=rose,font=\scriptsize\bfseries] at (5.85,5.35) {\lbl{سوء الظنّ}{bad suspicion}};
+  \noBadge{6.75}{4.82}{0.82}
+  % dashed arrow showing suspicion leads to spying
+  \draw[-{Latex[length=2.3mm]},rose!85,dashed,line width=1.2pt] (4.78,4.48) -- (3.60,4.48);
+  % step 2: spying / prying near private home
+  \walker{2.75}{1.82}{0.94}{-1}{slate!55!white}
+  \draw[rose!75,dotted,line width=1.1pt] (2.45,3.15) -- (1.05,2.78);
+  \noBadge{1.85}{3.12}{0.88}
+  \node[rounded corners=3pt,fill=white,draw=rose!60,line width=0.5pt,inner xsep=5pt,inner ysep=2.5pt,font=\scriptsize\bfseries,text=rose,align=center]
+    at (2.25,5.02) {\lbl{لا تتجسّس}{Do not spy —}\\\lbl{احفظ الخصوصية}{respect privacy}};
+\end{storypanel}}
+
+% Panel 5 — Do not backbite [49:12b]
+\newcommand{\PanelHujE}{%
+\begin{storypanel}{8}{6.2}{5}{\lbl{«وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا» — كأكل لحم أخيك ميتاً، والتوبة مفتوحة [12]}{“Do not backbite one another” — like eating a dead brother's flesh; repent [49:12]}}
+  \fill[sand] (0,1.35) -- (0,2.35) .. controls (2.5,2.55) and (5.5,2.20) .. (8,2.35) -- (8,1.35) -- cycle;
+  \tuft{0.45}{1.62} \tuft{3.55}{1.60}
+  % absent brother walking away peacefully
+  \walker{1.25}{2.12}{0.84}{-1}{deepgreen!50!white}
+  \draw[dotted,ink!45,line width=1.0pt] (1.75,2.18) -- (2.95,2.08);
+  \node[tag,text=deepgreen] at (1.30,3.82) {\ifEN while he\\is away\else\RL{في غيابه}\fi};
+  % two people huddled behind his back whispering
+  \talker{5.10}{1.80}{0.98}{1}{rose!55!white}
+  \stander{6.30}{1.80}{0.98}{-1}{earth!75!white}
+  \node[bubble,draw=rose!75,fill=softrose,callout absolute pointer={(5.55,3.30)}] at (5.45,4.48) {\ifEN Backbiting behind\\his back\else\RL{غيبةٌ في ظهره}\fi};
+  \noBadge{5.45}{5.42}{0.92}
+  % Qur'anic warning pill (tasteful, non-graphic)
+  \node[rounded corners=3pt,fill=softgold,draw=gold!80,line width=0.6pt,inner xsep=5pt,inner ysep=2.5pt,font=\scriptsize\bfseries,text=rose!90!black,align=center]
+    at (2.15,5.15) {\lbl{كأكل لحم}{Like eating your dead}\\\lbl{أخيك ميتاً!}{brother's flesh!}};
+\end{storypanel}}
+
+% Panel 6 — One human family & true honor = taqwa [49:13]
+\newcommand{\PanelHujF}{%
+\begin{storypanel}{8}{6.2}{6}{\lbl{«شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ» — للناس جميعاً [13]}{“Nations and tribes to know one another; most noble is the most righteous” [49:13]}}
+  \sunat{1.05}{5.28}{0.86}
+  \fill[grass] (0,1.35) -- (0,2.35) .. controls (3,2.55) and (5,2.25) .. (8,2.40) -- (8,1.35) -- cycle;
+  \tuft{0.55}{1.62} \tuft{2.75}{1.58} \tuft{5.30}{1.60}
+  \palm{7.35}{2.15}{0.86}
+  % diverse nations & tribes standing together in harmony (different robe colors, all faceless)
+  \stander{1.65}{1.88}{0.88}{1}{slate!55!white}
+  \talker{2.65}{1.82}{0.92}{1}{gold!58!white}
+  \stander{3.85}{1.84}{0.94}{1}{deepgreen!55!white}
+  \talker{5.05}{1.82}{0.92}{-1}{rose!50!white}
+  \stander{6.05}{1.88}{0.88}{-1}{earth!75!white}
+  \sparkle{2.05}{3.82}{gold} \sparkle{5.80}{3.82}{gold}
+  % glowing central principle banner
+  \node[rounded corners=4pt,fill=white,draw=deepgreen,line width=0.8pt,inner xsep=5.5pt,inner ysep=3pt,align=center,drop shadow={opacity=0.14}]
+    at ({\ifEN 4.45\else 4.05\fi},4.88) {{\scriptsize\bfseries\color{deepgreen}\lbl{أصلٌ واحد · للتعارف لا التفاخر}{One origin · To know one another}}\\[1pt]{\scriptsize\bfseries\color{gold!80!black}\lbl{الميزان عند الله: التقوى وحدها}{True honor = Taqwa alone}}};
+\end{storypanel}}
+
+\newcommand{\HujuratGrid}{%
+  \ifEN
+  \PanelHujA\hspace{4mm}\PanelHujB\hspace{4mm}\PanelHujC\\[4mm]
+  \PanelHujD\hspace{4mm}\PanelHujE\hspace{4mm}\PanelHujF
+  \else
+  \PanelHujC\hspace{4mm}\PanelHujB\hspace{4mm}\PanelHujA\\[4mm]
+  \PanelHujF\hspace{4mm}\PanelHujE\hspace{4mm}\PanelHujD
+  \fi}
 
 \newcommand{\BriefHujurat}{\briefitems{
   \item \lbl{\textbf{احفظ روابط المجتمع:} تثبّت من الأخبار قبل الحكم أو النقل \mbox{[الحجرات: 6]}، وأصلِح بين المتخاصمين بالعدل فالمؤمنون إخوة \mbox{[الحجرات: 9–10]}.}{\textbf{Protect community bonds:} verify news before reacting or sharing [Al-Hujurat 49:6], and reconcile conflicts with fairness because believers are brothers [Al-Hujurat 49:9–10].}
@@ -269,17 +435,22 @@
   \item \lbl{\textbf{الجذر والعلاج (تأمّلٌ شخصي، لا فتوى):} الكِبر أصلُ هذه الآفات كلها؛ فتذكّر أننا من أصلٍ واحد، وخُلقنا شعوباً للتعارف، وميزان الكرامة عند الله التقوى وحدها \mbox{[الحجرات: 13]}.}{\textbf{The root cure (personal reflection, not a fatwa):} pride feeds all these harms; remember we share one origin, were made diverse to know one another, and are weighed with Allah by \emph{taqwa} alone [Al-Hujurat 49:13].}}}
 
 \begin{document}
-\surahhead{\lbl{أخلاق سورة الحجرات}{The Ethics of Surah Al-Hujurat}}{\lbl{خريطة مبسّطة لحفظ الحقيقة والأخوّة والكرامة والقلوب · الآيات 6 و 9–13}{a simple map for protecting truth, peace, dignity, and hearts · verses 49:6 \& 49:9–13}}
+\surahhead{\lbl{أخلاق سورة الحجرات}{The Ethics of Surah Al-Hujurat}}{\lbl{خريطة مصوّرة لحفظ الحقيقة والأخوّة والكرامة والقلوب · الآيات 6 و 9–13}{an illustrated guide for protecting truth, peace, dignity, and hearts · verses 49:6 \& 49:9–13}}
 \gap{2pt}
 \begin{textbox}{deepgreen}{\lbl{[الحجرات: 13] — الأصل الواحد وميزان الكرامة}{Al-Hujurat 49:13 — one human family and the true scale of honor}}
 \ifEN\QB{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}
 \Meaning{“O mankind, We created you from a male and a female, and made you into nations and tribes so that you may know one another. Indeed, the most noble of you with Allah is the most righteous of you. Indeed, Allah is All-Knowing, All-Aware.”}
 \else{\Q{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}\par}\fi
 \end{textbox}
-\gap{2pt}
-\teaser{\lbl{تَرسم آيات الأخلاق في سورة الحجرات (6 و 9–13) خريطةً عمليةً لمجتمعٍ سليمٍ في خمس ركائز}{The moral verses of Surah Al-Hujurat (49:6 \& 49:9–13) lay out a practical five-part map for a healthy community}}
-{\centering\ifEN\fit[17.4cm]{0.94\linewidth}{\DiagHujuratMap}\else\fit[17.4cm]{0.91\linewidth}{\DiagHujuratMap}\fi\par}
+\begin{textbox}{gold}{\lbl{[الحجرات: 10] — الأخوّة والإصلاح}{Al-Hujurat 49:10 — brotherhood and making peace}}
+\ifEN\QB{إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْۚ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُرْحَمُونَ}
+\Meaning{“The believers are only brothers, so make peace between your two brothers and be conscious of Allah that you may receive mercy.”}
+\else{\Q{إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْۚ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُرْحَمُونَ}\par}\fi
+\end{textbox}
 \gap{3pt}
+\teaser{\lbl{تَرسم آيات الأخلاق في سورة الحجرات (6 و 9–13) خريطةً لمجتمعٍ سليمٍ في ستة مشاهد}{The moral verses of Surah Al-Hujurat (49:6 \& 49:9–13) lay out a healthy community in six illustrated scenes}}
+{\centering\fit[25.2cm]{0.99\linewidth}{\HujuratGrid}\par}
+\gap{4pt}
 {\briefsize\BriefHujurat}
 \surahfoot
 \end{document}
