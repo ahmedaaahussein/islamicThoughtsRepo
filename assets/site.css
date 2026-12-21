@@ -25,7 +25,7 @@ a { color: var(--green); }
 .chip { background: var(--green-soft); border: 1px solid #D5E6DC; color: var(--green); border-radius: 999px; padding: 2px 14px; font-size: .85em; }
 
 main { padding: 10px 20px 40px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s; }
 .card:hover { box-shadow: 0 8px 24px rgba(31,95,74,.12); transform: translateY(-2px); }
 .thumb { display: block; background: var(--gold-soft); border-bottom: 1px solid var(--line); }

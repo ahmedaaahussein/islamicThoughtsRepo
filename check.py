@@ -50,8 +50,8 @@ text_files = [p for p in tracked if p.endswith((".tex", ".html", ".md", ".css", 
 
 # B7: one-pagers are one page; both books exist and open
 one_pagers = sorted(glob.glob("pdf/onePagers/*.pdf"))
-if len(one_pagers) != 8:
-    fail("B7", f"expected 8 one-pagers, found {len(one_pagers)}")
+if len(one_pagers) != 10:
+    fail("B7", f"expected 10 one-pagers, found {len(one_pagers)}")
 for p in one_pagers:
     n = pymupdf.open(p).page_count
     if n != 1:
@@ -146,8 +146,8 @@ for src, outs in needs.items():
 
 # A1: one-pager titles appear on the landing pages and in README.md
 heads = re.findall(r"\\topichead\{(\d)\}\{\\lbl\{([^}]*)\}\{([^}]*)\}\}", read(f"{NOTES}/onePager.tex"))
-if len(heads) != 3:
-    warn("A1", f"found {len(heads)} \\topichead titles in onePager.tex, expected 3; titles not compared")
+if len(heads) != 4:
+    warn("A1", f"found {len(heads)} \\topichead titles in onePager.tex, expected 4; titles not compared")
 for n, ar, en in heads:
     for page, title in [("index.html", ar), ("en/index.html", en), ("README.md", ar), ("README.md", en)]:
         if title not in read(page):

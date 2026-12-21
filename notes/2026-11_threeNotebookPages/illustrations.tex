@@ -55,7 +55,7 @@
   \clip[rounded corners=6pt] (0,0) rectangle (\pw,\ph);
   \fill[softgold] (0,0) rectangle (\pw,\panelstrip);
   \end{scope}
-  \node[text width={\dimexpr\pw cm-0.4cm\relax},align=center,font=\footnotesize] at ({\pw/2},{\panelstrip/2}) {\pcap};
+  \node[text width={\dimexpr\pw cm-0.4cm\relax},align=center,font=\footnotesize,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}] at ({\pw/2},{\panelstrip/2}) {\pcap};
   \draw[gold,line width=0.9pt,rounded corners=6pt] (0,0) rectangle (\pw,\ph);
   \draw[gold,line width=0.6pt] (0,\panelstrip) -- (\pw,\panelstrip);
   \ifx\pnum\empty\else
@@ -582,6 +582,10 @@
 \newcommand{\BriefThree}{\briefitems{
   \item \lbl{\textbf{هل تجعله الولادة من غير أب إلهاً؟} لا؛ فآدم خُلق بلا أب ولا أم، ولا يقول أحدٌ بألوهيته \mbox{[آل عمران: 59]}، \mbox{[مريم: 35]}.}{\textbf{Does having no father make ʿĪsā God?} No — Adam had neither father nor mother, and no one calls him divine [Al ʿImran 3:59; Maryam 19:35].}
   \item \lbl{\textbf{إذن لماذا خُلق من غير أب؟} لتقع صور خلق الإنسان الأربع الممكنة كلها، فتكون للناس آيةً واضحةً على تمام قدرة الله \mbox{[مريم: 21]}.}{\textbf{Then why create him without a father?} So all four possible ways of creating a human actually happen, giving people a clear sign of Allah's full power [Maryam 19:21].}}}
+\newcommand{\BriefFour}{\briefitems{
+  \item \lbl{في سورة النمل قصصٌ ومعجزاتٌ عظيمة: سليمان عليه السلام وجنوده، والهدهد، وعفريت الجن، والذي عنده علمٌ من الكتاب فأحضر العرش في طرفة عين، وملكة سبأ وصرحها \mbox{[النمل: 15–44]}.}{Surat Al-Naml is filled with awe-inspiring figures and miracles: Sulayman (peace be upon him) and his armies, the hoopoe, the mighty ʿIfrīt, the one with knowledge of the Book who brought the throne in the blink of an eye, and the Queen of Saba' [An-Naml 27:15–44].}
+  \item \lbl{ومع ذلك لم تُسمَّ السورة بأيٍّ منها، بل سُمّيت \textbf{«سورة النمل»}؛ لا تقليلاً من شأنها، بل تذكيراً لنا (تأمّلٌ شخصي، لا فتوى) أن المطلوب منّا هو جهد النملة: عملٌ صادقٌ متقنٌ بقدر استطاعتك.}{Yet Allah did not name the surah after any of them — He named it \textbf{Surat Al-Naml (The Ant)}. Not to diminish those wonders, but to remind us (personal reflection, not a fatwa) that what is asked of us is the ant's way: honest, wholehearted effort within our ability.}
+  \item \lbl{ويؤكّد الحديث النبوي هذا الميزان: \textbf{«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»} \mbox{[البخاري: 6465؛ مسلم: 782، 783]} — فالقليل الدائم أعظم عند الله من العظيم المنقطع.}{The Prophet \pbuh{} confirmed this scale: \textbf{“The most beloved deeds to Allah are the most consistent, even if small”} [Bukhari 6465; Muslim 782, 783] — steady small action outlasts rare grand bursts.}}}
 
 % the four modes as a simple 2x2 table (one-pager): from a man yes/no x from a woman yes/no.
 % Same layout as the book's square: 1 (Adam) at the reader's top-start corner, then 2, 3, 4 around the square;
@@ -688,4 +692,360 @@
 \end{LTR}
 \caption{\lbl{أين يقف صاحب الحديقة؟ نطاقات تقريبية بدولارات اليوم، تتّسع لعدم اليقين في الافتراضات. الدائرة: القيمة الوسطى.}{Where does the garden owner stand? Rough ranges in today's dollars, widened for the uncertainty in the assumptions. The circle marks the central value.}}
 \label{fig:incomescale}
+\end{figure}}
+
+
+% =====================================================================
+%  PAPER 4 — Why Surat Al-Naml? Six illustrated story panels + scale diagram
+%  Prophets are NEVER drawn (Sulayman appears only as a named medallion).
+%  People are faceless; the jinn is shown as abstract swirling ember/wind.
+% =====================================================================
+% ---------- royal throne: {x}{y}{scale} ----------
+\newcommand{\throne}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  % stepped dais
+  \fill[gold!35!sanddark] (-0.95,0) rectangle (0.95,0.16);
+  \fill[gold!55!sanddark] (-0.75,0.16) rectangle (0.75,0.30);
+  \draw[gold!70!black,line width=0.5pt] (-0.95,0) rectangle (0.95,0.16) (-0.75,0.16) rectangle (0.75,0.30);
+  % ornate high arched backrest
+  \fill[gold!85!yellow] (-0.52,0.52) -- (-0.52,1.25) .. controls (-0.52,1.62) and (-0.18,1.82) .. (0,1.94)
+    .. controls (0.18,1.82) and (0.52,1.62) .. (0.52,1.25) -- (0.52,0.52) -- cycle;
+  \draw[gold!55!black,line width=0.7pt] (-0.52,0.52) -- (-0.52,1.25) .. controls (-0.52,1.62) and (-0.18,1.82) .. (0,1.94)
+    .. controls (0.18,1.82) and (0.52,1.62) .. (0.52,1.25) -- (0.52,0.52) -- cycle;
+  % velvet inner panel
+  \fill[rose!82!black] (-0.36,0.58) -- (-0.36,1.20) .. controls (-0.36,1.48) and (-0.12,1.64) .. (0,1.72)
+    .. controls (0.12,1.64) and (0.36,1.48) .. (0.36,1.20) -- (0.36,0.58) -- cycle;
+  % jewel accents
+  \fill[deepgreen] (0,1.81) circle (0.065);
+  \fill[white,opacity=0.6] (-0.02,1.83) circle (0.02);
+  \foreach \jx in {-0.26,0,0.26} \fill[gold!95!white] (\jx,1.32) circle (0.045);
+  % seat & legs
+  \fill[gold!75!brown] (-0.64,0.30) rectangle (-0.48,0.88) (0.48,0.30) rectangle (0.64,0.88);
+  \fill[rose!90!black] (-0.50,0.54) rectangle (0.50,0.74);
+  \fill[gold!90!yellow] (-0.68,0.84) rectangle (-0.44,0.94) (0.44,0.84) rectangle (0.68,0.94);
+  \fill[gold!90!yellow] (-0.56,0.48) rectangle (0.56,0.58);
+  \draw[gold!55!black,line width=0.55pt] (-0.64,0.30) rectangle (-0.48,0.88) (0.48,0.30) rectangle (0.64,0.88)
+    (-0.56,0.48) rectangle (0.56,0.58);
+\end{scope}}
+
+% ---------- hoopoe (Al-Hudhud) in flight with scroll: {x}{y}{scale}{dir 1|-1} ----------
+\newcommand{\hoopoe}[4]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]
+  % fanned rufous crest with black tips
+  \foreach \a in {32,48,64,80,96,112}{
+    \draw[orange!72!brown,line width={1.8pt*#3},line cap=round] (0.38,0.22) -- ++(\a:0.42);
+    \fill[ink] ($(0.38,0.22)+(\a:0.42)$) circle (0.042);}
+  % back wing (barred black & white)
+  \fill[ink!88] (-0.05,0.12) .. controls (-0.55,0.68) and (-1.05,0.78) .. (-1.28,0.52)
+    .. controls (-1.02,0.22) and (-0.55,0.06) .. (-0.05,0.04) -- cycle;
+  \draw[white,line width={1.3pt*#3}] (-0.38,0.38) -- (-0.98,0.52) (-0.30,0.24) -- (-0.96,0.34);
+  % warm cinnamon body & head
+  \fill[orange!58!sanddark] (-0.52,-0.02) .. controls (-0.15,0.24) and (0.28,0.26) .. (0.46,0.14)
+    .. controls (0.54,0.02) and (0.34,-0.16) .. (-0.08,-0.18) .. controls (-0.36,-0.18) and (-0.54,-0.10) .. (-0.52,-0.02) -- cycle;
+  \fill[orange!64!sanddark] (0.42,0.14) circle (0.16);
+  % tail feathers (black with white band)
+  \fill[ink!90] (-0.48,-0.04) -- (-1.12,-0.24) -- (-1.06,-0.08) -- (-0.48,0.02) -- cycle;
+  \draw[white,line width={1.5pt*#3}] (-0.84,-0.16) -- (-0.80,-0.05);
+  % front wing (sweeping down/back, barred black & white)
+  \fill[ink!88] (-0.02,0.04) .. controls (-0.36,0.54) and (-0.84,0.60) .. (-1.05,0.34)
+    .. controls (-0.74,0.06) and (-0.34,-0.06) .. (0.04,-0.06) -- cycle;
+  \draw[white,line width={1.3pt*#3}] (-0.28,0.26) -- (-0.82,0.38) (-0.20,0.12) -- (-0.78,0.18);
+  % slender curved beak
+  \draw[ink!85,line width={1.4pt*#3},line cap=round] (0.55,0.13) .. controls (0.82,0.12) .. (1.02,0.02);
+  % rolled golden royal letter held by beak
+  \fill[softgold] (0.80,-0.15) rectangle (1.14,0.02);
+  \draw[gold!80!black,line width=0.55pt] (0.80,-0.15) rectangle (1.14,0.02);
+  \fill[rose] (0.97,-0.065) circle (0.045);
+\end{scope}}
+
+% ---------- ant (Al-Namlah): {x}{y}{scale}{dir 1|-1} ----------
+\newcommand{\antfig}[4]{\begin{scope}[shift={(#1,#2)},scale=#3,xscale=#4]
+  \fill[black,opacity=0.14] (-0.05,-0.26) ellipse (0.62 and 0.06);
+  % six slender jointed legs
+  \draw[brown!38!black,line width={1.0pt*#3},line cap=round]
+    (-0.08,-0.03) -- (-0.24,-0.15) -- (-0.42,-0.25)
+    (0.04,-0.03)  -- (0.02,-0.16)  -- (-0.06,-0.26)
+    (0.16,-0.02)  -- (0.30,-0.14)  -- (0.44,-0.25)
+    (-0.04,0.02)  -- (-0.18,-0.12) -- (-0.32,-0.23)
+    (0.10,0.02)   -- (0.14,-0.13)  -- (0.14,-0.24)
+    (0.22,0.02)   -- (0.38,-0.10)  -- (0.52,-0.22);
+  % abdomen (gaster)
+  \fill[brown!42!black] (-0.38,0.08) ellipse (0.28 and 0.17);
+  \fill[gold!45!brown,opacity=0.35] (-0.40,0.14) ellipse (0.14 and 0.05);
+  % thorax
+  \fill[brown!50!black] (0.06,0.04) ellipse (0.18 and 0.11);
+  % head (stylized, dignified)
+  \fill[brown!42!black] (0.36,0.12) ellipse (0.15 and 0.12);
+  % curved antennae
+  \draw[brown!38!black,line width={0.85pt*#3},line cap=round]
+    (0.46,0.20) .. controls (0.60,0.34) .. (0.74,0.30)
+    (0.44,0.22) .. controls (0.54,0.40) .. (0.66,0.40);
+\end{scope}}
+
+% ---------- abstract swirling ember/wind form for the 'Ifrit (no face) ----------
+\newcommand{\jinnflame}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[rose!22,opacity=0.75] (0,0) .. controls (-0.65,0.45) and (-0.72,1.25) .. (-0.15,2.05)
+    .. controls (0.10,2.38) and (0.35,2.15) .. (0.25,1.72)
+    .. controls (0.68,1.25) and (0.55,0.40) .. (0,0) -- cycle;
+  \fill[gold!42!orange,opacity=0.72] (0,0.10) .. controls (-0.42,0.52) and (-0.46,1.15) .. (-0.06,1.75)
+    .. controls (0.32,1.20) and (0.36,0.50) .. (0,0.10) -- cycle;
+  \fill[softgold,opacity=0.82] (0,0.22) .. controls (-0.22,0.55) and (-0.18,1.02) .. (0.02,1.35)
+    .. controls (0.18,0.98) and (0.16,0.52) .. (0,0.22) -- cycle;
+  % dynamic swirl lines showing speed & force
+  \draw[rose!75!black,line width=0.9pt,opacity=0.75] (-0.52,0.42) .. controls (-0.15,0.68) and (0.28,0.62) .. (0.54,0.95);
+  \draw[gold!85!black,line width=0.9pt,opacity=0.80] (-0.44,1.05) .. controls (-0.05,1.30) and (0.22,1.28) .. (0.42,1.58);
+\end{scope}}
+
+% ---------- open radiant book/scroll: {x}{y}{scale} ----------
+\newcommand{\openbook}[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \shade[inner color=sun!65,outer color=skytop!0,opacity=0.75] (0,0.20) circle (0.78);
+  \fill[white] (0,0) .. controls (-0.22,0.10) and (-0.45,0.08) .. (-0.62,0.02) -- (-0.56,0.46)
+    .. controls (-0.38,0.52) and (-0.18,0.50) .. (0,0.40) -- cycle;
+  \fill[softgold] (0,0) .. controls (0.22,0.10) and (0.45,0.08) .. (0.62,0.02) -- (0.56,0.46)
+    .. controls (0.38,0.52) and (0.18,0.50) .. (0,0.40) -- cycle;
+  \draw[gold!75!black,line width=0.85pt] (0,0) -- (0,0.40)
+    (0,0) .. controls (-0.22,0.10) and (-0.45,0.08) .. (-0.62,0.02) -- (-0.56,0.46) .. controls (-0.38,0.52) and (-0.18,0.50) .. (0,0.40)
+    (0,0) .. controls (0.22,0.10) and (0.45,0.08) .. (0.62,0.02) -- (0.56,0.46) .. controls (0.38,0.52) and (0.18,0.50) .. (0,0.40);
+  \foreach \y in {0.14,0.24,0.34} {
+    \draw[ink!35,line width=0.4pt] (-0.48,\y) -- (-0.12,\y+0.02) (0.12,\y+0.02) -- (0.48,\y);}
+\end{scope}}
+
+% Panel 1 — Prophet Sulayman (AS) & His Armies [27:16–17]
+\newcommand{\PanelNamlA}{%
+\begin{storypanel}{8}{5.8}{1}{\lbl{«وَحُشِرَ لِسُلَيْمَانَ جُنُودُهُ مِنَ الْجِنِّ وَالْإِنْسِ وَالطَّيْرِ» [17]}{“Marshaled for Sulayman were his armies of jinn, men, and birds” [27:17]}}
+  \fill[sanddark!75] (0,1.1) -- (0,2.55) .. controls (2.5,2.85) and (5.5,2.45) .. (8,2.75) -- (8,1.1) -- cycle;
+  \fill[sand] (0,1.1) -- (0,2.05) .. controls (2.8,2.25) and (5.2,1.90) .. (8,2.15) -- (8,1.1) -- cycle;
+  % named medallion ONLY for Prophet Sulayman (peace be upon him)
+  \shade[inner color=sun!45,outer color=skytop!0,opacity=0.85] (4.0,4.55) circle (1.15);
+  \node[medal=deepgreen,minimum size=1.45cm,align=center] (sul) at (4.0,4.55) {\lbl{سليمان}{Sulayman}\\[-1pt]{\tiny\lbl{عليه السلام}{(AS)}}};
+  % birds overhead in formation
+  \bird{1.15}{4.85} \bird{1.65}{5.10} \bird{2.20}{4.90} \bird{5.55}{4.95} \bird{6.05}{5.12}
+  % ordered human ranks (faceless tiny standers + banners)
+  \stander{1.05}{1.62}{0.68}{1}{slate!55!white}
+  \stander{1.75}{1.62}{0.68}{1}{slate!55!white}
+  \stander{2.45}{1.62}{0.68}{1}{slate!55!white}
+  \foreach \hx in {1.05,1.75,2.45} {
+    \draw[brown!55!black,line width=0.9pt] ({\hx+0.22},1.62) -- ({\hx+0.22},2.95);
+    \fill[deepgreen!80] ({\hx+0.22},2.95) -- ({\hx+0.62},2.82) -- ({\hx+0.22},2.68) -- cycle;}
+  % abstract swirling wind/ember wisps representing unseen jinn ranks
+  \jinnflame{5.55}{1.65}{0.52}
+  \jinnflame{6.55}{1.62}{0.60}
+  \node[tag,deepgreen!80!black] at (1.85,1.35) {\lbl{الإنس}{Humans}};
+  \node[tag,rose!80!black] at (6.05,1.35) {\lbl{الجن}{Jinn}};
+  \node[tag,slate] at (1.70,4.45) {\lbl{الطير}{Birds}};
+  % candidate question pill (clear of badge corner and border in both AR & EN)
+  \node[rounded corners=3pt,fill=white,draw=gold!85,line width=0.6pt,inner xsep=4.5pt,inner ysep=2pt,font=\scriptsize\bfseries,text=gold!75!black]
+    at ({\ifEN 2.35\else 1.90\fi},5.42) {\lbl{ألا تُسمّى «سورة سليمان»؟}{Named “Surat Sulayman”?}};
+\end{storypanel}}
+
+% Panel 2 — The Hoopoe (Al-Hudhud) & Royal Letter [27:20–28]
+\newcommand{\PanelNamlB}{%
+\begin{storypanel}{8}{5.8}{2}{\lbl{«وَجِئْتُكَ مِن سَبَإٍ بِنَبَإٍ يَقِينٍ» — الهدهد الذكي ورسالته [22–28]}{“I bring you certain news from Saba'” — the hoopoe \& letter [27:22–28]}}
+  \sunat{1.05}{4.90}{0.78}
+  % distant hills & arches of Saba'
+  \fill[sanddark] (0,1.1) -- (0,2.30) .. controls (2.2,2.70) and (4.8,2.20) .. (8,2.50) -- (8,1.1) -- cycle;
+  \fill[sand] (0,1.1) -- (0,1.75) .. controls (3.0,1.95) and (5.5,1.65) .. (8,1.85) -- (8,1.1) -- cycle;
+  % small silhouette of Saba' palaces on far side
+  \fill[sanddark!70!brown] (0.55,2.05) rectangle (2.65,2.75);
+  \foreach \ax in {0.80,1.40,2.00} \fill[skybot] (\ax,2.05) -- (\ax,2.40) arc (180:0:0.18) -- ({\ax+0.36},2.05) -- cycle;
+  \fill[gold!65] (1.60,2.75) arc (0:180:0.42 and 0.28);
+  \node[tag,brown!55!black] at (1.60,1.68) {\lbl{مملكة سبأ}{Kingdom of Saba'}};
+  % dashed flight trajectory across the sky
+  \draw[slate!65,dashed,line width=0.9pt,-{Latex[length=2.2mm]}] (2.15,2.90) .. controls (3.20,3.65) and (4.20,3.85) .. (4.90,3.70);
+  % hero hoopoe carrying sealed letter
+  \hoopoe{4.55}{3.65}{1.35}{1}
+  \node[tag,deepgreen!80!black] at (5.60,2.30) {\lbl{رسالة التوحيد}{letter of}\\\lbl{من سليمان}{tawhid}};
+  \draw[ink!45,line width=0.5pt] (5.60,2.70) -- (5.82,3.42);
+  % candidate question pill
+  \node[rounded corners=3pt,fill=white,draw=gold!85,line width=0.6pt,inner xsep=4.5pt,inner ysep=2pt,font=\scriptsize\bfseries,text=gold!75!black]
+    at (3.15,5.38) {\lbl{أو «سورة الهدهد»؟}{Or “Surat Al-Hudhud”?}};
+\end{storypanel}}
+
+% Panel 3 — The Mighty 'Ifrit of the Jinn [27:39]
+\newcommand{\PanelNamlC}{%
+\begin{storypanel}{8}{5.8}{3}{\lbl{«قَالَ عِفْرِيتٌ مِنَ الْجِنِّ أَنَا آتِيكَ بِهِ قَبْلَ أَن تَقُومَ مِن مَّقَامِكَ» [39]}{“A mighty ʿIfrīt said: I will bring it before you rise” [27:39]}}
+  \fill[sanddark!80] (0,1.1) -- (0,2.20) .. controls (3,2.45) and (5,2.10) .. (8,2.30) -- (8,1.1) -- cycle;
+  \fill[sand] (0,1.1) -- (0,1.72) .. controls (3,1.88) and (5,1.65) .. (8,1.80) -- (8,1.1) -- cycle;
+  % towering abstract jinn power pillar (no face, purely elemental flame/wind)
+  \jinnflame{5.55}{1.65}{1.28}
+  % distant ornate throne being lifted across the distance
+  \throne{1.85}{1.75}{0.92}
+  % sweeping energy arc from throne toward jinn/council
+  \draw[-{Latex[length=2.8mm]},rose!80!black,line width=1.6pt,dashed] (2.65,3.25) .. controls (3.75,4.10) and (4.45,4.00) .. (4.95,3.55);
+  \node[tag,rose!80!black] at (3.75,4.28) {\lbl{«قويٌّ أمين»}{“strong \& trustworthy”}};
+  \node[tag,ink!75] at (2.35,1.38) {\lbl{قبل أن تقوم من مقامك}{before you rise}};
+  % candidate question pill
+  \node[rounded corners=3pt,fill=white,draw=gold!85,line width=0.6pt,inner xsep=4.5pt,inner ysep=2pt,font=\scriptsize\bfseries,text=gold!75!black]
+    at (2.30,5.38) {\lbl{أو «سورة العفريت»؟}{Or “Surat Al-ʿIfrīt”?}};
+\end{storypanel}}
+
+% Panel 4 — The One With Knowledge of the Book (Blink of an Eye) [27:40]
+\newcommand{\PanelNamlD}{%
+\begin{storypanel}{8}{5.8}{4}{\lbl{«قَالَ الَّذِي عِندَهُ عِلْمٌ مِنَ الْكِتَابِ أَنَا آتِيكَ بِهِ قَبْلَ أَن يَرْتَدَّ إِلَيْكَ طَرْفُكَ» [40]}{“I will bring it before your gaze returns” — blink of an eye [27:40]}}
+  \fill[sand] (0,1.1) rectangle (8,2.05);
+  % subtle dark-sky-to-light contrast to make the light beam glow
+  \shade[top color=slate!35,bottom color=skybot] (0,2.05) rectangle (8,5.8);
+  % faint dotted silhouette of throne vanishing from Saba' on far side
+  \begin{scope}[opacity=0.28]
+    \throne{1.15}{1.82}{0.72}
+  \end{scope}
+  \draw[slate!60,dashed,line width=0.7pt,rounded corners=3pt] (0.42,1.76) rectangle (1.88,3.26);
+  \node[tag,slate!85!black] at (1.15,1.42) {\lbl{سبأ (بعيداً)}{Saba' (far)}};
+  % dazzling beam of light flashing across the sky
+  \fill[sun!45,opacity=0.55] (1.80,2.45) -- (4.70,2.20) -- (4.70,3.15) -- (1.80,2.70) -- cycle;
+  \draw[-{Latex[length=3.2mm]},gold!95!orange,line width=2.2pt] (1.85,2.58) -- (4.65,2.68);
+  \draw[white,line width=0.9pt] (1.85,2.58) -- (4.45,2.67);
+  \sparkle{3.05}{3.02}{gold} \sparkle{3.95}{2.22}{white} \sparkle{4.85}{3.72}{gold}
+  % materialized radiant throne arrived immediately!
+  \throne{5.45}{1.75}{0.95}
+  % glowing open Book above
+  \openbook{3.45}{4.05}{0.82}
+  \node[tag,deepgreen!85!black,fill=white,fill opacity=0.82,text opacity=1,rounded corners=2pt,inner sep=2pt]
+    at (3.45,3.45) {\lbl{قبل ارتداد الطَّرْف!}{In the blink of an eye!}};
+  % candidate question pill
+  \node[rounded corners=3pt,fill=white,draw=gold!85,line width=0.6pt,inner xsep=4.5pt,inner ysep=2pt,font=\scriptsize\bfseries,text=gold!75!black]
+    at (2.25,5.38) {\lbl{أو «سورة العلم»؟}{Or “Surat Al-ʿIlm”?}};
+\end{storypanel}}
+
+% Panel 5 — Saba's Great Throne & Crystal-Glass Palace [27:23, 44]
+\newcommand{\PanelNamlE}{%
+\begin{storypanel}{8}{5.8}{5}{\lbl{«وَلَهَا عَرْشٌ عَظِيمٌ» … «صَرْحٌ مُمَرَّدٌ مِن قَوَارِيرَ» [23، 44]}{“A great throne” … “a palace paved smooth with glass” [27:23, 44]}}
+  % palace wall & grand arches in background
+  \fill[softgold!85!sand] (0,2.35) rectangle (8,5.8);
+  \foreach \ax in {0.45,2.45,4.45} {
+    \fill[skytop!80!white] (\ax,2.35) -- (\ax,3.75) .. controls (\ax,4.30) and ({\ax+0.45},4.55) .. ({\ax+0.78},4.72)
+      .. controls ({\ax+1.11},4.55) and ({\ax+1.56},4.30) .. ({\ax+1.56},3.75) -- ({\ax+1.56},2.35) -- cycle;
+    \draw[gold!75!black,line width=0.8pt] (\ax,2.35) -- (\ax,3.75) .. controls (\ax,4.30) and ({\ax+0.45},4.55) .. ({\ax+0.78},4.72)
+      .. controls ({\ax+1.11},4.55) and ({\ax+1.56},4.30) .. ({\ax+1.56},3.75) -- ({\ax+1.56},2.35);}
+  % shimmering crystal-glass floor looking like rippling water
+  \shade[top color=water!75!white,bottom color=slate!35] (0,1.1) rectangle (8,2.35);
+  \foreach \gx in {0.8,1.8,...,7.2} \draw[white,opacity=0.55,line width=0.6pt] (\gx,1.1) -- ({\gx+0.55},2.35);
+  \foreach \gy in {1.45,1.82,2.14} \draw[white,opacity=0.45,line width=0.5pt] (0,\gy) -- (8,\gy);
+  \ripples{0.8}{1.52}{2}{1.1} \ripples{4.5}{1.68}{2}{1.0}
+  % grand golden throne reflected on the glass floor
+  \throne{3.85}{2.22}{1.05}
+  \sparkle{2.65}{3.85}{gold} \sparkle{5.20}{3.90}{gold}
+  \node[tag,slate!90!black,fill=white,fill opacity=0.82,text opacity=1,rounded corners=2pt,inner sep=2pt]
+    at (3.90,1.52) {\lbl{صرحٌ زجاجيٌّ يُظَنُّ ماءً}{glass floor mistaken for water}};
+  % candidate question pill
+  \node[rounded corners=3pt,fill=white,draw=gold!85,line width=0.6pt,inner xsep=4.5pt,inner ysep=2pt,font=\scriptsize\bfseries,text=gold!75!black]
+    at (2.35,5.38) {\lbl{أو «سورة العرش»؟}{Or “Surat Al-ʿArsh”?}};
+\end{storypanel}}
+
+% Panel 6 (THE CLIMAX) — Yet Allah Named It: Surat Al-Naml (The Ant)! [27:18–19]
+\newcommand{\PanelNamlF}{%
+\begin{storypanel}{8}{5.8}{6}{\lbl{«قَالَتْ نَمْلَةٌ يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ» — فسمّاها الله «سورة النمل»! [18]}{“An ant said: O ants, enter your homes!” — Allah named it Surat Al-Naml! [27:18]}}
+  % warm sunlit spotlight glow for the true namesake
+  \shade[top color=softgold,bottom color=softgreen] (0,1.1) rectangle (8,5.8);
+  \sunat{1.05}{4.95}{0.75}
+  % distant army dust & tiny banners approaching on the far horizon
+  \fill[sanddark!85] (0,1.1) -- (0,2.55) .. controls (2.2,2.75) and (4.5,2.45) .. (8,2.65) -- (8,1.1) -- cycle;
+  \foreach \bx in {0.55,1.00,1.45,1.90} {
+    \draw[ink!45,line width=0.6pt] (\bx,2.55) -- (\bx,3.10);
+    \fill[slate!55] (\bx,3.10) -- ({\bx+0.28},3.02) -- (\bx,2.94) -- cycle;}
+  \node[tag,ink!60] at (1.35,3.40) {\lbl{جيشٌ ضخم}{vast army}};
+  % foreground earthy anthill & valley ground
+  \fill[earth!75!sand] (0,1.1) -- (0,1.95) .. controls (2.8,2.10) and (4.8,2.65) .. (6.5,2.45) .. controls (7.3,2.35) .. (8,2.10) -- (8,1.1) -- cycle;
+  % anthill entrance hole
+  \fill[brown!30!black] (6.95,1.62) ellipse (0.36 and 0.16);
+  % neat trail of tiny fellow ants marching safely into their home
+  \antfig{4.55}{1.55}{0.48}{1}
+  \antfig{5.45}{1.58}{0.48}{1}
+  \antfig{6.25}{1.60}{0.46}{1}
+  % HERO ANT standing bravely on top of the mound warning her community!
+  \antfig{3.35}{2.42}{1.15}{1}
+  \node[bubble,draw=deepgreen,fill=white,callout absolute pointer={(3.75,2.75)}]
+    at (4.70,3.82) {\lbl{\textbf{ادخلوا مساكنكم!}}{\textbf{Enter your homes!}}};
+  % celebratory gold-green namesake banner at top!
+  \node[rounded corners=4pt,fill=deepgreen,text=white,draw=gold,line width=1.1pt,inner xsep=6pt,inner ysep=3pt,font=\footnotesize\bfseries,drop shadow={opacity=0.22}]
+    at (4.00,5.28) {\lbl{بل سُمّيت: «سورة النمل»!}{Yet named: “Surat Al-Naml”!}};
+  \sparkle{2.15}{4.58}{gold} \sparkle{6.35}{4.58}{gold}
+\end{storypanel}}
+
+\newcommand{\PanelsNamlStory}{%
+\begin{LTR}
+\ifEN
+\PanelNamlA\hspace{4mm}\PanelNamlB\\[4mm]
+\PanelNamlC\hspace{4mm}\PanelNamlD\\[4mm]
+\PanelNamlE\hspace{4mm}\PanelNamlF
+\else
+\PanelNamlB\hspace{4mm}\PanelNamlA\\[4mm]
+\PanelNamlD\hspace{4mm}\PanelNamlC\\[4mm]
+\PanelNamlF\hspace{4mm}\PanelNamlE
+\fi
+\end{LTR}}
+
+\newcommand{\FigNamlStory}{%
+\begin{figure}[p]
+\centering
+\PanelsNamlStory
+\caption{\lbl{خمس قصصٍ ومعجزاتٍ عظيمة في سورة النمل كان كلٌّ منها جديراً بأن تُسمّى السورة به، ثم جاءت اللوحة السادسة لتكشف الاختيار الإلهي: «سورة النمل» (تُقرأ من اليمين إلى اليسار). النبي سليمان عليه السلام ممثَّل بدائرة اسمه فقط، ولا ملامح في الرسوم. [النمل: 17–44]}{Five awe-inspiring stories and miracles in Surat Al-Naml, each grand enough to name a surah — followed by Panel 6 revealing Allah's choice: “Surat Al-Naml” (read left to right). Prophet Sulayman (peace be upon him) appears only as a named circle; people have no faces. [An-Naml 27:17–44]}}
+\label{fig:namlstory}
+\end{figure}}
+
+% =====================================================================
+%  PAPER 4 — Quantitative reflection diagram (Full Book, Further Study):
+%  Top: Orders of magnitude of speed in Surat Al-Naml (log scale)
+%  Bottom: Small steady deed overtaking a huge one-time burst over time
+% =====================================================================
+\newcommand{\DiagNamlScale}{%
+\begin{figure}[htbp]
+\centering
+\begin{LTR}
+\begin{tikzpicture}[
+  lblst/.style={font=\scriptsize\bfseries,align=center},
+  sub/.style={font=\scriptsize,ink!70,align=center}]
+  % --- PART A: Log speed scale (10^-2 to 10^8 m/s -> x = 0 to 14.5) ---
+  % x(v) = 1.45 * (log10(v) + 2)
+  \node[font=\small\bfseries,deepgreen,anchor=center] at (7.4,7.25)
+    {\lbl{(أ) مقياس السرعة والقوة في سورة النمل (مقياس لوغاريتمي)}{(A) Scale of speed \& spectacle in Surat Al-Naml (log scale)}};
+  \draw[ink!45,line width=0.8pt] (0,4.75) -- (14.8,4.75);
+  \foreach \xx/\t in {0/{$10^{-2}$},2.9/{$10^{0}$},5.8/{$10^{2}$},8.7/{$10^{4}$},11.6/{$10^{6}$},14.5/{$10^{8}$}} {
+    \draw[ink!45] (\xx,4.75) -- ++(0,-0.12) node[below,font=\scriptsize,ink!70] {\t};
+    \draw[ink!10,line width=0.4pt] (\xx,4.82) -- (\xx,6.75);}
+  \node[font=\scriptsize,ink!60] at (7.4,3.88) {\lbl{السرعة التقريبية بالمتر في الثانية (كل قفزة = 100 ضعف)}{Approximate speed in m/s (each tick = 100× faster)}};
+  % markers on log scale
+  % Ant: ~0.05 m/s -> log10 = -1.30 -> x = 1.01
+  \fill[deepgreen] (1.01,5.15) circle (0.14);
+  \node[lblst,deepgreen,anchor=south] at (1.01,5.34) {\lbl{النملة}{The Ant}};
+  \node[sub,anchor=south] at (1.01,5.84) {\lbl{نحو \textenglish{0.05} م/ث}{$\sim 0.05$\,m/s}};
+  \node[rounded corners=2pt,fill=softgreen,draw=deepgreen,line width=0.6pt,font=\scriptsize\bfseries,text=deepgreen,inner sep=2pt]
+    at (1.01,6.62) {\lbl{اسم السورة!}{Surah's name!}};
+  % Hoopoe: ~10 m/s -> log10 = 1.0 -> x = 4.35
+  \fill[gold!90!black] (4.35,5.15) circle (0.12);
+  \node[lblst,gold!75!black,anchor=south] at (4.35,5.34) {\lbl{الهدهد}{Hoopoe}};
+  \node[sub,anchor=south] at (4.35,5.84) {\lbl{نحو 10 م/ث}{$\sim 10$\,m/s}};
+  % 'Ifrit: ~200-600 m/s -> log10 = 2.3..2.8 -> x = 6.23..6.96
+  \fill[rose!75,rounded corners=2pt] (6.15,5.03) rectangle (7.05,5.27);
+  \node[lblst,rose,anchor=south] at (6.60,5.34) {\lbl{عفريت الجن}{ʿIfrīt}};
+  \node[sub,anchor=south] at (6.60,5.84) {\lbl{قبل قيامك}{before rising}};
+  % Blink of an eye: ~5e6 - 2e7 m/s -> log10 = 6.7..7.3 -> x = 12.6..13.5
+  \fill[slate!85,rounded corners=2pt] (12.40,5.03) rectangle (13.65,5.27);
+  \node[lblst,slate,anchor=south] at (12.95,5.34) {\lbl{علم من الكتاب}{Knowledge of Book}};
+  \node[sub,anchor=south] at (12.95,5.84) {\lbl{ارتداد الطرف}{blink of an eye}};
+  % light speed tick at c = 3e8 -> log10 = 8.48 -> x = 15.1 (arrow at right edge)
+  \draw[-{Latex[length=2mm]},gold!80!black,line width=0.9pt] (13.80,5.15) -- (14.80,5.15);
+  \node[font=\tiny\bfseries,gold!70!black,anchor=south] at (14.45,5.25) {$c$};
+
+  % --- separator ---
+  \draw[ink!18,dashed] (0,3.52) -- (14.8,3.52);
+
+  % --- PART B: Cumulative good deeds over 1 year (days 0..365 -> x = 0..14.0) ---
+  \node[font=\small\bfseries,deepgreen,anchor=center] at (7.6,3.20)
+    {\lbl{(ب) القليل الدائم يغلب الكثير المنقطع (مثال توضيحي خلال سنة)}{(B) Small steady deeds overtake rare bursts (illustrative 1-year curve)}};
+  \draw[-{Latex[length=2mm]},ink!55,line width=0.8pt] (0.8,0.4) -- (14.2,0.4) node[right,font=\scriptsize,ink!70] {\lbl{الأيام}{Days}};
+  \draw[-{Latex[length=2mm]},ink!55,line width=0.8pt] (0.8,0.4) -- (0.8,2.65) node[above,font=\scriptsize,ink!70] {\lbl{مجموع العمل}{Total}};
+  % ticks: day 0 (x=0.8), day 100 (x=4.4), day 200 (x=8.0), day 365 (x=13.94)
+  \foreach \xx/\d in {4.4/{100},8.0/{200},13.94/{365}} {
+    \draw[ink!45] (\xx,0.4) -- ++(0,-0.10) node[below,font=\scriptsize,ink!70] {\d};}
+  % Curve 1: Heroic burst of 100 on day 1, then stops (y = 0.4 + 0.56 = 0.96)
+  \draw[rose,dashed,line width=1.4pt] (0.8,0.4) -- (1.05,0.96) -- (13.94,0.96);
+  \node[font=\scriptsize\bfseries,rose,anchor=south] at (10.8,1.06) {\lbl{دفعةٌ كبيرة منقطعة (100 مرةً واحدة)}{Rare big burst (100 once, then stops)}};
+  % Curve 2: Small steady ant-deed of 1/day -> reaches 365 at y = 0.4 + 2.04 = 2.44
+  \draw[deepgreen,line width=1.8pt] (0.8,0.4) -- (13.94,2.44);
+  \fill[gold!90!black] (4.4,0.96) circle (0.10);
+  \node[font=\scriptsize\bfseries,gold!70!black,anchor=south] at (4.4,1.12) {\lbl{نقطة التجاوز}{overtakes}};
+  \node[font=\scriptsize\bfseries,deepgreen,anchor=east] at (13.6,2.62) {\lbl{قليلٌ دائم (1 يومياً = 365 في السنة!)}{Small \& steady (1/day = 365/yr!)}};
+\end{tikzpicture}
+\end{LTR}
+\caption{\lbl{(أ) الفارق الهائل في مقياس السرعة والقوة داخل سورة النمل، ومع ذلك اختار الله اسم النملة. (ب) مثالٌ حسابي بسيط لمعنى «أدومها وإن قل»: عملٌ صغير مستمر (وحدة يومياً) يتجاوز دفعةً كبيرة منقطعة (100 وحدة مرةً واحدة) في اليوم المئة، ويبلغ 365 في سنة واحدة.}{(A) The vast orders of magnitude of speed and spectacle inside Surat Al-Naml — yet Allah named the surah after the ant. (B) A simple illustration of “most consistent, even if small”: a tiny steady deed (1 unit/day) overtakes a rare burst of 100 units on day 100 and reaches 365 in a single year.}}
+\label{fig:namlscale}
 \end{figure}}
