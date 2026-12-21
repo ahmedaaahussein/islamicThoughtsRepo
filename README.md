@@ -2,17 +2,18 @@
 
 <div dir="rtl">
 
-ثلاث خواطر قصيرة في القرآن والسنة، لكلٍّ منها صفحة واحدة مختصرة، وكتاب كامل فيه النصوص والشرح والرسوم والمصادر.
+أربع خواطر قصيرة في القرآن والسنة، لكلٍّ منها صفحة واحدة مختصرة، وكتاب كامل فيه النصوص والشرح والرسوم والمصادر.
 
 </div>
 
-Three short reflections on the Qur'an and Sunnah. Each has a one-page summary, and there is a full book with the texts, explanation, illustrations and sources, in Arabic and English.
+Four short reflections on the Qur'an and Sunnah. Each has a one-page summary, and there is a full book with the texts, explanation, illustrations and sources, in Arabic and English.
 
 | | الخاطرة · Reflection | صفحة واحدة · One page | الكتاب الكامل · Full book |
 |---|---|---|---|
 | 1 | **ثلاثية الكسب** · The Threefold Use of Wealth<br><sub>أخبر القرآنُ قارونَ كيف يستعمل ماله، ويُرينا حديثٌ نبويّ مزارعاً يفعل ذلك أثلاثاً · The Qur'an told Qarun how to use wealth (Al-Qasas 28:77); a hadith shows a farmer doing it in thirds (Muslim 2984)</sub> | [عربي](pdf/onePagers/1_threefoldWealth_ar.pdf) · [English](pdf/onePagers/1_threefoldWealth_en.pdf) | Chapter 1 |
 | 2 | **غرس الفسيلة** · Planting the Seedling<br><sub>ماذا لو لم تقم الساعة في حياتي؟ · What if the Hour doesn't come in my lifetime? Death as each person's "minor Qiyamah"</sub> | [عربي](pdf/onePagers/2_plantingTheSeedling_ar.pdf) · [English](pdf/onePagers/2_plantingTheSeedling_en.pdf) | Chapter 2 |
 | 3 | **ماذا لو لم يُخلق عيسى؟** · What If Jesus (ʿĪsā) Had Not Been Created?<br><sub>لماذا خلقه الله من غير أب · Why Allah created him without a father: a birth without a father doesn't make him God (Adam had neither parent), and it is the last of the four ways Allah creates people</sub> | [عربي](pdf/onePagers/3_creationOfIsa_ar.pdf) · [English](pdf/onePagers/3_creationOfIsa_en.pdf) | Chapter 3 |
+| 4 | **لماذا سُمّيت سورة النمل؟** · Why Was Surat Al-Naml Named After the Ant?<br><sub>مِن جيش سليمان وعرش سبأ إلى نملةٍ صغيرة تُتقن عملها · Amid Sulayman's armies, the hoopoe, the ʿIfrīt, and a throne brought in the blink of an eye, Allah named the surah after the ant — echoing "the most consistent deeds, even if small" (Bukhari 6465; Muslim 782, 783)</sub> | [عربي](pdf/onePagers/4_whySuratAlNaml_ar.pdf) · [English](pdf/onePagers/4_whySuratAlNaml_en.pdf) | Chapter 4 |
 
 **Simple story booklet (kids & families):** [الكتيّب المبسّط بالعربية](pdf/familyStories_ar.pdf) · [Simple booklet in English](pdf/familyStories_en.pdf)
 

@@ -3,7 +3,7 @@
 %  Build one page with, e.g. (run twice: the header bar uses
 %  "remember picture", which needs a second pass):
 %    xelatex -jobname=onePager1_ar "\def\lang{ar}\def\topic{1}\input{onePager}"
-%  \lang = ar | en ;  \topic = 1 | 2 | 3
+%  \lang = ar | en ;  \topic = 1 | 2 | 3 | 4
 %  Each build must give EXACTLY one A4 page.
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
@@ -77,6 +77,15 @@
   \PanelCloudC\hspace{4mm}\PanelCloudB\hspace{4mm}\PanelCloudA\\[4mm]
   \PanelCloudF\hspace{4mm}\PanelCloudE\hspace{4mm}\PanelCloudD
   \fi}
+% the six Surat Al-Naml panels as 3 columns x 2 rows (reading order follows the language)
+\newcommand{\NamlGrid}{%
+  \ifEN
+  \PanelNamlA\hspace{4mm}\PanelNamlB\hspace{4mm}\PanelNamlC\\[4mm]
+  \PanelNamlD\hspace{4mm}\PanelNamlE\hspace{4mm}\PanelNamlF
+  \else
+  \PanelNamlC\hspace{4mm}\PanelNamlB\hspace{4mm}\PanelNamlA\\[4mm]
+  \PanelNamlF\hspace{4mm}\PanelNamlE\hspace{4mm}\PanelNamlD
+  \fi}
 
 % ---------- source boxes (verse / hadith) ----------
 \tcbset{tbbase/.style={enhanced,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=7pt,bottom=5pt,
@@ -110,10 +119,10 @@
     \fill[gold] ([yshift=-0.85cm]current page.north west) rectangle ([yshift=-0.93cm]current page.north east);
     \ifEN
     \node[deepgreen,font=\small\bfseries,anchor=west] at ([xshift=1.5cm,yshift=-0.43cm]current page.north west) {Islamic Reflections};
-    \node[gold!90!black,font=\small\bfseries,anchor=east] at ([xshift=-1.5cm,yshift=-0.43cm]current page.north east) {Reflection #1 of 3};
+    \node[gold!90!black,font=\small\bfseries,anchor=east] at ([xshift=-1.5cm,yshift=-0.43cm]current page.north east) {Reflection #1 of 4};
     \else
     \node[deepgreen,font=\small\bfseries,anchor=east] at ([xshift=-1.5cm,yshift=-0.43cm]current page.north east) {\RL{خواطر إسلامية}};
-    \node[gold!90!black,font=\small\bfseries,anchor=west] at ([xshift=1.5cm,yshift=-0.43cm]current page.north west) {\RL{الخاطرة #1 من 3}};
+    \node[gold!90!black,font=\small\bfseries,anchor=west] at ([xshift=1.5cm,yshift=-0.43cm]current page.north west) {\RL{الخاطرة #1 من 4}};
     \fi
   \end{tikzpicture}\par\vspace{-0.6\baselineskip}%
   {\fontsize{23}{28}\selectfont\bfseries\color{deepgreen}#2\par}
@@ -207,5 +216,30 @@
 \gap{6pt}
 {\briefsize\BriefThree}
 \topicfoot{3}
+\or
+% =====================================================================
+%  TOPIC 4 — why Surat Al-Naml was named after the ant
+% =====================================================================
+\renewcommand{\srcsize}{\large}\renewcommand{\meansize}{\small}\renewcommand{\briefsize}{\small}%
+\topichead{4}{\lbl{لماذا سُمّيت سورة النمل؟}{Why Was Surat Al-Naml Named After the Ant?}}{\lbl{مِن جيش سليمان وعرش سبأ إلى نملةٍ صغيرة تُتقن عملها}{from Sulayman's armies and Saba's throne to one tiny ant doing its best}}
+\gap{2pt}
+\begin{textbox}{deepgreen}{\lbl{[النمل: 18] — موقف النملة الذي حملت السورة اسمه}{An-Naml 27:18 — the ant's small, faithful act that gave the surah its name}}
+\ifEN\QB{حَتَّىٰ إِذَا أَتَوْا عَلَىٰ وَادِ النَّمْلِ قَالَتْ نَمْلَةٌ يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ لَا يَحْطِمَنَّكُمْ سُلَيْمَانُ وَجُنُودُهُ وَهُمْ لَا يَشْعُرُونَ}
+\Meaning{“Until, when they came upon the valley of the ants, an ant said: ‘O ants, enter your dwellings so that Sulayman and his armies do not crush you while they do not perceive.’”}
+\else{\Q{حَتَّىٰ إِذَا أَتَوْا عَلَىٰ وَادِ النَّمْلِ قَالَتْ نَمْلَةٌ يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ لَا يَحْطِمَنَّكُمْ سُلَيْمَانُ وَجُنُودُهُ وَهُمْ لَا يَشْعُرُونَ}\par}\fi
+\end{textbox}
+\begin{textbox}{gold}{\lbl{[صحيح البخاري: 6465؛ صحيح مسلم: 782، 783] — ميزان الله في الأعمال}{Sahih al-Bukhari 6465; Sahih Muslim 782, 783 — Allah's scale of deeds}}
+\ifEN\begin{Arabic}سُئِلَ النَّبِيُّ \pbuh: أَيُّ الأَعْمَالِ أَحَبُّ إِلَى اللَّهِ؟ قَالَ: «أَدْوَمُهَا وَإِنْ قَلَّ». وَقَالَ: «اكْلَفُوا مِنَ الأَعْمَالِ مَا تُطِيقُونَ»\end{Arabic}
+\Meaning{The Prophet \pbuh{} was asked: “Which deeds are most beloved to Allah?” He said: “The most consistent of them, even if small.” And he said: “Take on only the deeds you can sustain.”}
+\else{سُئِلَ النَّبِيُّ \pbuh: أَيُّ الأَعْمَالِ أَحَبُّ إِلَى اللَّهِ؟ قَالَ: «أَدْوَمُهَا وَإِنْ قَلَّ». وَقَالَ: «اكْلَفُوا مِنَ الأَعْمَالِ مَا تُطِيقُونَ»\par}\fi
+\end{textbox}
+\gap{3pt}
+\teaser{\lbl{خمس قصصٍ ومعجزاتٍ عظيمة في سورة النمل — ثم الاختيار الإلهي لاسم السورة في المشهد السادس}{Five grand stories and miracles in Surat Al-Naml — and Allah's chosen name in Scene 6}}
+{\centering\fit[25.2cm]{0.98\linewidth}{\NamlGrid}\par}
+\gap{4pt}
+{\briefsize\BriefFour}
+\gap{2pt}
+\teaser{\lbl{وفي الكتاب الكامل: سائر قصص السورة، وبلاغة قول النملة، ومقارنة مقياس السرعة والقليل الدائم}{In the full book: all the surah's stories, the ant's eloquence, and the scale of speed vs. steady deeds}}
+\topicfoot{4}
 \fi
 \end{document}

@@ -21,8 +21,8 @@ try {
         1..2 | ForEach-Object { xelatex -interaction=nonstopmode "-jobname=$job" "\def\lang{$l}\input{familyStories}" | Out-Null }
         Copy-Item "$job.pdf" (Join-Path $out "$job.pdf") -Force
     }
-    $names = @{ 1 = 'threefoldWealth'; 2 = 'plantingTheSeedling'; 3 = 'creationOfIsa' }
-    foreach ($t in 1..3) {
+    $names = @{ 1 = 'threefoldWealth'; 2 = 'plantingTheSeedling'; 3 = 'creationOfIsa'; 4 = 'whySuratAlNaml' }
+    foreach ($t in 1..4) {
         foreach ($l in 'ar', 'en') {
             $job = "onePager$t`_$l"
             # twice: the header bar uses "remember picture"
