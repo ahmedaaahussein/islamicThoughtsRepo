@@ -816,8 +816,8 @@
   % named medallion ONLY for Prophet Sulayman (peace be upon him)
   \shade[inner color=sun!45,outer color=skytop!0,opacity=0.85] (4.0,4.55) circle (1.15);
   \node[medal=deepgreen,minimum size=1.45cm,align=center] (sul) at (4.0,4.55) {\lbl{سليمان}{Sulayman}\\[-1pt]{\tiny\lbl{عليه السلام}{(AS)}}};
-  % birds overhead in formation
-  \bird{1.15}{4.85} \bird{1.65}{5.10} \bird{2.20}{4.90} \bird{5.55}{4.95} \bird{6.05}{5.12}
+  % birds overhead in formation (clear of top question pill in both AR & EN)
+  \bird{1.15}{4.66} \bird{1.65}{4.82} \bird{2.20}{4.68} \bird{5.55}{4.88} \bird{6.05}{5.04}
   % ordered human ranks (faceless tiny standers + banners)
   \stander{1.05}{1.62}{0.68}{1}{slate!55!white}
   \stander{1.75}{1.62}{0.68}{1}{slate!55!white}
@@ -833,7 +833,7 @@
   \node[tag,slate] at (1.70,4.45) {\lbl{الطير}{Birds}};
   % candidate question pill (clear of badge corner and border in both AR & EN)
   \node[rounded corners=3pt,fill=white,draw=gold!85,line width=0.6pt,inner xsep=4.5pt,inner ysep=2pt,font=\scriptsize\bfseries,text=gold!75!black]
-    at ({\ifEN 2.35\else 1.90\fi},5.42) {\lbl{ألا تُسمّى «سورة سليمان»؟}{Named “Surat Sulayman”?}};
+    at ({\ifEN 2.35\else 1.90\fi},5.45) {\lbl{ألا تُسمّى «سورة سليمان»؟}{Named “Surat Sulayman”?}};
 \end{storypanel}}
 
 % Panel 2 — The Hoopoe (Al-Hudhud) & Royal Letter [27:20–28]
@@ -870,7 +870,7 @@
   \throne{1.85}{1.75}{0.92}
   % sweeping energy arc from throne toward jinn/council
   \draw[-{Latex[length=2.8mm]},rose!80!black,line width=1.6pt,dashed] (2.65,3.25) .. controls (3.75,4.10) and (4.45,4.00) .. (4.95,3.55);
-  \node[tag,rose!80!black] at (3.75,4.28) {\lbl{«قويٌّ أمين»}{“strong \& trustworthy”}};
+  \node[tag,rose!80!black] at (3.75,4.28) {\lbl{«لَقَوِيٌّ أَمِينٌ»}{“strong \& trustworthy”}};
   \node[tag,ink!75] at (2.35,1.38) {\lbl{قبل أن تقوم من مقامك}{before you rise}};
   % candidate question pill
   \node[rounded corners=3pt,fill=white,draw=gold!85,line width=0.6pt,inner xsep=4.5pt,inner ysep=2pt,font=\scriptsize\bfseries,text=gold!75!black]
@@ -977,7 +977,7 @@
 \begin{figure}[p]
 \centering
 \PanelsNamlStory
-\caption{\lbl{خمس قصصٍ ومعجزاتٍ عظيمة في سورة النمل كان كلٌّ منها جديراً بأن تُسمّى السورة به، ثم جاءت اللوحة السادسة لتكشف الاختيار الإلهي: «سورة النمل» (تُقرأ من اليمين إلى اليسار). النبي سليمان عليه السلام ممثَّل بدائرة اسمه فقط، ولا ملامح في الرسوم. [النمل: 17–44]}{Five awe-inspiring stories and miracles in Surat Al-Naml, each grand enough to name a surah — followed by Panel 6 revealing Allah's choice: “Surat Al-Naml” (read left to right). Prophet Sulayman (peace be upon him) appears only as a named circle; people have no faces. [An-Naml 27:17–44]}}
+\caption{\lbl{خمس قصصٍ ومعجزاتٍ عظيمة في سورة النمل كان كلٌّ منها جديراً بأن تُسمّى السورة به، ثم جاءت اللوحة السادسة لتكشف الاختيار الإلهي: «سورة النمل» (تُقرأ من اليمين إلى اليسار). النبي سليمان عليه السلام ممثَّل بدائرة اسمه فقط، ولا ملامح في الرسوم. \mbox{[النمل: 17–44]}}{Five awe-inspiring stories and miracles in Surat Al-Naml, each grand enough to name a surah — followed by Panel 6 revealing Allah's choice: “Surat Al-Naml” (read left to right). Prophet Sulayman (peace be upon him) appears only as a named circle; people have no faces. [An-Naml 27:17–44]}}
 \label{fig:namlstory}
 \end{figure}}
 
@@ -995,12 +995,12 @@
   sub/.style={font=\scriptsize,ink!70,align=center}]
   % --- PART A: Log speed scale (10^-2 to 10^8 m/s -> x = 0 to 14.5) ---
   % x(v) = 1.45 * (log10(v) + 2)
-  \node[font=\small\bfseries,deepgreen,anchor=center] at (7.4,7.25)
+  \node[font=\small\bfseries,deepgreen,anchor=center] at (7.4,7.48)
     {\lbl{(أ) مقياس السرعة والقوة في سورة النمل (مقياس لوغاريتمي)}{(A) Scale of speed \& spectacle in Surat Al-Naml (log scale)}};
   \draw[ink!45,line width=0.8pt] (0,4.75) -- (14.8,4.75);
   \foreach \xx/\t in {0/{$10^{-2}$},2.9/{$10^{0}$},5.8/{$10^{2}$},8.7/{$10^{4}$},11.6/{$10^{6}$},14.5/{$10^{8}$}} {
     \draw[ink!45] (\xx,4.75) -- ++(0,-0.12) node[below,font=\scriptsize,ink!70] {\t};
-    \draw[ink!10,line width=0.4pt] (\xx,4.82) -- (\xx,6.75);}
+    \draw[ink!10,line width=0.4pt] (\xx,4.82) -- (\xx,6.92);}
   \node[font=\scriptsize,ink!60] at (7.4,3.88) {\lbl{السرعة التقريبية بالمتر في الثانية (كل قفزة = 100 ضعف)}{Approximate speed in m/s (each tick = 100× faster)}};
   % markers on log scale
   % Ant: ~0.05 m/s -> log10 = -1.30 -> x = 1.01
@@ -1008,7 +1008,7 @@
   \node[lblst,deepgreen,anchor=south] at (1.01,5.34) {\lbl{النملة}{The Ant}};
   \node[sub,anchor=south] at (1.01,5.84) {\lbl{نحو \textenglish{0.05} م/ث}{$\sim 0.05$\,m/s}};
   \node[rounded corners=2pt,fill=softgreen,draw=deepgreen,line width=0.6pt,font=\scriptsize\bfseries,text=deepgreen,inner sep=2pt]
-    at (1.01,6.62) {\lbl{اسم السورة!}{Surah's name!}};
+    at (1.01,6.84) {\lbl{اسم السورة!}{Surah's name!}};
   % Hoopoe: ~10 m/s -> log10 = 1.0 -> x = 4.35
   \fill[gold!90!black] (4.35,5.15) circle (0.12);
   \node[lblst,gold!75!black,anchor=south] at (4.35,5.34) {\lbl{الهدهد}{Hoopoe}};
