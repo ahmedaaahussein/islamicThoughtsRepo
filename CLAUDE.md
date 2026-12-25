@@ -5,8 +5,9 @@ Personal, public repo (CC0). The site is GitHub Pages from `main`; the PDFs are 
 ## Every change, in this order
 
 1. Branch from `main`; one change per branch.
-2. Edit the sources in `notes/2026-11_threeNotebookPages/` and, if needed, `index.html`,
-   `en/index.html` and `README.md`. Make every change in both Arabic and English.
+2. Edit the sources in `notes/2026-11_threeNotebookPages/` or standalone guides such as
+   `notes/2026-12_surahAlHujurat/surahAlHujurat.tex` (built into `pdf/guides/`), and, if needed,
+   `index.html`, `en/index.html` and `README.md`. Make every change in both Arabic and English.
 3. Build: `.\build.ps1`. If the PDFs changed, bump the `?v=` tag on the landing-page links.
 4. Check: `python check.py`. It must print `OK`.
 5. Open a PR.

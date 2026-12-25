@@ -24,7 +24,7 @@
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0}}
+\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0},pdfauthor={}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -62,6 +62,15 @@
   \renewcommand{\RL}[1]{\origRL{\arabicfont #1}}
 \fi
 \newcommand{\pbuh}{\AR{ﷺ}}
+\ifcase\topic\or
+  \ifEN\hypersetup{pdftitle={The Threefold Use of Wealth — Islamic Reflections},pdfauthor={}}\else\hypersetup{pdftitle={ثلاثية الكسب — خواطر إسلامية},pdfauthor={}}\fi
+\or
+  \ifEN\hypersetup{pdftitle={Planting the Seedling — Islamic Reflections},pdfauthor={}}\else\hypersetup{pdftitle={غرس الفسيلة — خواطر إسلامية},pdfauthor={}}\fi
+\or
+  \ifEN\hypersetup{pdftitle={What If Jesus (ʿĪsā) Had Not Been Created? — Islamic Reflections},pdfauthor={}}\else\hypersetup{pdftitle={ماذا لو لم يُخلق عيسى؟ — خواطر إسلامية},pdfauthor={}}\fi
+\or
+  \ifEN\hypersetup{pdftitle={Why Was Surat Al-Naml Named After the Ant? — Islamic Reflections},pdfauthor={}}\else\hypersetup{pdftitle={لماذا سُمّيت سورة النمل؟ — خواطر إسلامية},pdfauthor={}}\fi
+\fi
 
 % \fit[natural width]{target width}{content}: typeset the content in a
 % left-to-right minipage of its natural width, then scale it to the target.

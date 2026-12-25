@@ -28,12 +28,13 @@ Four short reflections on the Qur'an and Sunnah. Each has a one-page summary, an
 | Path | What |
 |---|---|
 | `index.html`, `en/index.html`, `assets/site.css` | Landing pages (Arabic, English) for GitHub Pages; served from the repo root once Pages is turned on |
-| `pdf/` | The finished PDFs and share images (built by `build.ps1`) |
+| `pdf/` | The finished PDFs and share images (`pdf/onePagers/` for numbered reflections, `pdf/guides/` for standalone topic/surah guides, `pdf/share/` for share PNGs — all built by `build.ps1`) |
 | `notes/2026-11_threeNotebookPages/threeNotebookPages.tex` | Arabic full book |
 | `notes/2026-11_threeNotebookPages/threeNotebookPages_en.tex` | English full book |
 | `notes/2026-11_threeNotebookPages/onePager.tex` | One-page summaries (one source, built per topic and language) |
 | `notes/2026-11_threeNotebookPages/familyStories.tex` | Simple illustrated story booklet for kids, families, and all ages (bilingual) |
 | `notes/2026-11_threeNotebookPages/illustrations.tex` | Shared TikZ drawings and "idea in brief" boxes, bilingual |
+| `notes/2026-12_surahAlHujurat/surahAlHujurat.tex` | Standalone one-page Surah Al-Hujurat moral-verses guide (49:6, 9–13), bilingual; built into `pdf/guides/` |
 | `REVIEW.md`, `check.py` | The review each PR gets: a checklist, and the automatic checks (`python check.py` after building) |
 | `CLAUDE.md` | How a change lands: branch, build, check, PR, one reviewer, merge |
 

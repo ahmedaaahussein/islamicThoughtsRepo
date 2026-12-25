@@ -25,14 +25,14 @@
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0}}
+\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0},pdfauthor={}}
 
 \def\ar{ar}
 \ifx\lang\ar
   % ----- Arabic edition (RTL) -----
   \usepackage{polyglossia}% must stay the last package
-  \rightfootnoterule
   \setmainlanguage[numerals=maghrib]{arabic}
+  \rightfootnoterule
   \setotherlanguage{english}
   \setmainfont{Amiri}[Script=Arabic,Scale=1.08]
   \newfontfamily\arabicfont{Amiri}[Script=Arabic,Scale=1.08]
@@ -63,6 +63,11 @@
 \fi
 
 \newcommand{\pbuh}{\AR{ﷺ}}
+\ifEN
+  \hypersetup{pdftitle={Four Short Stories — Simple Illustrated Booklet},pdfauthor={}}
+\else
+  \hypersetup{pdftitle={أربع قصص قصيرة — كتيّب مصوّر مبسّط},pdfauthor={}}
+\fi
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt plus 2pt minus 1pt}
 \linespread{1.14}
