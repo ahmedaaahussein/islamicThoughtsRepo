@@ -39,7 +39,7 @@
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0}}
+\hypersetup{colorlinks=true,urlcolor=slate,linkcolor=deepgreen,pdfborder={0 0 0},pdfauthor={}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -73,6 +73,11 @@
   \expandafter\newif\csname ifEN\endcsname \csname ENtrue\endcsname
   \let\origRL\RL
   \renewcommand{\RL}[1]{\origRL{\arabicfont #1}}
+\fi
+\ifEN
+  \hypersetup{pdftitle={The Ethics of Surah Al-Hujurat},pdfauthor={}}
+\else
+  \hypersetup{pdftitle={أخلاق سورة الحجرات},pdfauthor={}}
 \fi
 
 % NB: English branch is ungrouped so \\ works inside align=center TikZ nodes
@@ -110,8 +115,8 @@
 \def\famurlen{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/familyStories_en.pdf}
 \def\siteurlar{https://ahmedaaahussein.github.io/islamicThoughtsRepo/}
 \def\siteurlen{https://ahmedaaahussein.github.io/islamicThoughtsRepo/en/}
-\def\hujurlar{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/onePagers/4_surahAlHujurat_ar.pdf}
-\def\hujurlen{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/onePagers/4_surahAlHujurat_en.pdf}
+\def\hujurlar{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/guides/surahAlHujurat_ar.pdf}
+\def\hujurlen{https://github.com/ahmedaaahussein/islamicThoughtsRepo/blob/main/pdf/guides/surahAlHujurat_en.pdf}
 \newcommand{\showurl}[1]{\texttt{\expandafter\detokenize\expandafter{#1}}}
 
 % ---------- header / footer ----------
@@ -291,7 +296,7 @@
 
 % Panel 1 — Verify news before acting [49:6]
 \newcommand{\PanelHujA}{%
-\begin{storypanel}{8}{6.2}{1}{\lbl{«إِنْ جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا» — تثبّت قبل أن تظلم بريئاً فتندم [6]}{“If a troublemaker brings news, verify it” — check before harming the innocent [49:6]}}
+\begin{storypanel}{8}{6.2}{1}{\lbl{\Q{إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا} — تثبّت قبل أن تظلم بريئاً فتندم [6]}{“If a troublemaker brings news, verify it” — check before harming the innocent [49:6]}}
   \fill[sand] (0,1.35) -- (0,2.35) .. controls (2.5,2.55) and (5.5,2.20) .. (8,2.40) -- (8,1.35) -- cycle;
   \fill[grass] (0,1.35) rectangle (2.50,2.40);
   \tuft{0.25}{1.65} \tuft{2.20}{1.62}
@@ -315,7 +320,7 @@
 
 % Panel 2 — Brotherhood & just peacemaking [49:9-10]
 \newcommand{\PanelHujB}{%
-\begin{storypanel}{8}{6.2}{2}{\lbl{«إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ» — أصلِح بالعدل [9–10]}{“Believers are brothers, so make peace between them” — reconcile fairly [49:9–10]}}
+\begin{storypanel}{8}{6.2}{2}{\lbl{\Q{إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ} — أصلِح بالعدل [9–10]}{“Believers are brothers, so make peace between them” — reconcile fairly [49:9–10]}}
   \sunat{1.0}{5.32}{0.82}
   \fill[sand] (0,1.35) -- (0,2.30) .. controls (3,2.45) and (5,2.15) .. (8,2.35) -- (8,1.35) -- cycle;
   \fill[grass] (2.2,1.35) .. controls (3.2,2.20) and (4.8,2.20) .. (5.8,1.35) -- cycle;
@@ -344,7 +349,7 @@
 
 % Panel 3 — Guard dignity in public [49:11]
 \newcommand{\PanelHujC}{%
-\begin{storypanel}{8}{6.2}{3}{\lbl{«لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ … وَلَا تَلْمِزُوا أَنْفُسَكُمْ وَلَا تَنَابَزُوا بِالْأَلْقَابِ» [11]}{No mocking, no fault-finding (“defaming yourselves”), no hurtful nicknames [49:11]}}
+\begin{storypanel}{8}{6.2}{3}{\lbl{\Q{لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ} … \Q{وَلَا تَلْمِزُوا أَنفُسَكُمْ وَلَا تَنَابَزُوا بِالْأَلْقَابِ} [11]}{No mocking, no fault-finding (“defaming yourselves”), no hurtful nicknames [49:11]}}
   \fill[sand] (0,1.35) -- (0,2.30) .. controls (3,2.45) and (5,2.20) .. (8,2.35) -- (8,1.35) -- cycle;
   \bush{0.55}{2.25}{0.85} \tuft{3.8}{1.62}
   % warm glow behind the humble person being mocked
@@ -362,7 +367,7 @@
 
 % Panel 4 — Avoid suspicion and spying [49:12a]
 \newcommand{\PanelHujD}{%
-\begin{storypanel}{8}{6.2}{4}{\lbl{«اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌۖ وَلَا تَجَسَّسُوا» [12]}{“Avoid much suspicion; some suspicion is sin. And do not spy” [49:12]}}
+\begin{storypanel}{8}{6.2}{4}{\lbl{\Q{اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌۖ وَلَا تَجَسَّسُوا} [12]}{“Avoid much suspicion; some suspicion is sin. And do not spy” [49:12]}}
   \fill[sand] (0,1.35) -- (0,2.30) .. controls (3,2.45) and (5,2.15) .. (8,2.30) -- (8,1.35) -- cycle;
   % private home on the end side
   \house{0.35}{2.05}{1.26}
@@ -384,7 +389,7 @@
 
 % Panel 5 — Do not backbite [49:12b]
 \newcommand{\PanelHujE}{%
-\begin{storypanel}{8}{6.2}{5}{\lbl{«وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا» — كأكل لحم أخيك ميتاً، والتوبة مفتوحة [12]}{“Do not backbite one another” — like eating a dead brother's flesh; repent [49:12]}}
+\begin{storypanel}{8}{6.2}{5}{\lbl{\Q{وَلَا يَغْتَب بَّعْضُكُم بَعْضًا} — كأكل لحم أخيك ميتاً، والتوبة مفتوحة [12]}{“Do not backbite one another” — like eating a dead brother's flesh; repent [49:12]}}
   \fill[sand] (0,1.35) -- (0,2.35) .. controls (2.5,2.55) and (5.5,2.20) .. (8,2.35) -- (8,1.35) -- cycle;
   \tuft{0.45}{1.62} \tuft{3.55}{1.60}
   % absent brother walking away peacefully
@@ -403,7 +408,7 @@
 
 % Panel 6 — One human family & true honor = taqwa [49:13]
 \newcommand{\PanelHujF}{%
-\begin{storypanel}{8}{6.2}{6}{\lbl{«شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ» — للناس جميعاً [13]}{“Nations and tribes to know one another; most noble is the most righteous” [49:13]}}
+\begin{storypanel}{8}{6.2}{6}{\lbl{\Q{شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ} — للناس جميعاً [13]}{“Nations and tribes to know one another; most noble is the most righteous” [49:13]}}
   \sunat{1.05}{5.28}{0.86}
   \fill[grass] (0,1.35) -- (0,2.35) .. controls (3,2.55) and (5,2.25) .. (8,2.40) -- (8,1.35) -- cycle;
   \tuft{0.55}{1.62} \tuft{2.75}{1.58} \tuft{5.30}{1.60}
@@ -438,9 +443,9 @@
 \surahhead{\lbl{أخلاق سورة الحجرات}{The Ethics of Surah Al-Hujurat}}{\lbl{خريطة مصوّرة لحفظ الحقيقة والأخوّة والكرامة والقلوب · الآيات 6 و 9–13}{an illustrated guide for protecting truth, peace, dignity, and hearts · verses 49:6 \& 49:9–13}}
 \gap{2pt}
 \begin{textbox}{deepgreen}{\lbl{[الحجرات: 13] — الأصل الواحد وميزان الكرامة}{Al-Hujurat 49:13 — one human family and the true scale of honor}}
-\ifEN\QB{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}
+\ifEN\QB{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}
 \Meaning{“O mankind, We created you from a male and a female, and made you into nations and tribes so that you may know one another. Indeed, the most noble of you with Allah is the most righteous of you. Indeed, Allah is All-Knowing, All-Aware.”}
-\else{\Q{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}\par}\fi
+\else{\Q{يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُواۚ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ}\par}\fi
 \end{textbox}
 \begin{textbox}{gold}{\lbl{[الحجرات: 10] — الأخوّة والإصلاح}{Al-Hujurat 49:10 — brotherhood and making peace}}
 \ifEN\QB{إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْۚ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُرْحَمُونَ}

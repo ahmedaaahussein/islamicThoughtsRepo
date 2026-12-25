@@ -31,7 +31,7 @@
 \captionsetup{font={small},labelfont={bf,color=deepgreen}}
 \usepackage{hyperref}
 \usepackage{placeins}% \FloatBarrier
-\hypersetup{colorlinks=true,linkcolor=deepgreen,citecolor=gold,urlcolor=slate}
+\hypersetup{colorlinks=true,linkcolor=deepgreen,citecolor=gold,urlcolor=slate,pdftitle={Islamic Reflections — Four Reflections on the Qur'an and Sunnah},pdfauthor={}}
 
 % polyglossia loads bidi, which must come after every other package
 \usepackage{polyglossia}
@@ -43,6 +43,8 @@
 
 \setcounter{secnumdepth}{0}
 \setcounter{tocdepth}{1}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 2pt minus 1pt}
 \linespread{1.09}
@@ -89,9 +91,6 @@
 \newtcolorbox{notebox}[1]{enhanced,colback=softslate,colframe=slate,
   boxrule=0.6pt,arc=3pt,before skip=9pt plus 3pt minus 3pt,after skip=9pt plus 3pt minus 3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
   fonttitle=\small\bfseries,title={#1}}
-\newtcolorbox{correctionbox}{enhanced,colback=softrose,colframe=rose,
-  boxrule=0.6pt,arc=3pt,before skip=9pt plus 3pt minus 3pt,after skip=9pt plus 3pt minus 3pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
-  fonttitle=\small\bfseries,title={Correction to the hadith source}}
 
 % Arabic helpers (also used inside illustrations.tex)
 \newcommand{\Q}[1]{\textarabic{\quranfont ﴿#1﴾}}          % Qur'anic text, inline
@@ -173,7 +172,7 @@ These pages are personal reflections, not a fatwa.
 These reflections began as three pages written by hand in a personal notebook, at different times, and a fourth reflection on Surat Al-Naml was later added. They are gathered here
 with their ideas unchanged. What has been added is:
 \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt,topsep=3pt]
-  \item the full text of each verse and hadith, taken from its source;
+  \item the full text of each verse \cite{mushaf} and hadith, taken from its source;
   \item where each hadith comes from and how reliable it is, with corrections where needed;
   \item illustrations that redraw the original diagrams, and picture panels that tell the stories;
   \item references for further reading.
@@ -240,7 +239,7 @@ There he found a man standing in his garden, turning the water with his spade. H
 He said: ‘So-and-so’ — the very name he had heard in the cloud. The man asked him: ‘Servant of Allah, why do you ask my name?’
 He said: ‘I heard a voice in the cloud whose water this is, saying: Water the garden of so-and-so — your name. So what do you do with it?’
 He said: ‘Since you have said this: I look at what it produces, and \textbf{I give a third of it in charity, I and my family eat a third, and I put a third back into it}.’”}
-\par\smallskip{\small In another narration in Muslim: «\AR{وَأَجْعَلُ ثُلُثَهُ فِي الْمَسَاكِينِ وَالسَّائِلِينَ وَابْنِ السَّبِيلِ}» — “and I give a third of it to the poor, to those who ask, and to the wayfarer.”}
+\par\smallskip{\small In another narration in Muslim \cite{muslim}: «\AR{وَأَجْعَلُ ثُلُثَهُ فِي الْمَسَاكِينِ وَالسَّائِلِينَ وَابْنِ السَّبِيلِ}» — “and I give a third of it to the poor, to those who ask, and to the wayfarer.”}
 \par\smallskip{\small\color{ink!75} Words: \emph{falāh}, a desert; \emph{ḥarrah}, ground of black stones; \emph{sharjah}, a water channel; \emph{misḥāh}, a spade.}
 \end{hadithbox}
 
@@ -423,15 +422,15 @@ The verse of Al-Ma'idah supports this pairing: there too the loan stands among t
 The verse closes with \AR{وَاللَّهُ شَكُورٌ حَلِيمٌ}. \emph{Al-Shakūr} appreciates even a small deed and multiplies it.
 \emph{Al-Ḥalīm}, as al-Khaṭṭābī explains, is the One of forgiveness and patience, who does not hasten to punish \cite{khattabi}.
 Forbearance only makes sense about something that deserves to be held to account, had Allah willed. This is why the name appears in the Qur'an after a fault or a sin is mentioned, for example:
-\begin{itemize}[leftmargin=2em,itemsep=3pt]
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
   \item \textit{“Allah does not hold you to account for thoughtless oaths, but He holds you to account for what your hearts have earned. Allah is Forgiving, Forbearing.”} \sura{Al-Baqarah}{2:225}
-  \item \textit{“Satan made them slip because of some of what they had earned, but Allah has pardoned them. Allah is Forgiving, Forbearing.”} \sura{Al 'Imran}{3:155}
+  \item \textit{“Satan made them slip because of some of what they had earned, but Allah has pardoned them. Allah is Forgiving, Forbearing.”} \sura{Al ʿImran}{3:155}
   \item \textit{“A kind word and forgiveness are better than charity followed by harm. Allah is Free of need, Forbearing.”} \sura{Al-Baqarah}{2:263}, in the very context of giving.
 \end{itemize}
 So ending the verse of the loan with \emph{al-Ḥalīm} suggests, and Allah knows best, that falling short in this loan is something that deserves to be held to account, and that Allah forbears with the one who falls short rather than punishing him at once.
 The same verse also says \AR{وَيَغْفِرْ لَكُمْ} (“and He will forgive you”). This does not fit something that is purely voluntary, with no consequence for leaving it.
 
-\DiagQardLadder
+\DiagQardLadder[0.85]
 
 \begin{notebox}{Reflection (not a fatwa)}
 The places where the loan to Allah appears begin with invitation and encouragement (Al-Baqarah, Al-Hadid), and in two places reach a sense of obligation:
@@ -480,7 +479,7 @@ This refers to the verse:\par\nopagebreak
 \meaningtext{And that man has nothing except what he strives for, and that his striving will be seen.}
 \versesrc{An-Najm}{53:39–40}
 \end{ayahbox}
-The Muslim is commanded to strive; the result is in the hand of Allah. And the Prophet \pbuh{} confirmed the virtue of planting itself:\par\nopagebreak
+The Muslim is commanded to strive; the result is in the hand of Allah. And the Prophet \pbuh{} confirmed the virtue of planting itself \cite{bukhari,muslim}:\par\nopagebreak
 \begin{hadithbox}{Reported in both Bukhari and Muslim: al-Bukhari 2320, Muslim 1553}
 \begin{Arabic}
 «مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا، أَوْ يَزْرَعُ زَرْعًا، فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ، إِلَّا كَانَ لَهُ بِهِ صَدَقَةٌ».
@@ -568,7 +567,7 @@ Surat Maryam tells how the angel came to Mary (Maryam, peace be upon her) with t
 \meaningtext{He said: “So it will be. Your Lord says: ‘It is easy for Me, and We will make him a sign for people and a mercy from Us.’ It is a matter already decreed.”}
 \versesrc{Maryam}{19:21}
 \end{ayahbox}
-The sura then tells of his birth and of his speaking in the cradle, and straight after the story Allah says:\par\nopagebreak
+The surah then tells of his birth and of his speaking in the cradle, and straight after the story Allah says:\par\nopagebreak
 \begin{ayahbox}{Surat Maryam 19:35}
 \QB{مَا كَانَ لِلَّهِ أَن يَتَّخِذَ مِن وَلَدٍۖ سُبْحَانَهُۚ إِذَا قَضَىٰ أَمْرًا فَإِنَّمَا يَقُولُ لَهُ كُن فَيَكُونُ}
 \meaningtext{It is not fitting for Allah to take a son; exalted is He. When He decrees a matter, He only says to it “Be”, and it is.}
@@ -759,16 +758,16 @@ When you read Surat Al-Naml (Surah~27 of the Qur'an), you are struck by how many
   \item \textbf{The one with knowledge of the Book:} a miracle beyond ordinary imagination — delivering the throne across vast distance “before your gaze returns to you,” in the blink of an eye, at a speed near or beyond the limits of human imagination \sura{An-Naml}{27:40}.
 \end{itemize}
 
-On top of all that, the very same surah opens with \textbf{Musa} (peace be upon him) and his nine signs \sura{An-Naml}{27:7–14}, and also tells the stories of \textbf{Salih} and \textbf{Lut} (peace be upon them) \sura{An-Naml}{27:45–58}. (Another surah in the Qur'an, Surah~34, is named Saba'.) Yet Surah~27 was not named “Surat Sulayman,” nor “Surat Al-Hudhud,” nor “Surat Al-ʿIfrīt,” nor “Surat Al-ʿArsh (The Throne),” nor “Surat Al-ʿIlm (Knowledge).”
+The surah also opens with \textbf{Musa} (peace be upon him) and his nine signs \sura{An-Naml}{27:7–14}, and tells the stories of \textbf{Salih} and \textbf{Lut} (peace be upon them) \sura{An-Naml}{27:45–58}. (Another surah in the Qur'an, Surah~34, is named Saba'.) Yet Surah~27 was not named “Surat Sulayman,” nor “Surat Al-Hudhud,” nor “Surat Al-ʿIfrīt,” nor “Surat Al-ʿArsh (The Throne),” nor “Surat Al-ʿIlm (Knowledge).”
 
 \begin{ayahbox}{Surat An-Naml 27:15–17}
-\QB{وَلَقَدْ آتَيْنَا دَاوُودَ وَسُلَيْمَانَ عِلْمًا ۖ وَقَالَا الْحَمْدُ لِلَّهِ الَّذِي فَضَّلَنَا عَلَىٰ كَثِيرٍ مِنْ عِبَادِهِ الْمُؤْمِنِينَ ۝١٥ وَوَرِثَ سُلَيْمَانُ دَاوُودَ ۖ وَقَالَ يَا أَيُّهَا النَّاسُ عُلِّمْنَا مَنْطِقَ الطَّيْرِ وَأُوتِينَا مِنْ كُلِّ شَيْءٍ ۖ إِنَّ هَٰذَا لَهُوَ الْفَضْلُ الْمُبِينُ ۝١٦ وَحُشِرَ لِسُلَيْمَانَ جُنُودُهُ مِنَ الْجِنِّ وَالْإِنْسِ وَالطَّيْرِ فَهُمْ يُوزَعُونَ}
+\QB{وَلَقَدْ آتَيْنَا دَاوُودَ وَسُلَيْمَانَ عِلْمًا ۖ وَقَالَا الْحَمْدُ لِلَّهِ الَّذِي فَضَّلَنَا عَلَىٰ كَثِيرٍ مِّنْ عِبَادِهِ الْمُؤْمِنِينَ ۝١٥ وَوَرِثَ سُلَيْمَانُ دَاوُودَ ۖ وَقَالَ يَا أَيُّهَا النَّاسُ عُلِّمْنَا مَنطِقَ الطَّيْرِ وَأُوتِينَا مِن كُلِّ شَيْءٍ ۖ إِنَّ هَٰذَا لَهُوَ الْفَضْلُ الْمُبِينُ ۝١٦ وَحُشِرَ لِسُلَيْمَانَ جُنُودُهُ مِنَ الْجِنِّ وَالْإِنسِ وَالطَّيْرِ فَهُمْ يُوزَعُونَ}
 \meaningtext{“We certainly gave knowledge to Dawud and Sulayman, and they said: ‘Praise be to Allah who favored us over many of His believing servants.’ Sulayman inherited Dawud and said: ‘O people, we have been taught the speech of birds and given of everything; indeed this is clear favor.’ And marshaled for Sulayman were his armies of jinn, humans, and birds, kept in ordered ranks.”}
 \versesrc{An-Naml}{27:15–17}
 \end{ayahbox}
 
 \begin{ayahbox}{Surat An-Naml 27:39–40}
-\QB{قَالَ عِفْرِيتٌ مِنَ الْجِنِّ أَنَا آتِيكَ بِهِ قَبْلَ أَنْ تَقُومَ مِنْ مَقَامِكَ ۖ وَإِنِّي عَلَيْهِ لَقَوِيٌّ أَمِينٌ ۝٣٩ قَالَ الَّذِي عِنْدَهُ عِلْمٌ مِنَ الْكِتَابِ أَنَا آتِيكَ بِهِ قَبْلَ أَنْ يَرْتَدَّ إِلَيْكَ طَرْفُكَ ۚ فَلَمَّا رَآهُ مُسْتَقِرًّا عِنْدَهُ قَالَ هَٰذَا مِنْ فَضْلِ رَبِّي لِيَبْلُوَنِي أَأَشْكُرُ أَمْ أَكْفُرُ ۖ وَمَنْ شَكَرَ فَإِنَّمَا يَشْكُرُ لِنَفْسِهِ ۖ وَمَنْ كَفَرَ فَإِنَّ رَبِّي غَنِيٌّ كَرِيمٌ}
+\QB{قَالَ عِفْرِيتٌ مِّنَ الْجِنِّ أَنَا آتِيكَ بِهِ قَبْلَ أَن تَقُومَ مِن مَّقَامِكَ ۖ وَإِنِّي عَلَيْهِ لَقَوِيٌّ أَمِينٌ ۝٣٩ قَالَ الَّذِي عِندَهُ عِلْمٌ مِّنَ الْكِتَابِ أَنَا آتِيكَ بِهِ قَبْلَ أَن يَرْتَدَّ إِلَيْكَ طَرْفُكَ ۚ فَلَمَّا رَآهُ مُسْتَقِرًّا عِندَهُ قَالَ هَٰذَا مِن فَضْلِ رَبِّي لِيَبْلُوَنِي أَأَشْكُرُ أَمْ أَكْفُرُ ۖ وَمَن شَكَرَ فَإِنَّمَا يَشْكُرُ لِنَفْسِهِ ۖ وَمَن كَفَرَ فَإِنَّ رَبِّي غَنِيٌّ كَرِيمٌ}
 \meaningtext{“A mighty ʿIfrīt of the jinn said: ‘I will bring it to you before you rise from your place, and indeed I am strong and trustworthy for it.’ The one who had knowledge of the Book said: ‘I will bring it to you before your gaze returns to you.’ Then when he saw it settled before him, he said: ‘This is by the favor of my Lord, to test whether I am grateful or ungrateful. Whoever is grateful is only grateful for his own soul, and whoever is ungrateful — indeed my Lord is Free of need, Generous.’”}
 \versesrc{An-Naml}{27:39–40}
 \end{ayahbox}
@@ -782,7 +781,7 @@ Figure~\ref{fig:namlstory} lays out these five grand scenes, and then reveals in
 Amid all those kings, armies, and miracles, \textbf{one tiny ant} appears in just two short verses:
 
 \begin{ayahbox}{Surat An-Naml 27:18–19}
-\QB{حَتَّىٰ إِذَا أَتَوْا عَلَىٰ وَادِ النَّمْلِ قَالَتْ نَمْلَةٌ يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ لَا يَحْطِمَنَّكُمْ سُلَيْمَانُ وَجُنُودُهُ وَهُمْ لَا يَشْعُرُونَ ۝١٨ فَتَبَسَّمَ ضَاحِكًا مِنْ قَوْلِهَا وَقَالَ رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ}
+\QB{حَتَّىٰ إِذَا أَتَوْا عَلَىٰ وَادِ النَّمْلِ قَالَتْ نَمْلَةٌ يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ لَا يَحْطِمَنَّكُمْ سُلَيْمَانُ وَجُنُودُهُ وَهُمْ لَا يَشْعُرُونَ ۝١٨ فَتَبَسَّمَ ضَاحِكًا مِّن قَوْلِهَا وَقَالَ رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ}
 \meaningtext{“Until, when they came upon the valley of the ants, an ant said: ‘O ants, enter your dwellings so that Sulayman and his armies do not crush you while they do not perceive.’ So he smiled, laughing at her words, and said: ‘My Lord, inspire me to be grateful for Your favor which You bestowed upon me and upon my parents, and to do righteous deeds that please You, and admit me by Your mercy among Your righteous servants.’”}
 \versesrc{An-Naml}{27:18–19}
 \end{ayahbox}
@@ -810,7 +809,7 @@ Allah did not name the surah \emph{Al-Naml} to diminish Prophet Sulayman, the ho
 \par\smallskip
 Yet almost none of us will ever be given Sulayman's kingdom, command the jinn, or move a throne in the blink of an eye. Naming the surah after the ant speaks directly to ordinary believers: \textbf{what Allah asks of us is the ant's action} — a deed that looks tiny in human eyes, yet is steady, sincere, and done to the very best of our ability.
 \par\smallskip
-The Qur'an confirms this exact scale in two landmark verses: \Q{لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا} (“Allah does not burden any soul beyond its capacity”) \sura{Al-Baqarah}{2:286}, and \Q{فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ} (“Whoever does an atom's weight of good will see it”) \sura{Az-Zalzalah}{99:7} — and in classical Arabic, \emph{dharrah} literally refers to a tiny ant as well as a speck of dust \cite{tabari,ibnkathir}!
+The Qur'an confirms this exact scale in two landmark verses: \Q{لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا} (“Allah does not burden any soul beyond its capacity”) \sura{Al-Baqarah}{2:286}, and \Q{فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ} (“Whoever does an atom's weight of good will see it”) \sura{Az-Zalzalah}{99:7} — and in classical Arabic, \emph{dharrah} literally refers to a tiny ant as well as a speck of dust \cite{tabari,ibnkathir}!
 \end{notebox}
 
 \section{What scholars noted — and what is personal reflection}
@@ -857,15 +856,17 @@ Figure~\ref{fig:namlscale} puts both pictures side by side: the immense scale of
 \midrule
 Al-Qasas 28:76–77 & The Noble Qur'an & 1\\
 An-Nahl 16:44 & The Noble Qur'an & 1\\
-Al-Baqarah 2:245; Al-Hadid 57:11; Al-Muzzammil 73:20 & The Noble Qur'an & 1\\
+Al-Baqarah 2:245; Al-Ma'idah 5:12; Al-Hadid 57:11, 18; At-Taghabun 64:17; Al-Muzzammil~73:20 & The Noble Qur'an & 1\\
+Al-Baqarah 2:225, 263; Al ʿImran 3:155 & The Noble Qur'an & 1\\
 An-Najm 53:39–40 & The Noble Qur'an & 2\\
 Al-Mu'minun 23:112–113; Luqman 31:34; Al-Munafiqun 63:10 & The Noble Qur'an & 2\\
-Al ʿImran 3:59; Maryam 19:20–21, 35; Al-Anbiya' 21:91 & The Noble Qur'an & 3\\
-An-Nisa' 4:1; Al-Hujurat 49:13; Ash-Shura 42:49–50 & The Noble Qur'an & 3\\
+Al ʿImran 3:47, 59; Maryam 19:16–22, 35; Al-Anbiya' 21:91 & The Noble Qur'an & 3\\
+An-Nisa' 4:1; Al-Hujurat 49:13; Ash-Shura 42:49–50; At-Tahrim 66:12 & The Noble Qur'an & 3\\
 An-Naml 27:7–58 & The Noble Qur'an & 4\\
 Al-Baqarah 2:286; Az-Zalzalah 99:7 & The Noble Qur'an & 4\\
 \midrule
 The hadith of the garden owner & Sahih Muslim 2984 & 1\\
+Salman al-Farisi's 300 palms & Musnad Ahmad 23730 & 1\\
 The hadith of the seedling & Musnad Ahmad 12981 (see also 12902); al-Adab al-Mufrad 479; al-Sahihah 9 & 2\\
 “No Muslim plants a tree…” & al-Bukhari 2320; Muslim 1553 & 2\\
 “Be in this world as though you were a stranger” and Ibn ʿUmar's saying & al-Bukhari 6416 & 2\\
@@ -877,7 +878,7 @@ The hadith of the seedling & Musnad Ahmad 12981 (see also 12902); al-Adab al-Muf
 \end{center}
 
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
 \addcontentsline{toc}{chapter}{References}
 \markboth{References}{}
 \bibitem{mushaf} \textit{The Noble Qur'an}, Madinah Mushaf, narration of Hafs from ʿAsim. King Fahd Complex for the Printing of the Holy Qur'an, Madinah.
@@ -890,7 +891,6 @@ The hadith of the seedling & Musnad Ahmad 12981 (see also 12902); al-Adab al-Muf
 \bibitem{ibnkathir} Ibn Kathir, Ismaʿil ibn ʿUmar. \textit{Tafsir al-Qur'an al-ʿAzim}, ed. Sami ibn Muhammad al-Salamah. Dar Taybah, Riyadh, 1420 AH / 1999 CE.
 \bibitem{tabari} al-Tabari, Muhammad ibn Jarir. \textit{Jamiʿ al-Bayan ʿan Ta'wil Ay al-Qur'an}, ed. ʿAbd Allah ibn ʿAbd al-Muhsin al-Turki. Dar Hajar, Cairo, 1422 AH / 2001 CE.
 \bibitem{qurtubi} al-Qurtubi, Muhammad ibn Ahmad. \textit{al-Jamiʿ li-Ahkam al-Qur'an}, ed. Ahmad al-Barduni and Ibrahim Atfayyish. Dar al-Kutub al-Misriyyah, Cairo.
-\bibitem{fath} Ibn Hajar al-ʿAsqalani. \textit{Fath al-Bari Sharh Sahih al-Bukhari}. Dar al-Maʿrifah, Beirut.
 \bibitem{ibntaymiyya} Ibn Taymiyya, Ahmad ibn ʿAbd al-Halim. \textit{Majmuʿ al-Fatawa}, compiled by ʿAbd al-Rahman ibn Qasim. King Fahd Complex, Madinah.
 \bibitem{kjv} \textit{The Holy Bible}, King James Version (1611), Luke 3:38. Quoted in Chapter 3 as common ground only.
 \bibitem{khattabi} al-Khattabi, Hamd ibn Muhammad. \textit{Sha'n al-Duʿa'}, ed. Ahmad Yusuf al-Daqqaq. Dar al-Thaqafah al-ʿArabiyyah, Damascus.
@@ -899,7 +899,7 @@ The hadith of the seedling & Musnad Ahmad 12981 (see also 12902); al-Adab al-Muf
 \bibitem{faodates} Date prices in Saudi Arabia: farm-gate about \$3.06/kg (FAOSTAT data via Selina Wamucii); 2025 average wholesale about \$3.90/kg (Tridge).
 \bibitem{nisab} The crop zakat threshold of five \emph{awsuq}: about 653 kg according to the UAE Zakat Fund, about 612 kg according to others; see IslamQA no.~99843.
 \end{thebibliography}
-\vspace{0.8em}
+\vspace{0.5em}
 % the feedback box and the name line form one unbreakable block, so they always share a page
 \noindent\begin{minipage}{\linewidth}
 \begin{notebox}{Corrections and feedback}
