@@ -31,12 +31,14 @@ IZHAR_MUTLAQ_STEMS = ("دنيا", "بنيان", "قنوان", "صنوان")
 ARABIC_MARKS_RE = re.compile(r"[\u064b-\u065f\u0670\u06d6-\u06ed]")
 
 
-def strip_izhar_mutlaq(text):
+def mask_izhar_mutlaq(text):
+    """Mask only the internal nun-sukun inside the four Hafs izhar mutlaq words,
+    keeping surrounding letters intact so preceding sukun errors are never hidden."""
     tokens = []
     for tok in text.split():
         skeleton = ARABIC_MARKS_RE.sub("", tok)
         if any(stem in skeleton for stem in IZHAR_MUTLAQ_STEMS):
-            continue
+            tok = re.sub(r"ن\u0652(?=[وي])", "ن", tok)
         tokens.append(tok)
     return " ".join(tokens)
 
@@ -260,11 +262,11 @@ for lang, doc in docs.items():
         if not byline_candidates:
             fail("B8", f"{BOOKS[lang]}: Arabic byline not found below feedback box on last page")
         else:
-            byline_rect, _ = byline_candidates[0]
-            if byline_rect.y1 >= pagenum_rect.y0:
+            byline_y1 = max(r.y1 for r, _ in byline_candidates)
+            if byline_y1 >= pagenum_rect.y0:
                 fail(
                     "B8",
-                    f"{BOOKS[lang]}: Arabic byline (y1={byline_rect.y1:.1f}) runs into page number (y0={pagenum_rect.y0:.1f})",
+                    f"{BOOKS[lang]}: Arabic byline (y1={byline_y1:.1f}) runs into page number (y0={pagenum_rect.y0:.1f})",
                 )
 
 allowed_name = {f"{NOTES}/threeNotebookPages.tex", f"{NOTES}/threeNotebookPages_en.tex", "index.html", "en/index.html"}
@@ -356,17 +358,20 @@ for p in tex_files:
         fail("TEX", f"{p}: packages loaded after polyglossia (breaks RTL bidi): {', '.join(after_poly)}")
     if r"\input{illustrations}" in cleaned:
         en_flag = re.search(r"\\ENtrue|\\csname\s+ENtrue\\endcsname", cleaned)
-        if en_flag:
+        if p.endswith("_en.tex") and not en_flag:
+            fail("TEX", f"{p}: English file loads illustrations without setting \\ENtrue")
+        elif en_flag:
             # Verify an \input{illustrations} appears after the EN flag
             after_en = cleaned[en_flag.end() :]
             if r"\input{illustrations}" not in after_en:
                 fail("TEX", f"{p}: \\ENtrue must appear before \\input{{illustrations}}")
 
-# B1-UTHMANI: no Imla'i sukun before non-izhar letters inside \Q{...} or \QB{...}
+# B1-UTHMANI: no Imla'i sukun before non-izhar letters, and mandatory shaddah on idgham kamil
+# (nun sakinah/tanwin -> ن/م/ل/ر, mim sakinah -> م, ba sakinah -> ب) inside \Q{...} or \QB{...}
 for p in tex_files:
     cleaned = strip_tex_comments(read(p))
     for line_no, macro, payload in extract_macro_args(cleaned, ("Q", "QB")):
-        body = strip_izhar_mutlaq(payload)
+        body = mask_izhar_mutlaq(payload)
         for m in re.finditer(r"ن\u0652\s*([ء-ي])", body):
             if m.group(1) not in IZHAR_LETTERS:
                 fail("B1", f"{p}:{line_no}: Imla'i nun-sukun before '{m.group(1)}' in \\{macro}: {m.group(0)!r}")
@@ -374,6 +379,15 @@ for p in tex_files:
             fail("B1", f"{p}:{line_no}: Imla'i mim-sukun before '{m.group(1)}' in \\{macro}: {m.group(0)!r}")
         for m in re.finditer(r"ب\u0652\s*ب", body):
             fail("B1", f"{p}:{line_no}: Imla'i ba-sukun before 'ب' in \\{macro}: {m.group(0)!r}")
+        for m in re.finditer(r"(?:[\u064b\u064c\u064d][اى]?|(?<=[ء-ي\u064b-\u0652])ن)\s+([نملر])([\u064b-\u0652]*)", body):
+            if "\u0651" not in m.group(2):
+                fail("B1", f"{p}:{line_no}: missing idgham-kamil shaddah on '{m.group(1)}' in \\{macro}: {m.group(0)!r}")
+        for m in re.finditer(r"(?<=[ء-ي\u064b-\u0652])م\s+(م)([\u064b-\u0652]*)", body):
+            if "\u0651" not in m.group(2):
+                fail("B1", f"{p}:{line_no}: missing idgham-shafawi shaddah on 'م' in \\{macro}: {m.group(0)!r}")
+        for m in re.finditer(r"(?<=[ء-ي\u064b-\u0652])ب\s+(ب)([\u064b-\u0652]*)", body):
+            if "\u0651" not in m.group(2):
+                fail("B1", f"{p}:{line_no}: missing idgham-mutamathilayn shaddah on 'ب' in \\{macro}: {m.group(0)!r}")
 
 # BIB-PARITY: every \bibitem is cited and every \cite key exists in both full books
 for book_tex in [f"{NOTES}/threeNotebookPages.tex", f"{NOTES}/threeNotebookPages_en.tex"]:

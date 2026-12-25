@@ -45,7 +45,7 @@ function Invoke-XeLaTeX {
 
     $logLines    = Get-Content -Encoding UTF8 $logFile
     $fatalErrors = @($logLines | Where-Object { $_ -match '^! ' })
-    $badWarnings = @($logLines | Where-Object { $_ -match 'LaTeX Warning:.*(Reference|Citation)' -or $_ -match 'There were undefined references' })
+    $badWarnings = @($logLines | Where-Object { $_ -match 'LaTeX Warning:.*(Reference|Citation)' -or $_ -match 'There were undefined references' -or $_ -match 'Label\(s\) may have changed' })
     $bigOverfull = @()
     foreach ($line in $logLines) {
         if ($line -match 'Overfull \\hbox \(([0-9.]+)pt too wide\)') {
